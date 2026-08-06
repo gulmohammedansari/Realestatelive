@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Admin — ISMAIL REAL ESTATE</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --ink: #15130f;
+    --ink-2: #1d1a15;
+    --brass: #c6a15b;
+    --brass-light: #e4c989;
+    --ivory: #f3ecdd;
+    --stone: #9a927f;
+    --stone-dim: #6e6858;
+    --line: rgba(198,161,91,0.22);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Manrope', sans-serif;
+    background: var(--ink);
+    color: var(--ivory);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: 'Fraunces', serif; font-weight: 500; margin: 0; }
+  button, input, textarea, select { font-family: inherit; color: inherit; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+
+  .top-bar { border-bottom: 1px solid var(--line); padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; }
+  .brand-mark { color: var(--brass-light); font-family: 'Fraunces', serif; font-size: 18px; letter-spacing: 0.02em; }
+  .back-link { font-size: 13px; color: var(--stone); border: 1px solid var(--line); padding: 8px 14px; border-radius: 2px; }
+  .back-link:hover { border-color: var(--brass); color: var(--ivory); }
+
+  .eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); margin: 0 0 18px; }
+  .hero-title { font-size: 34px; line-height: 1.02; color: var(--ivory); text-align: left; }
+
+  .btn-brass { display: inline-flex; align-items: center; gap: 8px; background: var(--brass); color: var(--ink); border: none; padding: 13px 22px; border-radius: 2px; font-weight: 600; font-size: 14px; cursor: pointer; transition: background 0.15s ease; }
+  .btn-brass:hover { background: var(--brass-light); }
+  .btn-brass:disabled { opacity: 0.6; cursor: default; }
+  .btn-ghost { background: transparent; border: 1px solid var(--line); color: var(--stone); padding: 9px 16px; border-radius: 2px; font-size: 12.5px; cursor: pointer; transition: border-color .15s, color .15s; }
+  .btn-ghost:hover { border-color: var(--brass); color: var(--brass); }
+
+  .admin-page { max-width: 720px; margin: 0 auto; padding: 48px 24px 90px; }
+  .admin-form { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+  .admin-form .form-row { display: flex; gap: 10px; }
+  .admin-form .form-row > * { flex: 1; }
+  .admin-form label { font-size: 11px; color: var(--stone-dim); text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 6px; }
+  .admin-form input, .admin-form select, .admin-form textarea { background: var(--ink); border: 1px solid var(--line); border-radius: 2px; padding: 10px 12px; font-size: 13px; outline: none; width: 100%; resize: vertical; }
+  .admin-form input:focus, .admin-form select:focus, .admin-form textarea:focus { border-color: var(--brass); }
+  .admin-form input::placeholder, .admin-form textarea::placeholder { color: var(--stone-dim); }
+  .image-upload-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  .image-upload-row input[type="file"] { flex: none; width: auto; padding: 0; border: none; background: none; font-size: 12px; color: var(--stone); }
+  .upload-status { font-size: 12px; color: var(--stone-dim); }
+  .upload-status.uploading { color: var(--brass-light); }
+  .upload-status.error { color: #C79383; }
+  .image-preview-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .image-preview-row img { width: 72px; height: 56px; object-fit: cover; border-radius: 2px; border: 1px solid var(--line); }
+  .admin-form .btn-brass { align-self: flex-start; margin-top: 4px; }
+  .admin-note { font-size: 12.5px; color: var(--stone-dim); line-height: 1.6; margin-top: 10px; }
+  .admin-success { color: #8FBBA0; font-size: 13.5px; margin-top: 12px; display: none; }
+  .admin-error { color: #C79383; font-size: 13px; margin-top: 10px; display: none; }
+  .admin-lock { max-width: 360px; }
+  .admin-dashboard-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  .admin-manage { margin: 28px 0; border: 1px solid var(--line); border-radius: 2px; }
+  .admin-subhead { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--stone-dim); padding: 14px 16px; border-bottom: 1px solid var(--line); margin: 0; }
+  .listing-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .listing-row:last-child { border-bottom: none; }
+  .listing-row-info { display: flex; flex-direction: column; gap: 3px; font-size: 13px; }
+  .listing-row-info span { color: var(--stone-dim); font-size: 12px; }
+  #admin-editing-note { display: none; background: var(--ink-2); border: 1px solid var(--line); padding: 10px 14px; border-radius: 2px; }
+  #admin-editing-note a { color: var(--brass); cursor: pointer; }
+  .hidden { display: none !important; }
+
+  @media (max-width: 600px) {
+    .admin-form .form-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="brand-mark">ISMAIL REAL ESTATE</div>
+  <a class="back-link" href="index.html">&larr; Back to site</a>
+</div>
+
+<div class="admin-page">
+
+  <!-- LOCK SCREEN -->
+  <div id="admin-lock">
+    <p class="eyebrow">Internal Use</p>
+    <h1 class="hero-title">Admin Login</h1>
+    <p class="admin-note">Enter the admin username and password to manage listings.</p>
+    <form class="admin-form admin-lock" id="admin-login-form">
+      <div>
+        <label>Username</label>
+        <input required type="text" id="login-username" placeholder="Admin username" autocomplete="username" />
+      </div>
+      <div>
+        <label>Password</label>
+        <input required type="password" id="login-password" placeholder="Admin password" autocomplete="current-password" />
+      </div>
+      <button class="btn-brass" type="submit" id="login-submit">Login</button>
+      <p class="admin-error" id="login-error"></p>
+    </form>
+  </div>
+
+  <!-- DASHBOARD (revealed only after backend confirms login) -->
+  <div id="admin-dashboard" class="hidden">
+    <div class="admin-dashboard-head">
+      <div>
+        <p class="eyebrow">Internal Use</p>
+        <h1 class="hero-title" id="admin-form-heading">Add a Listing</h1>
+      </div>
+      <button class="btn-ghost" type="button" id="admin-logout">Log out</button>
+    </div>
+
+    <div class="admin-manage">
+      <p class="admin-subhead">Existing Listings</p>
+      <div id="admin-listing-rows"><p class="admin-note" style="padding:14px 16px;">Loading…</p></div>
+    </div>
+
+    <p class="admin-note" id="admin-editing-note">Editing <strong id="admin-editing-title"></strong> — <a id="admin-cancel-edit">cancel, add new instead</a></p>
+
+    <form class="admin-form" id="admin-form">
+      <div>
+        <label>Listing Code</label>
+        <input required id="ad-code" placeholder="e.g. APX-052" />
+      </div>
+      <div>
+        <label>Title</label>
+        <input required id="ad-title" placeholder="e.g. Hilltop Residence" />
+      </div>
+      <div class="form-row">
+        <div>
+          <label>Type</label>
+          <select id="ad-type">
+            <option>Residential</option>
+            <option>Commercial</option>
+          </select>
+        </div>
+        <div>
+          <label>Category</label>
+          <input required id="ad-category" placeholder="e.g. Villa, Apartment, Office, Retail, Land" />
+        </div>
+        <div>
+          <label>Status</label>
+          <select id="ad-status">
+            <option>Available</option>
+            <option>Under Offer</option>
+            <option>Sold</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div>
+          <label>Price (₹)</label>
+          <input required type="number" id="ad-price" placeholder="e.g. 9500000" />
+        </div>
+        <div>
+          <label>Location</label>
+          <input required id="ad-location" placeholder="e.g. Baner, Pune" />
+        </div>
+        <div>
+          <label>Year Built</label>
+          <input type="number" id="ad-year" placeholder="optional" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div>
+          <label>Sqft</label>
+          <input required type="number" id="ad-sqft" placeholder="e.g. 1800" />
+        </div>
+        <div>
+          <label>Beds</label>
+          <input type="number" id="ad-beds" placeholder="Residential only" />
+        </div>
+        <div>
+          <label>Baths</label>
+          <input type="number" id="ad-baths" placeholder="Residential only" />
+        </div>
+        <div>
+          <label>Config</label>
+          <input id="ad-config" placeholder="Commercial only, e.g. Grade-A · Floor 4" />
+        </div>
+      </div>
+      <div>
+        <label>Main Image</label>
+        <input required id="ad-image" placeholder="https://… (or upload a photo below)" />
+        <div class="image-upload-row">
+          <input type="file" id="ad-image-file" accept="image/*" />
+          <span class="upload-status" id="ad-image-upload-status"></span>
+        </div>
+        <div class="image-preview-row" id="ad-image-preview"></div>
+      </div>
+      <div>
+        <label>Gallery URLs (one per line)</label>
+        <textarea id="ad-gallery" rows="3" placeholder="https://…&#10;https://…"></textarea>
+        <div class="image-upload-row">
+          <input type="file" id="ad-gallery-files" accept="image/*" multiple />
+          <span class="upload-status" id="ad-gallery-upload-status"></span>
+        </div>
+        <div class="image-preview-row" id="ad-gallery-preview"></div>
+      </div>
+      <div>
+        <label>Description</label>
+        <textarea required id="ad-description" rows="3" placeholder="A few sentences about the property…"></textarea>
+      </div>
+      <div>
+        <label>Amenities (one per line)</label>
+        <textarea id="ad-amenities" rows="3" placeholder="24x7 Security&#10;Covered Parking"></textarea>
+      </div>
+
+      <button class="btn-brass" type="submit" id="ad-submit">Add Listing</button>
+      <p class="admin-success" id="ad-success"></p>
+      <p class="admin-error" id="ad-error"></p>
+    </form>
+  </div>
+</div>
+
+<script>
+/* =========================================================================
+   BACKEND CONFIG — must match the same Apps Script deployment used by
+   index.html, so listings added here show up on the public site.
+   ========================================================================= */
+const USE_MOCK_DATA = false;
+const API_BASE_URL = "https://script.google.com/macros/s/AKfycbyzj-C0sgo35iRPOmigOawRjRvRrw_gRnq08vjWym_A39WoqmTtYOn0wSxwdXOqlWLC/exec";
+
+let adminUsername = null;
+let adminPassword = null;
+let editingListingId = null;
+let allListings = [];
+
+function escapeHtml(str) {
+  const div = document.createElement("div");
+  div.textContent = str == null ? "" : String(str);
+  return div.innerHTML;
+}
+
+function linesToArray(text) {
+  return text.split("\n").map((s) => s.trim()).filter(Boolean);
+}
+
+async function fetchListings() {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 15000);
+  try {
+    const res = await fetch(`${API_BASE_URL}?action=listings&_=${Date.now()}`, {
+      cache: "no-store",
+      signal: controller.signal,
+    });
+    if (!res.ok) throw new Error(`Failed to load listings (HTTP ${res.status})`);
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    if (!Array.isArray(data)) throw new Error("Backend didn't return a list of listings.");
+    return data;
+  } catch (err) {
+    if (err.name === "AbortError") throw new Error("Request to the backend timed out after 15s.");
+    throw err;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
+function renderImagePreviews(containerId, urls) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = urls
+    .filter(Boolean)
+    .map((u) => `<img src="${escapeHtml(u)}" alt="" loading="lazy" />`)
+    .join("");
+}
+
+// Shrinks + compresses a photo client-side before upload, so we're not
+// sending multi-megabyte camera photos through the Apps Script POST body.
+function resizeImageFile(file, maxDim = 1600, quality = 0.82) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Couldn't read that file"));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("Couldn't read that image"));
+      img.onload = () => {
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          if (width >= height) {
+            height = Math.round(height * (maxDim / width));
+            width = maxDim;
+          } else {
+            width = Math.round(width * (maxDim / height));
+            height = maxDim;
+          }
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL("image/jpeg", quality).split(",")[1]);
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function uploadImageFile(file) {
+  if (!adminUsername || !adminPassword) {
+    throw new Error("Session expired — please log in again.");
+  }
+  const base64 = await resizeImageFile(file);
+  const filename = (file.name || "listing-photo").replace(/\.[^.]+$/, "") + ".jpg";
+  const res = await fetch(`${API_BASE_URL}?action=uploadImage`, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({
+      username: adminUsername,
+      password: adminPassword,
+      imageData: base64,
+      mimeType: "image/jpeg",
+      filename: filename,
+    }),
+  });
+  if (!res.ok) throw new Error("Request failed");
+  const data = await res.json();
+  if (data.error) throw new Error(data.error);
+  return data.url;
+}
+
+function wireImageUploads() {
+  const mainInput = document.getElementById("ad-image-file");
+  const mainStatus = document.getElementById("ad-image-upload-status");
+
+  mainInput.addEventListener("change", async () => {
+    const file = mainInput.files[0];
+    if (!file) return;
+    mainStatus.textContent = "Uploading…";
+    mainStatus.className = "upload-status uploading";
+    try {
+      const url = await uploadImageFile(file);
+      document.getElementById("ad-image").value = url;
+      renderImagePreviews("ad-image-preview", [url]);
+      mainStatus.textContent = "Uploaded.";
+      mainStatus.className = "upload-status";
+    } catch (err) {
+      mainStatus.textContent = err.message || "Upload failed — please try again.";
+      mainStatus.className = "upload-status error";
+    } finally {
+      mainInput.value = "";
+    }
+  });
+
+  const galleryInput = document.getElementById("ad-gallery-files");
+  const galleryStatus = document.getElementById("ad-gallery-upload-status");
+
+  galleryInput.addEventListener("change", async () => {
+    const files = Array.from(galleryInput.files);
+    if (!files.length) return;
+
+    const textarea = document.getElementById("ad-gallery");
+    const uploaded = [];
+    let failed = 0;
+
+    for (let i = 0; i < files.length; i++) {
+      galleryStatus.textContent = `Uploading ${i + 1}/${files.length}…`;
+      galleryStatus.className = "upload-status uploading";
+      try {
+        const url = await uploadImageFile(files[i]);
+        uploaded.push(url);
+      } catch (err) {
+        failed++;
+      }
+    }
+
+    if (uploaded.length) {
+      const existing = textarea.value.trim();
+      textarea.value = existing ? existing + "\n" + uploaded.join("\n") : uploaded.join("\n");
+      renderImagePreviews("ad-gallery-preview", linesToArray(textarea.value));
+    }
+
+    galleryStatus.className = failed ? "upload-status error" : "upload-status";
+    galleryStatus.textContent = failed
+      ? `${uploaded.length} uploaded, ${failed} failed — please retry those.`
+      : `${uploaded.length} photo(s) uploaded.`;
+    galleryInput.value = "";
+  });
+}
+
+/* =========================================================================
+   LOGIN — lock screen is the only thing rendered until the backend
+   confirms the username/password are valid. Nothing else is ever sent
+   to the browser unauthenticated.
+   ========================================================================= */
+function wireAdminLogin() {
+  const lockEl = document.getElementById("admin-lock");
+  const dashEl = document.getElementById("admin-dashboard");
+  const loginForm = document.getElementById("admin-login-form");
+  const loginError = document.getElementById("login-error");
+  const loginSubmit = document.getElementById("login-submit");
+
+  // Stay logged in across a page refresh within the same browser tab —
+  // but always re-verify with the backend first, never trust local storage alone.
+  const storedUser = sessionStorage.getItem("apexAdminUser");
+  const storedPw = sessionStorage.getItem("apexAdminPw");
+  if (storedUser && storedPw) {
+    verifyStoredSession(storedUser, storedPw);
+  }
+
+  async function verifyStoredSession(username, password) {
+    try {
+      const res = await fetch(`${API_BASE_URL}?action=login`, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ username, password }),
+      });
+      if (!res.ok) throw new Error("Request failed");
+      const data = await res.json();
+      if (data.error) throw new Error(data.error);
+
+      adminUsername = username;
+      adminPassword = password;
+      lockEl.classList.add("hidden");
+      dashEl.classList.remove("hidden");
+      loadAdminListings();
+    } catch (err) {
+      sessionStorage.removeItem("apexAdminUser");
+      sessionStorage.removeItem("apexAdminPw");
+      // lock screen is the default state — nothing else to do
+    }
+  }
+
+  loginForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    loginError.style.display = "none";
+    const username = document.getElementById("login-username").value;
+    const password = document.getElementById("login-password").value;
+
+    loginSubmit.disabled = true;
+    loginSubmit.textContent = "Checking…";
+    try {
+      const res = await fetch(`${API_BASE_URL}?action=login`, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ username, password }),
+      });
+      if (!res.ok) throw new Error("Request failed");
+      const data = await res.json();
+      if (data.error) throw new Error(data.error);
+
+      adminUsername = username;
+      adminPassword = password;
+      sessionStorage.setItem("apexAdminUser", username);
+      sessionStorage.setItem("apexAdminPw", password);
+      loginForm.reset();
+      lockEl.classList.add("hidden");
+      dashEl.classList.remove("hidden");
+      loadAdminListings();
+    } catch (err) {
+      loginError.textContent = err.message === "Unauthorized" ? "Wrong username or password." : "Something went wrong — please try again.";
+      loginError.style.display = "block";
+    } finally {
+      loginSubmit.disabled = false;
+      loginSubmit.textContent = "Login";
+    }
+  });
+
+  document.getElementById("admin-logout").addEventListener("click", () => {
+    adminUsername = null;
+    adminPassword = null;
+    sessionStorage.removeItem("apexAdminUser");
+    sessionStorage.removeItem("apexAdminPw");
+    resetAdminForm();
+    dashEl.classList.add("hidden");
+    lockEl.classList.remove("hidden");
+  });
+}
+
+async function loadAdminListings() {
+  const rowsEl = document.getElementById("admin-listing-rows");
+  rowsEl.innerHTML = `<p class="admin-note" style="padding:14px 16px;">Loading…</p>`;
+  try {
+    allListings = await fetchListings();
+    if (!allListings.length) {
+      rowsEl.innerHTML = `<p class="admin-note" style="padding:14px 16px;">No listings yet.</p>`;
+      return;
+    }
+    rowsEl.innerHTML = allListings.map((p) => `
+      <div class="listing-row">
+        <div class="listing-row-info">
+          <strong>${escapeHtml(p.title || "Untitled")}</strong>
+          <span>${escapeHtml(p.status || "")} · ₹${(p.price || 0).toLocaleString("en-IN")} · ${escapeHtml(p.location || "")}</span>
+        </div>
+        <button type="button" class="btn-ghost admin-edit-btn" data-id="${escapeHtml(String(p.id))}">Edit</button>
+      </div>
+    `).join("");
+  } catch (err) {
+    rowsEl.innerHTML = `<p class="admin-error" style="display:block; padding:14px 16px;">Couldn't load listings.</p>`;
+  }
+}
+
+function populateFormForEdit(listing) {
+  editingListingId = listing.id;
+  document.getElementById("ad-code").value = listing.code || "";
+  document.getElementById("ad-title").value = listing.title || "";
+  document.getElementById("ad-type").value = listing.type || "Residential";
+  document.getElementById("ad-category").value = listing.category || "";
+  document.getElementById("ad-status").value = listing.status || "Available";
+  document.getElementById("ad-price").value = listing.price ?? "";
+  document.getElementById("ad-location").value = listing.location || "";
+  document.getElementById("ad-year").value = listing.year ?? "";
+  document.getElementById("ad-sqft").value = listing.sqft ?? "";
+  document.getElementById("ad-beds").value = listing.beds ?? "";
+  document.getElementById("ad-baths").value = listing.baths ?? "";
+  document.getElementById("ad-config").value = listing.config || "";
+  document.getElementById("ad-image").value = listing.image || "";
+  document.getElementById("ad-gallery").value = (listing.gallery || []).join("\n");
+  document.getElementById("ad-description").value = listing.description || "";
+  document.getElementById("ad-amenities").value = (listing.amenities || []).join("\n");
+
+  renderImagePreviews("ad-image-preview", listing.image ? [listing.image] : []);
+  renderImagePreviews("ad-gallery-preview", listing.gallery || []);
+  document.getElementById("ad-image-upload-status").textContent = "";
+  document.getElementById("ad-gallery-upload-status").textContent = "";
+
+  document.getElementById("ad-submit").textContent = "Update Listing";
+  document.getElementById("admin-form-heading").textContent = "Edit Listing";
+  document.getElementById("admin-editing-note").style.display = "block";
+  document.getElementById("admin-editing-title").textContent = listing.title || listing.id;
+  document.getElementById("ad-success").style.display = "none";
+  document.getElementById("ad-error").style.display = "none";
+  document.getElementById("admin-form").scrollIntoView({ behavior: "smooth" });
+}
+
+function resetAdminForm() {
+  editingListingId = null;
+  const form = document.getElementById("admin-form");
+  if (form) form.reset();
+  document.getElementById("ad-submit").textContent = "Add Listing";
+  document.getElementById("admin-form-heading").textContent = "Add a Listing";
+  document.getElementById("admin-editing-note").style.display = "none";
+  renderImagePreviews("ad-image-preview", []);
+  renderImagePreviews("ad-gallery-preview", []);
+  document.getElementById("ad-image-upload-status").textContent = "";
+  document.getElementById("ad-gallery-upload-status").textContent = "";
+}
+
+function wireAdminForm() {
+  const form = document.getElementById("admin-form");
+  const submitBtn = document.getElementById("ad-submit");
+  const successEl = document.getElementById("ad-success");
+  const errorEl = document.getElementById("ad-error");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    successEl.style.display = "none";
+    errorEl.style.display = "none";
+
+    if (!adminUsername || !adminPassword) {
+      errorEl.textContent = "Session expired — please log in again.";
+      errorEl.style.display = "block";
+      return;
+    }
+
+    const listing = {
+      code: document.getElementById("ad-code").value,
+      title: document.getElementById("ad-title").value,
+      type: document.getElementById("ad-type").value,
+      category: document.getElementById("ad-category").value,
+      status: document.getElementById("ad-status").value,
+      price: Number(document.getElementById("ad-price").value),
+      location: document.getElementById("ad-location").value,
+      sqft: Number(document.getElementById("ad-sqft").value),
+      beds: document.getElementById("ad-beds").value ? Number(document.getElementById("ad-beds").value) : null,
+      baths: document.getElementById("ad-baths").value ? Number(document.getElementById("ad-baths").value) : null,
+      config: document.getElementById("ad-config").value || null,
+      year: document.getElementById("ad-year").value ? Number(document.getElementById("ad-year").value) : null,
+      image: document.getElementById("ad-image").value,
+      gallery: linesToArray(document.getElementById("ad-gallery").value),
+      description: document.getElementById("ad-description").value,
+      amenities: linesToArray(document.getElementById("ad-amenities").value),
+    };
+
+    const isEdit = !!editingListingId;
+    submitBtn.disabled = true;
+    submitBtn.textContent = isEdit ? "Updating…" : "Adding…";
+
+    try {
+      const action = isEdit ? "updateListing" : "addListing";
+      const body = isEdit
+        ? { username: adminUsername, password: adminPassword, id: editingListingId, listing }
+        : { username: adminUsername, password: adminPassword, listing };
+
+      const res = await fetch(`${API_BASE_URL}?action=${action}`, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(body),
+      });
+      if (!res.ok) throw new Error("Request failed");
+      const data = await res.json();
+      if (data.error) throw new Error(data.error);
+
+      successEl.textContent = isEdit
+        ? "Listing updated — it'll refresh on the site on next load."
+        : "Listing added — it'll appear on the site on next refresh.";
+      successEl.style.display = "block";
+      resetAdminForm();
+      await loadAdminListings();
+    } catch (err) {
+      if (err.message === "Unauthorized") {
+        adminUsername = null;
+        adminPassword = null;
+        sessionStorage.removeItem("apexAdminUser");
+        sessionStorage.removeItem("apexAdminPw");
+        document.getElementById("admin-dashboard").classList.add("hidden");
+        document.getElementById("admin-lock").classList.remove("hidden");
+        document.getElementById("login-error").textContent = "Your session is no longer valid — please log in again.";
+        document.getElementById("login-error").style.display = "block";
+      } else {
+        errorEl.textContent = "Something went wrong — please try again.";
+        errorEl.style.display = "block";
+      }
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = isEdit ? "Update Listing" : "Add Listing";
+    }
+  });
+}
+
+function wireAdmin() {
+  wireAdminLogin();
+  wireAdminForm();
+  wireImageUploads();
+
+  document.getElementById("admin-listing-rows").addEventListener("click", (e) => {
+    const btn = e.target.closest(".admin-edit-btn");
+    if (!btn) return;
+    const listing = allListings.find((p) => String(p.id) === String(btn.getAttribute("data-id")));
+    if (listing) populateFormForEdit(listing);
+  });
+
+  document.getElementById("admin-cancel-edit").addEventListener("click", (e) => {
+    e.preventDefault();
+    resetAdminForm();
+  });
+}
+
+document.addEventListener("DOMContentLoaded", wireAdmin);
+</script>
+</body>
+</html>
