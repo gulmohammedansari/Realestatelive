@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ISMAIL REAL ESTATE  — Property, Elevated.</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --ink: #15130f;
+    --ink-2: #1d1a15;
+    --ink-3: #26221b;
+    --brass: #c6a15b;
+    --brass-light: #e4c989;
+    --ivory: #f3ecdd;
+    --stone: #9a927f;
+    --stone-dim: #6e6858;
+    --line: rgba(198,161,91,0.22);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Manrope', sans-serif;
+    background: var(--ink);
+    color: var(--ivory);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: 'Fraunces', serif; font-weight: 500; margin: 0; }
+  button, input, textarea { font-family: inherit; color: inherit; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+  .icon { display: inline-block; vertical-align: -2px; }
+
+  /* ---- Nav ---- */
+  .nav-shell { position: sticky; top: 0; z-index: 40; background: rgba(21,19,15,0.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .nav-inner { max-width: 1600px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; }
+  .brand-mark { display: flex; align-items: center; gap: 8px; background: none; border: none; cursor: pointer; color: var(--brass-light); font-family: 'Fraunces', serif; font-size: 18px; letter-spacing: 0.02em; padding: 0; }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-link { background: none; border: none; cursor: pointer; color: var(--stone); font-size: 14px; font-weight: 500; padding: 6px 0; position: relative; }
+  .nav-link.active, .nav-link:hover { color: var(--ivory); }
+  .nav-link.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: var(--brass); }
+  .nav-burger { display: none; background: none; border: none; color: var(--ivory); cursor: pointer; }
+  .nav-mobile { display: none; flex-direction: column; padding: 8px 24px 16px; gap: 4px; border-top: 1px solid var(--line); }
+  .nav-mobile.open { display: flex; }
+  .nav-mobile button, .nav-mobile a { background: none; border: none; color: var(--stone); text-align: left; padding: 10px 0; font-size: 14px; cursor: pointer; }
+
+  /* ---- Hero ---- */
+  .hero { position: relative; overflow: hidden; padding: 96px 24px 64px; }
+  .skyline-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+  .hero-inner { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; text-align: center; }
+  .eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); margin: 0 0 18px; }
+  .hero-title { font-size: clamp(42px, 8vw, 74px); line-height: 1.02; color: var(--ivory); }
+  .hero-sub { color: var(--stone); font-size: 16px; line-height: 1.7; max-width: 540px; margin: 22px auto 0; }
+  .hero-cta-row { display: flex; gap: 14px; justify-content: center; margin-top: 34px; flex-wrap: wrap; }
+
+  .btn-brass { display: inline-flex; align-items: center; gap: 8px; background: var(--brass); color: var(--ink); border: none; padding: 13px 22px; border-radius: 2px; font-weight: 600; font-size: 14px; cursor: pointer; transition: background 0.15s ease; }
+  .btn-brass:hover { background: var(--brass-light); }
+  .btn-brass:disabled { opacity: 0.6; cursor: default; }
+  .btn-ghost { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--ivory); border: 1px solid var(--line); padding: 13px 22px; border-radius: 2px; font-weight: 600; font-size: 14px; cursor: pointer; transition: border-color 0.15s ease; }
+  .btn-ghost:hover { border-color: var(--brass); }
+
+  /* ---- Filter bar ---- */
+  .filter-bar { max-width: 1600px; margin: 0 auto; padding: 0 24px 28px; display: flex; align-items: flex-end; gap: 28px; flex-wrap: wrap; }
+  .filter-group { display: flex; flex-direction: column; gap: 8px; }
+  .filter-label { font-size: 11px; color: var(--stone-dim); text-transform: uppercase; letter-spacing: 0.08em; }
+  .pill-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill { background: transparent; border: 1px solid var(--line); color: var(--stone); padding: 7px 14px; border-radius: 20px; font-size: 13px; cursor: pointer; transition: all 0.15s ease; }
+  .pill:hover { color: var(--ivory); border-color: var(--brass); }
+  .pill-active { background: var(--brass); border-color: var(--brass); color: var(--ink); font-weight: 600; }
+  .filter-search { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); padding: 8px 2px; color: var(--stone); flex: 1; min-width: 200px; }
+  .filter-search input { background: none; border: none; outline: none; color: var(--ivory); font-size: 14px; width: 100%; }
+  .filter-search input::placeholder { color: var(--stone-dim); }
+  .filter-count { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--stone-dim); margin-left: auto; white-space: nowrap; }
+
+  /* ---- Grid / cards ---- */
+  .ledger-grid { max-width: 1600px; margin: 0 auto; padding: 0 24px 80px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .ledger-card { background: var(--ink-2); border: 1px solid var(--line); border-radius: 3px; overflow: hidden; cursor: pointer; transition: transform 0.18s ease, border-color 0.18s ease; }
+  .ledger-card:hover { transform: translateY(-3px); border-color: var(--brass); }
+  .ledger-photo-wrap { position: relative; aspect-ratio: 4/3; overflow: hidden; }
+  .ledger-photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .type-badge { position: absolute; top: 12px; left: 12px; background: rgba(21,19,15,0.78); border: 1px solid var(--line); color: var(--brass-light); font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 20px; display: flex; align-items: center; gap: 5px; }
+  .seal-wrap { position: absolute; top: 12px; right: 12px; }
+  .seal-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 20px; }
+  .seal-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+  .ledger-body { padding: 18px 18px 20px; }
+  .ledger-code { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--stone-dim); letter-spacing: 0.06em; }
+  .ledger-title { font-size: 20px; color: var(--ivory); margin: 4px 0 8px; }
+  .ledger-loc { display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--stone); margin: 0 0 12px; }
+  .ledger-specs { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--stone); }
+  .ledger-specs span { display: flex; align-items: center; gap: 5px; }
+  .ledger-divider { height: 1px; background: var(--line); margin: 14px 0; }
+  .ledger-footer { display: flex; align-items: center; justify-content: space-between; }
+  .ledger-price { font-family: 'IBM Plex Mono', monospace; font-size: 17px; color: var(--brass-light); }
+  .ledger-link { font-size: 12px; color: var(--stone); display: flex; align-items: center; gap: 3px; }
+  .ledger-card:hover .ledger-link { color: var(--brass-light); }
+
+  .empty-state, .loading-state { max-width: 1600px; margin: 0 auto; padding: 60px 24px; text-align: center; color: var(--stone); }
+  .empty-sub { font-size: 13px; color: var(--stone-dim); margin-top: 6px; }
+  .loading-state { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .spin { animation: spin 1s linear infinite; color: var(--brass); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ---- Overlay / detail ---- */
+  .overlay-backdrop { position: fixed; inset: 0; background: rgba(10,9,7,0.82); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 24px; overflow-y: auto; }
+  .overlay-panel { background: var(--ink-2); border: 1px solid var(--line); max-width: 980px; width: 100%; border-radius: 4px; position: relative; max-height: 88vh; overflow-y: auto; }
+  .overlay-close { position: absolute; top: 16px; right: 16px; z-index: 2; background: rgba(21,19,15,0.7); border: 1px solid var(--line); color: var(--ivory); border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .overlay-grid { display: grid; grid-template-columns: 1.1fr 1fr; }
+  .overlay-gallery { background: var(--ink); }
+  .overlay-main-img { position: relative; display: flex; align-items: center; justify-content: center; max-height: 520px; background: var(--ink); }
+  .overlay-main-img img { width: 100%; height: 100%; max-height: 520px; object-fit: contain; display: block; }
+  .gallery-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(21,19,15,0.7); border: 1px solid var(--line); color: var(--ivory); border-radius: 50%; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .gallery-nav.left { left: 12px; } .gallery-nav.right { right: 12px; }
+  .thumb-row { display: flex; gap: 6px; padding: 10px; }
+  .thumb { width: 56px; height: 44px; border: 1px solid var(--line); border-radius: 2px; overflow: hidden; padding: 0; cursor: pointer; opacity: 0.6; background: none; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb-active { opacity: 1; border-color: var(--brass); }
+  .overlay-details { padding: 44px 32px 32px; }
+  .overlay-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .overlay-title { font-size: 28px; color: var(--ivory); margin-bottom: 6px; }
+  .overlay-price { font-family: 'IBM Plex Mono', monospace; font-size: 24px; color: var(--brass-light); margin: 14px 0 18px; }
+  .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin-bottom: 18px; }
+  .spec-grid div { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--stone); }
+  .spec-grid svg { color: var(--brass); flex-shrink: 0; }
+  .overlay-desc { font-size: 14px; line-height: 1.7; color: var(--stone); margin-bottom: 18px; }
+  .amenity-list { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 8px; }
+  .amenity-item { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--stone); }
+  .amenity-item svg { color: #6E9C80; }
+
+  /* ---- Inquiry form ---- */
+  .inquiry-form { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+  .inquiry-form h4 { color: var(--ivory); font-size: 15px; margin-bottom: 4px; }
+  .form-row { display: flex; gap: 10px; }
+  .inquiry-form input, .inquiry-form textarea { background: var(--ink); border: 1px solid var(--line); border-radius: 2px; padding: 10px 12px; font-size: 13px; outline: none; width: 100%; resize: vertical; }
+  .inquiry-form input:focus, .inquiry-form textarea:focus { border-color: var(--brass); }
+  .inquiry-form input::placeholder, .inquiry-form textarea::placeholder { color: var(--stone-dim); }
+  .inquiry-form .btn-brass { align-self: flex-start; margin-top: 4px; }
+  .form-error { color: #C79383; font-size: 12px; }
+  .inquiry-sent { display: flex; align-items: center; gap: 10px; color: #8FBBA0; font-size: 14px; margin-top: 10px; }
+
+  /* ---- Profile page ---- */
+  .profile-page { max-width: 1000px; margin: 0 auto; padding: 72px 24px 90px; }
+  .profile-hero { display: grid; grid-template-columns: 300px 1fr; gap: 48px; align-items: start; }
+  .profile-photo-wrap { aspect-ratio: 3/4; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+  .profile-photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .profile-name { font-size: 40px; color: var(--ivory); margin: 6px 0 4px; }
+  .profile-title { color: var(--brass-light); font-size: 14px; margin-bottom: 18px; }
+  .profile-bio { color: var(--stone); font-size: 15px; line-height: 1.75; max-width: 560px; }
+  .credential-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 30px; }
+  .credential-chip { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--stone); border: 1px solid var(--line); padding: 7px 12px; border-radius: 20px; }
+  .credential-chip svg { color: var(--brass); }
+  .whatsapp-fab { position: fixed; right: 22px; bottom: 22px; z-index: 60; display: flex; align-items: center; gap: 8px; background: #25D366; color: #0b1a10; border: none; padding: 13px 18px; border-radius: 30px; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.35); }
+  .whatsapp-fab:hover { background: #2fe376; }
+  .quote-icon { color: var(--brass); margin-bottom: 10px; }
+  .placeholder-note { text-align: center; font-size: 11.5px; color: var(--stone-dim); margin-top: 18px; font-style: italic; }
+
+  /* ---- Footer ---- */
+  .site-footer { border-top: 1px solid var(--line); padding: 48px 24px 24px; }
+  .footer-grid { max-width: 1600px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+  .footer-brand { color: var(--brass-light); margin-bottom: 8px; }
+  .footer-tagline { color: var(--stone-dim); font-size: 13px; }
+  .footer-contact, .footer-social { display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: var(--stone); }
+  .footer-contact a, .footer-social a, .footer-contact span { display: flex; align-items: center; gap: 8px; }
+  .footer-contact svg, .footer-social svg { color: var(--brass); }
+  .footer-bottom { max-width: 1600px; margin: 32px auto 0; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12px; color: var(--stone-dim); text-align: center; }
+
+  /* ---- View toggling ---- */
+  #view-profile.hidden, #view-home.hidden { display: none; }
+
+  /* ---- Responsive ---- */
+  @media (min-width: 1150px) and (max-width: 1499px) {
+    .ledger-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  @media (min-width: 1500px) {
+    .ledger-grid { grid-template-columns: repeat(6, 1fr); }
+  }
+
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+    .nav-burger { display: block; }
+    .ledger-grid { grid-template-columns: 1fr; }
+    .overlay-grid { grid-template-columns: 1fr; }
+    .overlay-details { padding: 24px; }
+    .profile-hero { grid-template-columns: 1fr; }
+    .profile-photo-wrap { max-width: 220px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+    .filter-count { margin-left: 0; }
+  }
+
+  @media (min-width: 861px) and (max-width: 1149px) {
+    .ledger-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================= NAV ============================= -->
+<header class="nav-shell">
+  <div class="nav-inner">
+    <button class="brand-mark" id="brand-btn"></button>
+    <nav class="nav-links">
+      <button class="nav-link active" data-view="home">Listings</button>
+      <button class="nav-link" data-view="profile">About</button>
+      <a class="nav-link" href="#contact">Contact</a>
+      <a class="nav-link" href="admin.html" target="_blank" rel="noopener">Admin</a>
+    </nav>
+    <button class="nav-burger" id="nav-burger" aria-label="Toggle menu"></button>
+  </div>
+  <div class="nav-mobile" id="nav-mobile">
+    <button data-view="home">Listings</button>
+    <button data-view="profile">About</button>
+    <a href="#contact">Contact</a>
+    <a href="admin.html" target="_blank" rel="noopener">Admin</a>
+  </div>
+</header>
+
+<main>
+  <!-- ============================= HOME VIEW ============================= -->
+  <section id="view-home">
+    <section class="hero">
+      <svg class="skyline-svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <g id="skyline-group" style="transition: transform 0.2s ease-out;">
+          <g stroke="var(--brass)" stroke-width="1.1" fill="none" opacity="0.4">
+            <rect x="40" y="200" width="90" height="220" />
+            <rect x="150" y="130" width="70" height="290" />
+            <rect x="240" y="230" width="120" height="190" />
+            <polyline points="400,420 400,270 460,205 520,270 520,420" />
+            <rect x="560" y="160" width="80" height="260" />
+            <rect x="660" y="95" width="60" height="325" />
+            <rect x="742" y="215" width="110" height="205" />
+            <polyline points="890,420 890,290 950,235 1010,290 1010,420" />
+            <rect x="1050" y="170" width="95" height="250" />
+            <line x1="0" y1="420" x2="1200" y2="420" />
+          </g>
+        </g>
+      </svg>
+      <div class="hero-inner">
+        <p class="eyebrow">Residential &amp; Commercial · Mumbra</p>
+        <h1 class="hero-title">Property,<br />elevated.</h1>
+        <p class="hero-sub">Curated addresses across Maharashtra, handled with the discretion and precision of a private office — from first homes to grade-A commercial acquisitions.</p>
+        <div class="hero-cta-row">
+          <button class="btn-brass" id="hero-browse-btn">Browse Listings <span class="ic-arrow"></span></button>
+          <button class="btn-ghost" id="hero-profile-btn">Meet Masihuddin</button>
+        </div>
+      </div>
+    </section>
+
+
+    <div id="listings-anchor">
+      <div class="filter-bar">
+        <div class="filter-group">
+          <span class="filter-label">Type</span>
+          <div class="pill-row" id="type-pills"></div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Status</span>
+          <div class="pill-row" id="status-pills"></div>
+        </div>
+        <div class="filter-search">
+          <span id="search-icon"></span>
+          <input type="text" id="search-input" placeholder="Search by title or location…" />
+        </div>
+        <span class="filter-count" id="filter-count"></span>
+      </div>
+      <div id="grid-container"></div>
+    </div>
+
+    <footer class="site-footer" id="contact">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-mark footer-brand" id="footer-brand"></div>
+          <p class="footer-tagline">Property, elevated.</p>
+        </div>
+        <div class="footer-contact" id="footer-contact"></div>
+        <div class="footer-social" id="footer-social"></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="footer-year"></span> ISMAIL REAL ESTATE. All rights reserved.</span></div>
+	  <div class="footer-bottom"><span>© <span id="footer-year"></span> Design by Itransform Technology</span></div>
+    </footer>
+  </section>
+
+  <!-- ============================= PROFILE VIEW ============================= -->
+  <section id="view-profile" class="hidden">
+    <section class="profile-page">
+      <div class="profile-hero">
+        <div class="profile-photo-wrap">
+          <img src="https://iili.io/CgtTOVn.jpg" alt="Masihuddin" />
+        </div>
+        <div class="profile-intro">
+          <p class="eyebrow">About ISMAIL REAL ESTATE</p>
+          <h1 class="profile-name">Masihuddin Sheikh</h1>
+          <p class="profile-title">Founder &amp; Principal Broker</p>
+          <p class="profile-bio">Masihuddin has spent the last fifteen years advising families and companies across Maharashtra on residential and commercial real estate — from first apartments to multi-crore commercial acquisitions. ISMAIL REAL ESTATE was founded on a simple idea: property decisions deserve the same discretion, rigour and personal attention as any other major financial decision.</p>
+          <div class="credential-row" id="credential-row"></div>
+          <div class="hero-cta-row">
+            <a class="btn-brass" href="tel:+919892691203" id="profile-call-btn">Call Masihuddin</a>
+            <button class="btn-ghost" id="profile-listings-btn">View Listings <span class="ic-arrow"></span></button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-mark footer-brand" id="footer-brand-2"></div>
+          <p class="footer-tagline">Property, elevated.</p>
+        </div>
+        <div class="footer-contact" id="footer-contact-2"></div>
+        <div class="footer-social" id="footer-social-2"></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="footer-year-2"></span> ISMAIL REAL ESTATE. All rights reserved.</span></div>
+    </footer>
+  </section>
+</main>
+
+<!-- Property detail overlay is injected here -->
+<div id="overlay-root"></div>
+
+<button class="whatsapp-fab" id="whatsapp-fab" type="button" aria-label="Connect on WhatsApp"></button>
+
+<script>
+/* =========================================================================
+   BRAND / AGENT CONFIG — edit these to match the real business & person.
+   ========================================================================= */
+const BRAND = {
+  name: "ISMAIL REAL ESTATE",
+  city: "Mumbra",
+  tagline: "Property, elevated.",
+};
+
+const AGENT = {
+  name: "Masihuddin Shaikh",
+  title: "Founder & Principal Broker",
+  phone: "+91 9819219107",
+  whatsapp: "919819219107", // digits only, country code, no + no spaces
+  email: "masihuddinshaikh56@gmail.com ",
+  instagram: "@ismailrealestate",
+  instagramUrl: "https://instagram.com/ismailrealestate", // TODO: swap in real handle URL
+  facebook: "Ismail Real Estate",
+  facebookUrl: "https://facebook.com/ismailrealestate", // TODO: swap in real page URL
+};
+
+const CREDENTIALS = [
+  { icon: "award", label: "RERA Registered Agent" },
+  { icon: "briefcase", label: "RENA NO : A031332600816" },
+  { icon: "landmark", label: "2+ Years in Real Estate Advisory" },
+];
+
+/* =========================================================================
+   DATA LAYER
+   Static demo data ships by default. To connect a real backend later:
+     1. Set USE_MOCK_DATA to false.
+     2. Set API_BASE_URL to your backend (a REST API, Google Apps Script
+        Web App, Firebase Function, etc).
+     3. Make sure it returns JSON shaped like the objects in MOCK_LISTINGS.
+   Nothing else in this file needs to change — every render call reads
+   listings through fetchListings() / submitInquiry() below.
+   ========================================================================= */
+const USE_MOCK_DATA = false; // flip to false once API_BASE_URL below is set and the Apps Script is deployed
+const API_BASE_URL = "https://script.google.com/macros/s/AKfycbyzj-C0sgo35iRPOmigOawRjRvRrw_gRnq08vjWym_A39WoqmTtYOn0wSxwdXOqlWLC/exec";
+
+const MOCK_LISTINGS = [
+  { id: "l1", code: "APX-014", title: "Riverside Villa", type: "Residential", category: "Villa", status: "Available",
+    price: 42000000, location: "Koregaon Park, Pune", sqft: 3800, beds: 4, baths: 4, year: 2021,
+    image: "https://images.unsplash.com/photo-1613977257363-707ba9348227?w=1200&q=80&auto=format&fit=crop",
+    gallery: [
+      "https://images.unsplash.com/photo-1613977257363-707ba9348227?w=1200&q=80&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=80&auto=format&fit=crop",
+    ],
+    description: "A four-bedroom villa set back from the road behind mature landscaping, with a double-height living room and a private garden that backs onto the river promenade.",
+    amenities: ["24x7 Security", "Private Garden", "Covered Parking (3)", "Power Backup", "Clubhouse Access"] },
+
+  { id: "l2", code: "APX-021", title: "Skyline Residence", type: "Residential", category: "Apartment", status: "Available",
+    price: 18500000, location: "Bandra West, Mumbai", sqft: 1450, beds: 3, baths: 3, year: 2019,
+    image: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1200&q=80&auto=format&fit=crop",
+    gallery: [
+      "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1200&q=80&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?w=1200&q=80&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&q=80&auto=format&fit=crop",
+    ],
+    description: "High-floor three-bedroom residence with unobstructed sea-facing views, a modular kitchen, and access to a residents-only rooftop deck.",
+    amenities: ["Sea View", "Modular Kitchen", "Rooftop Deck", "Gymnasium", "Reserved Parking"] },
+
+  { id: "l3", code: "APX-009", title: "Heritage Bungalow", type: "Residential", category: "Bungalow", status: "Under Offer",
+    price: 26000000, location: "Gangapur Road, Nashik", sqft: 2900, beds: 4, baths: 3, year: 1998,
+    image: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1200&q=80&auto=format&fit=crop",
+    gallery: [
+      "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1200&q=80&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1200&q=80&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=1200&q=80&auto=format&fit=crop",
+    ],
+    description: "A restored 1990s bungalow on a quiet tree-lined street, with a wraparound veranda and mature orchard trees on an oversized plot.",
+    amenities: ["Private Orchard", "Veranda", "Servant Quarters", "Borewell", "Ample Parking"] },
+
+  { id: "l4", code: "APX-032", title: "Garden Duplex", type: "Residential", category: "Duplex", status: "Available",
+    price: 9500000, location: "Cidco, Chhatrapati Sambhajinagar", sqft: 1850, beds: 3, baths: 2, year: 2022,
+    image: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1200&q=80&auto=format&fit=crop",
+    gallery: [
+      "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1200&q=80&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=1200&q=80&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200&q=80&auto=format&fit=crop",
+    ],
+    description: "A new-build duplex with a private lawn, double-height living area, and an attached study on the ground floor.",
+    amenities: ["Private Lawn", "Study Room", "Covered Parking (2)", "Solar Water Heating", "Gated Community"] },
+
+  { id: "l5", code: "APX-041", title: "BKC Corporate Suite", type: "Commercial", category: "Office", status: "Available",
+    price: 38000000, location: "Bandra Kurla Complex, Mumbai", sqft: 4200, config: "Grade-A · Floor 11", year: 2020,
+    image: "https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=1200&q=80&auto=format&fit=crop",
+    gallery: [
+      "https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=1200&q=80&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1541746972996-4e0b0f43e02a?w=1200&q=80&auto=format&fit=crop",
+    ],
+    description: "A fitted, move-in-ready office floor in a Grade-A tower with panoramic city views, ideal for a mid-size corporate headquarters.",
+    amenities: ["Central AC", "High-Speed Elevators", "24x7 Access", "Cafeteria in Building", "Basement Parking"] },
+
+  { id: "l6", code: "APX-018", title: "High Street Retail Unit", type: "Commercial", category: "Retail", status: "Available",
+    price: 12000000, location: "FC Road, Pune", sqft: 950, config: "Ground Floor · Frontage 22ft", year: 2015,
+    image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80&auto=format&fit=crop",
+    gallery: [
+      "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1200&q=80&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1524230659092-07f99a75c013?w=1200&q=80&auto=format&fit=crop",
+    ],
+    description: "Ground-floor retail frontage on one of Pune's busiest high streets, with strong footfall and prior use as a flagship apparel store.",
+    amenities: ["High Footfall Street", "Wide Frontage", "Storage Mezzanine", "Signage Rights", "Nearby Parking"] },
+
+  { id: "l7", code: "APX-027", title: "Business Park Unit", type: "Commercial", category: "Office", status: "Sold",
+    price: 8500000, location: "MIDC, Nashik", sqft: 1600, config: "Grade-B · Ground Floor", year: 2017,
+    image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200&q=80&auto=format&fit=crop",
+    gallery: [
+      "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200&q=80&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1462826303086-329426d1aef5?w=1200&q=80&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1200&q=80&auto=format&fit=crop",
+    ],
+    description: "A compact ground-floor office unit within a gated business park, previously fitted out for a 25-seat operations team.",
+    amenities: ["Gated Business Park", "Dedicated Parking", "Power Backup", "Loading Access", "Security"] },
+
+  { id: "l8", code: "APX-005", title: "Highway-Facing Plot", type: "Commercial", category: "Land", status: "Available",
+    price: 6500000, location: "Sillod Road, Chhatrapati Sambhajinagar", sqft: 6000, config: "NA Plot · Highway Frontage", year: null,
+    image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200&q=80&auto=format&fit=crop",
+    gallery: [
+      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200&q=80&auto=format&fit=crop",
+    ],
+    description: "A cleared, NA-converted plot with direct highway frontage, suited for a warehouse, showroom or fuel outlet development.",
+    amenities: ["Highway Frontage", "NA Converted", "Clear Title", "Electricity Line Nearby", "Level Ground"] },
+];
+
+async function fetchListings() {
+  if (USE_MOCK_DATA) {
+    await new Promise((r) => setTimeout(r, 300));
+    return MOCK_LISTINGS;
+  }
+  // Apps Script serves everything from one URL, routed via ?action=
+  // A unique "_" param + cache: "no-store" stop the browser (or any CDN in
+  // front of script.google.com) from serving a stale cached response after
+  // a new listing has just been added.
+  // An AbortController timeout means a hung request fails loudly after 15s
+  // instead of leaving the page stuck on "Loading listings…" forever.
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 15000);
+  try {
+    const res = await fetch(`${API_BASE_URL}?action=listings&_=${Date.now()}`, {
+      cache: "no-store",
+      signal: controller.signal,
+    });
+    if (!res.ok) throw new Error(`Failed to load listings (HTTP ${res.status})`);
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    if (!Array.isArray(data)) throw new Error("Backend didn't return a list of listings — check the Apps Script response.");
+    return data;
+  } catch (err) {
+    if (err.name === "AbortError") throw new Error("Request to the backend timed out after 15s.");
+    throw err;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
+async function submitInquiry(payload) {
+  if (USE_MOCK_DATA) {
+    await new Promise((r) => setTimeout(r, 450));
+    console.log("Inquiry captured (demo mode — no backend connected):", payload);
+    return { ok: true };
+  }
+  const res = await fetch(`${API_BASE_URL}?action=inquiry`, {
+    method: "POST",
+    // Content-Type must stay text/plain — application/json triggers a CORS
+    // preflight (OPTIONS) request that Apps Script web apps don't handle.
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) throw new Error("Failed to submit inquiry");
+  const data = await res.json();
+  if (data.error) throw new Error(data.error);
+  return data;
+}
+
+/* =========================================================================
+   HELPERS
+   ========================================================================= */
+function formatINR(value) {
+  const v = Number(value) || 0;
+  if (v >= 10000000) {
+    const c = v / 10000000;
+    return `₹${c % 1 === 0 ? c.toFixed(0) : c.toFixed(2)} Cr`;
+  }
+  if (v >= 100000) {
+    const l = v / 100000;
+    return `₹${l % 1 === 0 ? l.toFixed(0) : l.toFixed(1)} L`;
+  }
+  return `₹${v.toLocaleString("en-IN")}`;
+}
+
+function escapeHtml(str) {
+  const div = document.createElement("div");
+  div.textContent = str == null ? "" : String(str);
+  return div.innerHTML;
+}
+
+const STATUS_STYLES = {
+  Available: { bg: "rgba(76,124,98,0.18)", fg: "#8FBBA0", dot: "#6E9C80" },
+  "Under Offer": { bg: "rgba(198,161,91,0.18)", fg: "#D9BC81", dot: "#C6A15B" },
+  Sold: { bg: "rgba(140,74,59,0.2)", fg: "#C79383", dot: "#8C4A3B" },
+};
+
+/* ---- tiny inline-SVG icon set (no external icon library needed) ---- */
+const ICON_PATHS = {
+  home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',
+  building: '<rect x="4" y="2" width="16" height="20" rx="1"/><path d="M8 6h1M8 10h1M8 14h1M8 18h1M15 6h1M15 10h1M15 14h1M15 18h1"/>',
+  mapPin: '<path d="M12 21s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.3"/>',
+  bed: '<path d="M2 18v-6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v6"/><path d="M2 18v2M22 18v2"/><path d="M2 12V8a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v2"/><path d="M13 12V9a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v3"/>',
+  bath: '<path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-3Z"/><path d="M4 12V6a2 2 0 0 1 3.2-1.6"/><line x1="2" y1="20" x2="22" y2="20"/>',
+  maximize: '<path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/>',
+  phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2.2 2A18 18 0 0 1 3 5.2 2 2 0 0 1 5 4Z"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="1"/><path d="m4 6 8 7 8-7"/>',
+  search: '<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.2" y2="16.2"/>',
+  x: '<line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/>',
+  chevronLeft: '<polyline points="15 5 8 12 15 19"/>',
+  chevronRight: '<polyline points="9 5 16 12 9 19"/>',
+  check: '<circle cx="12" cy="12" r="9"/><polyline points="8 12.5 11 15.5 16 9"/>',
+  menu: '<line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>',
+  arrowUpRight: '<line x1="6" y1="18" x2="18" y2="6"/><polyline points="8 6 18 6 18 16"/>',
+  award: '<circle cx="12" cy="8" r="5"/><path d="m9 12.5-1.5 7 4.5-2 4.5 2-1.5-7"/>',
+  briefcase: '<rect x="3" y="7" width="18" height="12" rx="1.5"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+  landmark: '<line x1="4" y1="21" x2="20" y2="21"/><line x1="5" y1="10" x2="5" y2="18"/><line x1="10" y1="10" x2="10" y2="18"/><line x1="14" y1="10" x2="14" y2="18"/><line x1="19" y1="10" x2="19" y2="18"/><polygon points="12 3 21 8 3 8"/>',
+  instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor"/>',
+  facebook: '<path d="M15 8.5h-2a1 1 0 0 0-1 1V12h3l-.4 3h-2.6v7h-3v-7H8v-3h1v-2.2C9 7.6 10.5 6 13 6h2v2.5Z"/>',
+  whatsapp: '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Z"/><path d="M8.5 8.3c.2-.5.4-.5.6-.5h.5c.2 0 .4 0 .6.4.2.5.7 1.7.7 1.8.1.1.1.3 0 .4-.1.2-.1.3-.3.5-.1.2-.3.3-.4.5-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.5 1.5.3.1.5.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.2.1 1.5.7 1.8.8.3.1.5.2.5.3.1.2.1.9-.2 1.6-.3.7-1.6 1.4-2.2 1.4-.6 0-1.3.1-4.3-1.2-3.6-1.6-5.9-5.3-6.1-5.5-.2-.3-1.4-1.9-1.4-3.6 0-1.7.9-2.5 1.2-2.9Z" fill="currentColor" stroke="none"/>',
+  quote: '<path d="M7 8c-2 1-3 2.6-3 5v3h5v-6H6c.2-1 1-2 2-2.5Z"/><path d="M16 8c-2 1-3 2.6-3 5v3h5v-6h-3c.2-1 1-2 2-2.5Z"/>',
+  loader: '<line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="7.8" y2="7.8"/><line x1="16.2" y1="16.2" x2="19.1" y2="19.1"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.9" y1="19.1" x2="7.8" y2="16.2"/><line x1="16.2" y1="7.8" x2="19.1" y2="4.9"/>',
+};
+function icon(name, size = 14, extraClass = "") {
+  const path = ICON_PATHS[name] || "";
+  return `<svg class="icon ${extraClass}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
+}
+function statusBadge(status) {
+  const s = STATUS_STYLES[status] || STATUS_STYLES.Available;
+  return `<span class="seal-badge" style="background:${s.bg};color:${s.fg}"><span class="seal-dot" style="background:${s.dot}"></span>${escapeHtml(status)}</span>`;
+}
+
+/* =========================================================================
+   APP STATE
+   ========================================================================= */
+let allListings = [];
+let loading = true;
+let loadError = null;
+let filters = { type: "All", status: "All", query: "" };
+let currentGalleryIndex = 0;
+
+/* =========================================================================
+   STATIC SHELL RENDER (nav brand, footer, stats, filter pills, profile) —
+   built once from BRAND/AGENT/CREDENTIALS config above.
+   ========================================================================= */
+function renderStaticShell() {
+  document.title = `${BRAND.name} — ${BRAND.tagline}`;
+
+  const brandHTML = `${icon("building", 20)}<span>${escapeHtml(BRAND.name)}</span>`;
+  document.getElementById("brand-btn").innerHTML = brandHTML;
+  document.getElementById("footer-brand").innerHTML = brandHTML;
+  document.getElementById("footer-brand-2").innerHTML = brandHTML;
+
+  document.getElementById("nav-burger").innerHTML = icon("menu", 22);
+
+  document.getElementById("hero-browse-btn").querySelector(".ic-arrow")?.remove();
+  document.getElementById("hero-browse-btn").insertAdjacentHTML("beforeend", icon("arrowUpRight", 16));
+  document.getElementById("profile-listings-btn").querySelector(".ic-arrow")?.remove();
+  document.getElementById("profile-listings-btn").insertAdjacentHTML("beforeend", icon("arrowUpRight", 16));
+  document.getElementById("profile-call-btn").innerHTML = `${icon("phone", 15)} Call ${escapeHtml(AGENT.name.split(" ")[0])}`;
+
+  document.getElementById("search-icon").innerHTML = icon("search", 15);
+
+  // Filter pills
+  const types = ["All", "Residential", "Commercial"];
+  const statuses = ["All", "Available", "Under Offer", "Sold"];
+  document.getElementById("type-pills").innerHTML = types.map(t =>
+    `<button class="pill ${filters.type === t ? "pill-active" : ""}" data-filter="type" data-value="${t}">${t}</button>`
+  ).join("");
+  document.getElementById("status-pills").innerHTML = statuses.map(s =>
+    `<button class="pill ${filters.status === s ? "pill-active" : ""}" data-filter="status" data-value="${s}">${s}</button>`
+  ).join("");
+
+  // Footer contact / social (both copies — home view + profile view)
+  const contactHTML = `
+    <a href="tel:${AGENT.phone.replace(/\s/g, "")}">${icon("phone", 14)} ${escapeHtml(AGENT.phone)}</a>
+    <a href="mailto:${AGENT.email}">${icon("mail", 14)} ${escapeHtml(AGENT.email)}</a>
+    <span>${icon("mapPin", 14)} ${escapeHtml(BRAND.city)}</span>`;
+  const socialHTML = `
+    <a href="${escapeHtml(AGENT.instagramUrl)}" target="_blank" rel="noopener">${icon("instagram", 16)} ${escapeHtml(AGENT.instagram)}</a>
+    <a href="${escapeHtml(AGENT.facebookUrl)}" target="_blank" rel="noopener">${icon("facebook", 16)} ${escapeHtml(AGENT.facebook)}</a>`;
+  document.getElementById("footer-contact").innerHTML = contactHTML;
+  document.getElementById("footer-contact-2").innerHTML = contactHTML;
+  document.getElementById("footer-social").innerHTML = socialHTML;
+  document.getElementById("footer-social-2").innerHTML = socialHTML;
+  document.getElementById("footer-year").textContent = new Date().getFullYear();
+  document.getElementById("footer-year-2").textContent = new Date().getFullYear();
+
+  // Profile credentials
+  document.getElementById("credential-row").innerHTML = CREDENTIALS.map(c =>
+    `<span class="credential-chip">${icon(c.icon, 14)} ${escapeHtml(c.label)}</span>`
+  ).join("");
+}
+
+/* =========================================================================
+   LISTINGS GRID
+   ========================================================================= */
+function getFilteredListings() {
+  return allListings.filter((p) => {
+    if (filters.type !== "All" && p.type !== filters.type) return false;
+    if (filters.status !== "All" && p.status !== filters.status) return false;
+    if (filters.query) {
+      const q = filters.query.toLowerCase();
+      const title = (p.title || "").toLowerCase();
+      const location = (p.location || "").toLowerCase();
+      if (!title.includes(q) && !location.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function cardHTML(p) {
+  const isRes = p.type === "Residential";
+  const sqftLabel = (Number(p.sqft) || 0).toLocaleString("en-IN");
+  const specsHTML = isRes
+    ? `<span>${icon("bed", 13)} ${p.beds ?? "–"} Bed</span><span>${icon("bath", 13)} ${p.baths ?? "–"} Bath</span><span>${icon("maximize", 13)} ${sqftLabel} sqft</span>`
+    : `<span>${escapeHtml(p.config || "")}</span><span>${icon("maximize", 13)} ${sqftLabel} sqft</span>`;
+  return `
+    <article class="ledger-card" data-id="${p.id}" tabindex="0">
+      <div class="ledger-photo-wrap">
+        <img src="${p.image || ""}" alt="${escapeHtml(p.title || "")}" loading="lazy" />
+        <span class="type-badge">${icon(isRes ? "home" : "building", 12)} ${escapeHtml(p.category || "")}</span>
+        <div class="seal-wrap">${statusBadge(p.status || "Available")}</div>
+      </div>
+      <div class="ledger-body">
+        <div class="ledger-code">${escapeHtml(p.code || "")}</div>
+        <h3 class="ledger-title">${escapeHtml(p.title || "Untitled listing")}</h3>
+        <p class="ledger-loc">${icon("mapPin", 13)} ${escapeHtml(p.location || "")}</p>
+        <div class="ledger-specs">${specsHTML}</div>
+        <div class="ledger-divider"></div>
+        <div class="ledger-footer">
+          <span class="ledger-price">${formatINR(p.price)}</span>
+          <span class="ledger-link">Details ${icon("arrowUpRight", 14)}</span>
+        </div>
+      </div>
+    </article>`;
+}
+
+function renderGrid() {
+  const container = document.getElementById("grid-container");
+  try {
+    if (loading) {
+      container.innerHTML = `<div class="loading-state">${icon("loader", 22, "spin")}<span>Loading listings…</span></div>`;
+      document.getElementById("filter-count").textContent = "";
+      return;
+    }
+    const filtered = getFilteredListings();
+    document.getElementById("filter-count").textContent = `${filtered.length} listing${filtered.length === 1 ? "" : "s"}`;
+
+    if (filtered.length === 0) {
+      container.innerHTML = loadError
+        ? `<div class="empty-state"><p>Couldn't load listings from the server.</p><p class="empty-sub">${escapeHtml(loadError)}</p></div>`
+        : `<div class="empty-state"><p>No listings match those filters right now.</p><p class="empty-sub">Try widening the price range or clearing the search.</p></div>`;
+      return;
+    }
+    container.innerHTML = `<div class="ledger-grid">${filtered.map(cardHTML).join("")}</div>`;
+  } catch (err) {
+    // A render error now surfaces on screen (and in the console) instead of
+    // silently leaving the page stuck on the loading spinner.
+    console.error("renderGrid failed:", err);
+    container.innerHTML = `<div class="empty-state"><p>Something went wrong showing listings.</p><p class="empty-sub">Open the browser console (F12 → Console) for details. Error: ${escapeHtml(err.message)}</p></div>`;
+  }
+}
+
+/* =========================================================================
+   PROPERTY DETAIL OVERLAY
+   ========================================================================= */
+function openDetail(id) {
+  const property = allListings.find((l) => l.id === id);
+  if (!property) return;
+  currentGalleryIndex = 0;
+  renderOverlay(property);
+}
+
+function closeDetail() {
+  document.getElementById("overlay-root").innerHTML = "";
+}
+
+function renderOverlay(property) {
+  const gallery = property.gallery && property.gallery.length ? property.gallery : [property.image];
+  const isRes = property.type === "Residential";
+
+  const specGridHTML = isRes
+    ? `<div>${icon("bed", 16)}<span>${property.beds} Bedrooms</span></div>
+       <div>${icon("bath", 16)}<span>${property.baths} Bathrooms</span></div>
+       <div>${icon("maximize", 16)}<span>${property.sqft.toLocaleString("en-IN")} sqft</span></div>
+       <div>${icon("building", 16)}<span>${escapeHtml(property.category)}</span></div>`
+    : `<div>${icon("building", 16)}<span>${escapeHtml(property.config || "")}</span></div>
+       <div>${icon("maximize", 16)}<span>${property.sqft.toLocaleString("en-IN")} sqft</span></div>`;
+  const yearHTML = property.year ? `<div>${icon("landmark", 16)}<span>Built ${property.year}</span></div>` : "";
+
+  const amenitiesHTML = property.amenities.map(a =>
+    `<span class="amenity-item">${icon("check", 13)} ${escapeHtml(a)}</span>`
+  ).join("");
+
+  const galleryNavHTML = gallery.length > 1 ? `
+    <button class="gallery-nav left" id="gallery-prev">${icon("chevronLeft", 18)}</button>
+    <button class="gallery-nav right" id="gallery-next">${icon("chevronRight", 18)}</button>` : "";
+
+  const thumbRowHTML = gallery.length > 1 ? `
+    <div class="thumb-row">
+      ${gallery.map((g, i) => `<button class="thumb ${i === currentGalleryIndex ? "thumb-active" : ""}" data-idx="${i}"><img src="${g}" alt="" /></button>`).join("")}
+    </div>` : "";
+
+  document.getElementById("overlay-root").innerHTML = `
+    <div class="overlay-backdrop" id="overlay-backdrop">
+      <div class="overlay-panel" id="overlay-panel">
+        <button class="overlay-close" id="overlay-close" aria-label="Close">${icon("x", 20)}</button>
+        <div class="overlay-grid">
+          <div class="overlay-gallery">
+            <div class="overlay-main-img">
+              <img id="overlay-main-img" src="${gallery[currentGalleryIndex]}" alt="${escapeHtml(property.title)}" />
+              ${galleryNavHTML}
+            </div>
+            ${thumbRowHTML}
+          </div>
+          <div class="overlay-details">
+            <div class="overlay-header">
+              <span class="ledger-code">${escapeHtml(property.code)}</span>
+              ${statusBadge(property.status)}
+            </div>
+            <h2 class="overlay-title">${escapeHtml(property.title)}</h2>
+            <p class="ledger-loc">${icon("mapPin", 14)} ${escapeHtml(property.location)}</p>
+            <div class="overlay-price">${formatINR(property.price)}</div>
+            <div class="spec-grid">${specGridHTML}${yearHTML}</div>
+            <p class="overlay-desc">${escapeHtml(property.description)}</p>
+            <div class="amenity-list">${amenitiesHTML}</div>
+            <div class="ledger-divider"></div>
+            <div id="inquiry-form-container"></div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+
+  renderInquiryForm(property);
+
+  // wire up overlay-specific events
+  document.getElementById("overlay-backdrop").addEventListener("click", (e) => {
+    if (e.target.id === "overlay-backdrop") closeDetail();
+  });
+  document.getElementById("overlay-close").addEventListener("click", closeDetail);
+
+  const prevBtn = document.getElementById("gallery-prev");
+  const nextBtn = document.getElementById("gallery-next");
+  if (prevBtn) prevBtn.addEventListener("click", () => {
+    currentGalleryIndex = (currentGalleryIndex - 1 + gallery.length) % gallery.length;
+    renderOverlay(property);
+  });
+  if (nextBtn) nextBtn.addEventListener("click", () => {
+    currentGalleryIndex = (currentGalleryIndex + 1) % gallery.length;
+    renderOverlay(property);
+  });
+  document.querySelectorAll(".thumb").forEach((t) => {
+    t.addEventListener("click", () => {
+      currentGalleryIndex = parseInt(t.getAttribute("data-idx"), 10);
+      renderOverlay(property);
+    });
+  });
+}
+
+function renderInquiryForm(property) {
+  const container = document.getElementById("inquiry-form-container");
+  container.innerHTML = `
+    <form class="inquiry-form" id="inquiry-form">
+      <h4>Enquire about this property</h4>
+      <div class="form-row">
+        <input required placeholder="Full name" id="inq-name" />
+        <input required type="tel" placeholder="Phone" id="inq-phone" />
+      </div>
+      <input required type="email" placeholder="Email" id="inq-email" />
+      <textarea placeholder="Message (optional)" rows="3" id="inq-message"></textarea>
+      <button class="btn-brass" type="submit" id="inq-submit">Send Enquiry</button>
+      <p class="form-error" id="inq-error" style="display:none;">Something went wrong — please try again.</p>
+    </form>`;
+
+  document.getElementById("inquiry-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const submitBtn = document.getElementById("inq-submit");
+    const errorEl = document.getElementById("inq-error");
+    errorEl.style.display = "none";
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending…";
+
+    const payload = {
+      name: document.getElementById("inq-name").value,
+      email: document.getElementById("inq-email").value,
+      phone: document.getElementById("inq-phone").value,
+      message: document.getElementById("inq-message").value,
+      propertyId: property.id,
+      propertyTitle: property.title,
+    };
+
+    try {
+      await submitInquiry(payload);
+      container.innerHTML = `
+        <div class="inquiry-sent">
+          ${icon("check", 20)}
+          <p>Thanks — your enquiry has been noted. ${escapeHtml(AGENT.name.split(" ")[0])} will be in touch shortly.</p>
+        </div>`;
+    } catch (err) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Send Enquiry";
+      errorEl.style.display = "block";
+    }
+  });
+}
+
+/* =========================================================================
+   VIEW SWITCHING (Listings <-> About)
+   ========================================================================= */
+function setView(view) {
+  const homeEl = document.getElementById("view-home");
+  const profileEl = document.getElementById("view-profile");
+  homeEl.classList.toggle("hidden", view !== "home");
+  profileEl.classList.toggle("hidden", view !== "profile");
+  document.querySelectorAll(".nav-link[data-view]").forEach((el) => {
+    el.classList.toggle("active", el.getAttribute("data-view") === view);
+  });
+  document.getElementById("nav-mobile").classList.remove("open");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* =========================================================================
+   EVENT WIRING
+   ========================================================================= */
+function wireStaticEvents() {
+  document.getElementById("brand-btn").addEventListener("click", () => setView("home"));
+  const waBtn = document.getElementById("whatsapp-fab");
+  waBtn.innerHTML = `${icon("whatsapp", 18)} Connect on WhatsApp`;
+  waBtn.addEventListener("click", () => {
+    const msg = encodeURIComponent(`Hi ${AGENT.name.split(" ")[0]}, I'd like to know more about a property listing.`);
+    window.open(`https://wa.me/${AGENT.whatsapp}?text=${msg}`, "_blank", "noopener");
+  });
+  document.querySelectorAll("[data-view]").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      if (el.tagName === "A") return; // let #contact anchor behave normally
+      setView(el.getAttribute("data-view"));
+    });
+  });
+  document.getElementById("hero-browse-btn").addEventListener("click", () => {
+    setView("home");
+    setTimeout(() => document.getElementById("listings-anchor").scrollIntoView({ behavior: "smooth" }), 50);
+  });
+  document.getElementById("hero-profile-btn").addEventListener("click", () => setView("profile"));
+  document.getElementById("profile-listings-btn").addEventListener("click", () => setView("home"));
+
+  const burger = document.getElementById("nav-burger");
+  const mobileMenu = document.getElementById("nav-mobile");
+  burger.addEventListener("click", () => mobileMenu.classList.toggle("open"));
+
+  // Filter pills (delegated, since they're re-rendered on filter change)
+  document.getElementById("type-pills").addEventListener("click", (e) => {
+    const btn = e.target.closest(".pill");
+    if (!btn) return;
+    filters.type = btn.getAttribute("data-value");
+    document.querySelectorAll("#type-pills .pill").forEach(p => p.classList.toggle("pill-active", p === btn));
+    renderGrid();
+  });
+  document.getElementById("status-pills").addEventListener("click", (e) => {
+    const btn = e.target.closest(".pill");
+    if (!btn) return;
+    filters.status = btn.getAttribute("data-value");
+    document.querySelectorAll("#status-pills .pill").forEach(p => p.classList.toggle("pill-active", p === btn));
+    renderGrid();
+  });
+
+  // Search — only updates the grid, so the input never loses focus
+  document.getElementById("search-input").addEventListener("input", (e) => {
+    filters.query = e.target.value;
+    renderGrid();
+  });
+
+  // Card clicks (delegated on the grid's parent, since cards are re-rendered)
+  document.getElementById("grid-container").addEventListener("click", (e) => {
+    const card = e.target.closest(".ledger-card");
+    if (card) openDetail(card.getAttribute("data-id"));
+  });
+  document.getElementById("grid-container").addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    const card = e.target.closest(".ledger-card");
+    if (card) openDetail(card.getAttribute("data-id"));
+  });
+
+  // Escape closes the overlay
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeDetail();
+  });
+
+  // Subtle hero skyline parallax (respects reduced-motion)
+  const heroEl = document.querySelector(".hero");
+  const skylineGroup = document.getElementById("skyline-group");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (heroEl && skylineGroup && !reduceMotion) {
+    heroEl.addEventListener("mousemove", (e) => {
+      const rect = heroEl.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      skylineGroup.style.transform = `translate(${x * 14}px, ${y * 8}px)`;
+    });
+  }
+}
+
+/* =========================================================================
+   INIT
+   ========================================================================= */
+async function init() {
+  renderStaticShell();
+  wireStaticEvents();
+  renderGrid(); // shows loading state immediately
+
+  try {
+    allListings = await fetchListings();
+    loadError = null;
+  } catch (err) {
+    console.error("Failed to load listings:", err);
+    allListings = [];
+    loadError = err.message || "Unknown error";
+  } finally {
+    loading = false;
+    renderGrid();
+  }
+}
+
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
