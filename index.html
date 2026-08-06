@@ -239,7 +239,7 @@
       <div class="hero-inner">
         <p class="eyebrow">Residential &amp; Commercial · Mumbra</p>
         <h1 class="hero-title">Property,<br />elevated.</h1>
-        <p class="hero-sub">Curated addresses across Mumbai, handled with the discretion and precision of a private office — from first homes to grade-A commercial acquisitions.</p>
+        <p class="hero-sub">Curated addresses across Maharashtra, handled with the discretion and precision of a private office — from first homes to grade-A commercial acquisitions.</p>
         <div class="hero-cta-row">
           <button class="btn-brass" id="hero-browse-btn">Browse Listings <span class="ic-arrow"></span></button>
           <button class="btn-ghost" id="hero-profile-btn">Meet Masihuddin</button>
@@ -292,7 +292,7 @@
           <p class="eyebrow">About ISMAIL REAL ESTATE</p>
           <h1 class="profile-name">Masihuddin Sheikh</h1>
           <p class="profile-title">Founder &amp; Principal Broker</p>
-          <p class="profile-bio">Masihuddin has spent the multiple years advising families and companies across Maharashtra on residential and commercial real estate. ISMAIL REAL ESTATE was founded on a simple idea: property decisions deserve the same discretion, rigour and personal attention as any other major financial decision.</p>
+          <p class="profile-bio">Masihuddin has spent the last fifteen years advising families and companies across Maharashtra on residential and commercial real estate — from first apartments to multi-crore commercial acquisitions. ISMAIL REAL ESTATE was founded on a simple idea: property decisions deserve the same discretion, rigour and personal attention as any other major financial decision.</p>
           <div class="credential-row" id="credential-row"></div>
           <div class="hero-cta-row">
             <a class="btn-brass" href="tel:+919892691203" id="profile-call-btn">Call Masihuddin</a>
@@ -346,7 +346,7 @@ const AGENT = {
 
 const CREDENTIALS = [
   { icon: "award", label: "RERA Registered Agent" },
-  { icon: "briefcase", label: "RERA NO : A031332600816" },
+  { icon: "briefcase", label: "RENA NO : A031332600816" },
   { icon: "landmark", label: "2+ Years in Real Estate Advisory" },
 ];
 
@@ -862,7 +862,7 @@ function wireStaticEvents() {
   const waBtn = document.getElementById("whatsapp-fab");
   waBtn.innerHTML = `${icon("whatsapp", 18)} Connect on WhatsApp`;
   waBtn.addEventListener("click", () => {
-    const msg = encodeURIComponent(`Hi ${AGENT.name.split(" ")[0]}, I'd like to know more about a property listing.`);
+    const msg = encodeURIComponent(`Hi Ismail Real Estate, I'd like to know more about a property listing.`);
     window.open(`https://wa.me/${AGENT.whatsapp}?text=${msg}`, "_blank", "noopener");
   });
   document.querySelectorAll("[data-view]").forEach((el) => {
