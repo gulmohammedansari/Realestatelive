@@ -505,6 +505,11 @@ async function submitInquiry(payload) {
    HELPERS
    ========================================================================= */
 function formatINR(value) {
+  // If value is already text (contains non-numeric characters), return as-is with ₹ prefix
+  if (typeof value === 'string' && isNaN(Number(value))) {
+    return value.startsWith('₹') ? value : `₹${value}`;
+  }
+  // Otherwise format as number
   const v = Number(value) || 0;
   if (v >= 10000000) {
     const c = v / 10000000;
@@ -645,7 +650,8 @@ function getFilteredListings() {
 
 function cardHTML(p) {
   const isRes = p.type === "Residential";
-  const sqftLabel = (Number(p.sqft) || 0).toLocaleString("en-IN");
+  // Handle sqft as text or number
+  const sqftLabel = isNaN(Number(p.sqft)) ? p.sqft : (Number(p.sqft) || 0).toLocaleString("en-IN");
   const specsHTML = isRes
     ? `<span>${icon("bed", 13)} ${p.beds ?? "–"} Bed</span><span>${icon("bath", 13)} ${p.baths ?? "–"} Bath</span><span>${icon("maximize", 13)} ${sqftLabel} sqft</span>`
     : `<span>${escapeHtml(p.config || "")}</span><span>${icon("maximize", 13)} ${sqftLabel} sqft</span>`;
@@ -714,14 +720,16 @@ function renderOverlay(property) {
   const gallery = property.gallery && property.gallery.length ? property.gallery : [property.image];
   const isRes = property.type === "Residential";
 
+  // Handle sqft as text or number
+  const sqftDisplay = isNaN(Number(property.sqft)) ? escapeHtml(String(property.sqft)) : (Number(property.sqft) || 0).toLocaleString("en-IN");
   const specGridHTML = isRes
-    ? `<div>${icon("bed", 16)}<span>${property.beds} Bedrooms</span></div>
-       <div>${icon("bath", 16)}<span>${property.baths} Bathrooms</span></div>
-       <div>${icon("maximize", 16)}<span>${property.sqft.toLocaleString("en-IN")} sqft</span></div>
+    ? `<div>${icon("bed", 16)}<span>${escapeHtml(String(property.beds ?? "–"))} Bedrooms</span></div>
+       <div>${icon("bath", 16)}<span>${escapeHtml(String(property.baths ?? "–"))} Bathrooms</span></div>
+       <div>${icon("maximize", 16)}<span>${sqftDisplay} sqft</span></div>
        <div>${icon("building", 16)}<span>${escapeHtml(property.category)}</span></div>`
     : `<div>${icon("building", 16)}<span>${escapeHtml(property.config || "")}</span></div>
-       <div>${icon("maximize", 16)}<span>${property.sqft.toLocaleString("en-IN")} sqft</span></div>`;
-  const yearHTML = property.year ? `<div>${icon("landmark", 16)}<span>Built ${property.year}</span></div>` : "";
+       <div>${icon("maximize", 16)}<span>${sqftDisplay} sqft</span></div>`;
+  const yearHTML = property.year ? `<div>${icon("landmark", 16)}<span>Built ${escapeHtml(String(property.year))}</span></div>` : "";
 
   const amenitiesHTML = property.amenities.map(a =>
     `<span class="amenity-item">${icon("check", 13)} ${escapeHtml(a)}</span>`

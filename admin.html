@@ -204,10 +204,7 @@
       <div class="form-row">
         <div>
           <label>Type</label>
-          <select id="ad-type">
-            <option>Residential</option>
-            <option>Commercial</option>
-          </select>
+          <input required id="ad-type" placeholder="e.g. Residential, Commercial, Mixed-Use" />
         </div>
         <div>
           <label>Category</label>
@@ -225,7 +222,7 @@
       <div class="form-row">
         <div>
           <label>Price (₹)</label>
-          <input required type="number" id="ad-price" placeholder="e.g. 9500000" />
+          <input required id="ad-price" placeholder="e.g. 9500000 or 95 Lakhs or Contact for Price" />
         </div>
         <div>
           <label>Location</label>
@@ -233,25 +230,25 @@
         </div>
         <div>
           <label>Year Built</label>
-          <input type="number" id="ad-year" placeholder="optional" />
+          <input id="ad-year" placeholder="e.g. 2021 or Under Construction" />
         </div>
       </div>
       <div class="form-row">
         <div>
           <label>Sqft</label>
-          <input required type="number" id="ad-sqft" placeholder="e.g. 1800" />
+          <input required id="ad-sqft" placeholder="e.g. 1800 or 1800-2200" />
         </div>
         <div>
           <label>Beds</label>
-          <input type="number" id="ad-beds" placeholder="Residential only" />
+          <input id="ad-beds" placeholder="e.g. 3 or 3-4 BHK or Studio" />
         </div>
         <div>
           <label>Baths</label>
-          <input type="number" id="ad-baths" placeholder="Residential only" />
+          <input id="ad-baths" placeholder="e.g. 2 or 2.5 or 2+1" />
         </div>
         <div>
           <label>Config</label>
-          <input id="ad-config" placeholder="Commercial only, e.g. Grade-A · Floor 4" />
+          <input id="ad-config" placeholder="e.g. Grade-A · Floor 4 or Duplex" />
         </div>
       </div>
       <div>
@@ -639,13 +636,13 @@ function wireAdminForm() {
       type: document.getElementById("ad-type").value,
       category: document.getElementById("ad-category").value,
       status: document.getElementById("ad-status").value,
-      price: Number(document.getElementById("ad-price").value),
+      price: document.getElementById("ad-price").value,
       location: document.getElementById("ad-location").value,
-      sqft: Number(document.getElementById("ad-sqft").value),
-      beds: document.getElementById("ad-beds").value ? Number(document.getElementById("ad-beds").value) : null,
-      baths: document.getElementById("ad-baths").value ? Number(document.getElementById("ad-baths").value) : null,
+      sqft: document.getElementById("ad-sqft").value,
+      beds: document.getElementById("ad-beds").value || null,
+      baths: document.getElementById("ad-baths").value || null,
       config: document.getElementById("ad-config").value || null,
-      year: document.getElementById("ad-year").value ? Number(document.getElementById("ad-year").value) : null,
+      year: document.getElementById("ad-year").value || null,
       image: document.getElementById("ad-image").value,
       gallery: linesToArray(document.getElementById("ad-gallery").value),
       description: document.getElementById("ad-description").value,
