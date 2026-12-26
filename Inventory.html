@@ -479,8 +479,8 @@ td{padding:9px 12px}
 </style>
 <script>
 /* Which look to show. Remembered on this device. */
-let LOOK = 'new';
-try { if (localStorage.getItem('look') === 'classic') LOOK = 'classic'; } catch (e) {}
+let LOOK = 'classic';
+try { if (localStorage.getItem('lookChoice') === 'new') LOOK = 'new'; } catch (e) {}
 document.getElementById('skin').disabled = LOOK === 'classic';
 </script>
 </head>
@@ -1333,12 +1333,12 @@ const Mock = (() => {
 
 /* ======================= LOOK SWITCH ======================= */
 function setLook(v) {
-  LOOK = v; try { localStorage.setItem('look', v); } catch (e) {}
+  LOOK = v;
   $('#skin').disabled = v === 'classic';
   $$('[data-look]').forEach(b => b.setAttribute('aria-pressed', b.dataset.look === v));
   if (S.user && S.view === 'dashboard' && S.token) render();   // heading and legend differ
 }
-$$('[data-look]').forEach(b => b.onclick = () => setLook(b.dataset.look));
+$$('[data-look]').forEach(b => b.onclick = () => { try { localStorage.setItem('lookChoice', b.dataset.look); } catch (e) {} setLook(b.dataset.look); });
 setLook(LOOK);
 
 /* ======================= START ======================= */
