@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#E9EEF2; --card:#FFFFFF; --ink:#10222F; --ink2:#4A5B68; --line:#D3DCE2; --soft:#F3F6F8;
@@ -237,7 +238,7 @@ tr.gone td:last-child{text-decoration:none;opacity:1}
   .tablewrap .c-status{grid-column:2;justify-self:end;align-self:center}
   .tablewrap .c-type,.tablewrap .c-loc,.tablewrap .c-mgr,.tablewrap .c-weeks{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;font-size:14px}
   .tablewrap td[data-label]::before{content:attr(data-label);color:var(--ink2);font-weight:500}
-  .tablewrap .c-mgr div{display:inline;margin-left:6px}
+  .tablewrap .c-mgr div,.tablewrap .c-type div{display:inline;margin-left:6px}
   .tablewrap .c-act{grid-column:1/-1;justify-self:end}
   .tablewrap .c-act:empty{display:none}
   .tablewrap .btn.sm{padding:9px 14px}
@@ -310,8 +311,178 @@ tr.gone td:last-child{text-decoration:none;opacity:1}
   .navbtn{font-size:10.5px}
 }
 @media (max-width:360px){.navbtn{font-size:9.5px;padding-left:0;padding-right:0}.rail{padding-left:2px;padding-right:2px}}
+
+.looksw{display:inline-flex;border:1px solid currentColor;border-radius:6px;overflow:hidden;opacity:.9}
+.looksw button{border:0;background:none;color:inherit;padding:4px 10px;font-size:12.5px;font-weight:600}
+.looksw button[aria-pressed="true"]{background:var(--marigold);color:#1B1300}
+.who .looksw{margin-top:8px}
+.looktop{display:none}
+@media (max-width:760px){.looktop{display:flex;justify-content:flex-end;padding:10px 14px 0;color:var(--ink2)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.bar{transform:scaleY(1)}}
 </style>
+<style id="skin">
+/* =====================================================================
+   NEW LOOK. Switched off when "Classic" is chosen.
+   ===================================================================== */
+:root{
+  --paper:#F4F5F3; --card:#FFFFFF; --soft:#F0F2F0; --ink:#1A1E1C; --ink2:#5B635F; --line:#D8DCD9; --rule:#1A1E1C;
+  --brand:#1D5A43; --brand-d:#154633; --on-brand:#FFFFFF; --ochre:#B7791F;
+  --marigold:#1D5A43; --marigold-ink:#1D5A43; --teal:#1D6B4F; --brick:#A33A2A; --navy:#44524B; --shadow:none;
+  --display:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; --body:var(--display);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--paper:#121513;--card:#191D1B;--soft:#212624;--ink:#E7EAE8;--ink2:#9CA5A0;--line:#303633;--rule:#8C958F;--brand:#5FB893;--brand-d:#78C7A6;--on-brand:#0C1F17;--ochre:#D9A24A;--marigold:#5FB893;--marigold-ink:#78C7A6;--teal:#5FB893;--brick:#E07A68;--navy:#9CA5A0;--shadow:none}
+}
+:root[data-theme="dark"]{--paper:#121513;--card:#191D1B;--soft:#212624;--ink:#E7EAE8;--ink2:#9CA5A0;--line:#303633;--rule:#8C958F;--brand:#5FB893;--brand-d:#78C7A6;--on-brand:#0C1F17;--ochre:#D9A24A;--marigold:#5FB893;--marigold-ink:#78C7A6;--teal:#5FB893;--brick:#E07A68;--navy:#9CA5A0;--shadow:none}
+
+body{font-size:14.5px}
+h1,h2,h3{letter-spacing:0;font-weight:600}
+:focus-visible,.in:focus{outline-color:var(--brand)}
+.btn{border-radius:4px;font-weight:500;padding:8px 14px}
+.btn.sm{padding:5px 10px}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.btn.primary:hover{background:var(--brand-d)}
+.in{border-radius:4px;padding:8px 10px}
+.banner{background:var(--soft);color:var(--ink2);border-bottom:1px solid var(--line);font-weight:400}
+
+/* sign in */
+#login{background:var(--paper)}
+.login-box{border-radius:4px;border:1px solid var(--line);border-top:4px solid var(--brand);box-shadow:none}
+.login-box h1{font-size:22px}
+.hint{border-radius:4px}
+
+/* menu along the top */
+.shell{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+.rail{flex-direction:row;align-items:stretch;height:auto;padding:0 clamp(14px,2.5vw,32px);gap:2px;background:var(--card);color:var(--ink2);border-bottom:1px solid var(--line);z-index:30}
+.brand{padding:0 22px 0 0;color:var(--ink);align-items:center}
+.brand b{font-size:16px;font-weight:700;white-space:nowrap}
+.brand .logo{display:none}
+.navbtn{border-radius:0;padding:16px 12px;font-weight:500;gap:8px}
+.navbtn .ico{display:none}
+.navbtn:hover{background:var(--soft)}
+.navbtn[aria-current="page"]{background:none;color:var(--ink);font-weight:600}
+.navbtn[aria-current="page"]::before{left:8px;right:8px;top:auto;bottom:-1px;width:auto;height:3px;border-radius:0;background:var(--brand)}
+.who{display:flex;align-items:center;gap:8px;margin:0;padding:0;border:0;white-space:nowrap}
+.who b{color:var(--ink);font-weight:600}
+.who br{display:none}
+#logout{color:var(--brand)!important;padding:5px 8px!important}
+.main{margin:0 auto;padding-top:24px}
+.pagehead{border-bottom:2px solid var(--rule);padding-bottom:12px;margin-bottom:18px}
+.pagehead h1{font-size:24px}
+
+/* tabs and chips */
+.seg{background:none;border:0;border-radius:0;padding:0;gap:4px}
+.seg button{border-radius:0;border-bottom:3px solid transparent;padding:6px 10px;font-weight:500}
+.seg button[aria-pressed="true"]{background:none;color:var(--ink);border-bottom-color:var(--brand);font-weight:600}
+.chip{border-radius:4px;font-weight:500;padding:5px 10px}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.panel,.tablewrap,.strip{border-radius:4px}
+.panel h2{font-size:15px}
+
+/* building elevation */
+.sky{background:var(--card);border:1px solid var(--line);border-radius:4px;color:var(--ink);padding:18px 18px 0}
+.sky h2{color:var(--ink);font-size:16px}
+.sky .sub,.legend,.bld .name,.sky-empty{color:var(--ink2)}
+.sky-scroll{margin:0 -18px;padding:20px 18px 0}
+.sky-row{border-bottom:2px solid var(--rule);gap:14px}
+.bld .body{background:none;border:1.5px solid var(--rule);border-bottom:0;border-radius:0;position:relative;margin-top:5px}
+.bld .body::before{content:"";position:absolute;left:-4px;right:-4px;top:-6px;height:4px;border:1.5px solid var(--rule)}
+.bld{flex-direction:column}
+.bld .name{order:0;font-size:11px}
+.win{border-radius:0;border:1.5px solid var(--rule)}
+.win:hover{border-color:var(--brand);outline:2px solid var(--brand)}
+.win.s-Available,.win.s-Available:not(.lit){background:var(--card)}
+.win.s-Available.lit,.key.a{background:var(--brand);box-shadow:none;border-color:var(--brand)}
+.win.s-OnHold,.key.h{background:repeating-linear-gradient(45deg,var(--ochre) 0 3px,transparent 3px 6px);border-color:var(--ochre)}
+.win.s-Sold,.win.s-Rented,.key.c{background:var(--line);border-color:var(--ink2)}
+.win.s-Withdrawn,.key.w{background:none;border-style:dashed;border-color:var(--ink2)}
+.legend .key{display:inline-block;width:11px;height:13px;border:1.5px solid;border-radius:0}
+.legend .key.w{border-width:1.5px}
+#tip{background:var(--ink);color:var(--card);border-radius:4px;box-shadow:none}
+
+/* counts, chart, tables */
+.stat{padding:12px 18px}
+.stat .v{font-size:28px;font-weight:600}
+.stat .k{margin-top:4px;font-weight:500}
+.ser,.chart-wrap{--teal:var(--ochre);--navy:#A3ABA7}
+.bar{rx:0}
+th{background:var(--soft);color:var(--ink);font-size:12.5px;border-bottom:1px solid var(--rule)}
+td{padding:9px 12px}
+.pill{background:none!important;border:0!important;padding:0;font-weight:500;color:var(--ink)!important;white-space:nowrap}
+.pill::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;background:var(--ink2)}
+.pill.Available::before{background:var(--brand)}
+.pill.OnHold::before{background:var(--ochre)}
+.pill.Withdrawn::before{background:none;border:1px dashed var(--ink2);width:6px;height:6px}
+.act{font-weight:600}
+.act.EDIT{color:var(--ink)}
+
+/* available */
+.av-board{gap:0;border:1px solid var(--line);border-radius:4px;background:var(--card)}
+.av-tile{background:none;color:var(--ink);border-radius:0;border:0;border-left:1px solid var(--line);border-bottom:3px solid transparent}
+.av-tile:first-child{border-left:0}
+.av-tile.on{border-bottom-color:var(--brand);transform:none;background:var(--soft)}
+.av-art{display:none}
+.av-head{display:flex;flex-direction:row;align-items:baseline;justify-content:flex-start;gap:8px;text-align:left;padding:12px 16px 8px}
+.av-n{color:var(--ink);font-size:28px;font-weight:600}
+.av-k{font-weight:500}
+.av-split{display:flex;gap:6px;border:0;padding:0 14px 10px;flex-wrap:wrap}
+.av-split button,.av-split button+button{border:1px solid var(--line);border-radius:4px;color:var(--ink2);padding:4px 10px;gap:8px}
+.av-split button:hover{background:var(--soft)}
+.av-split button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.av-seg{border-radius:4px;padding:2px}
+.av-seg i{border-radius:2px;background:var(--brand);top:2px;bottom:2px;left:2px}
+.av-seg button[aria-pressed="true"]{color:var(--on-brand)}
+.av-grid{gap:12px}
+.av-card{border-top-width:1px;border-radius:4px;box-shadow:none;padding:14px}
+.av-card.Sale,.av-card{border-top-color:var(--line)}
+.av-top{border-bottom:1px solid var(--line);padding-bottom:8px}
+.av-tag{color:var(--accent)}
+.av-card.Sale{--accent:var(--ochre)}
+.av-card h3{font-size:20px}
+.av-facts{gap:0;font-size:12.5px}
+.av-facts span{background:none;border-radius:0;padding:0 8px;border-left:1px solid var(--line)}
+.av-facts span:first-child{padding-left:0;border-left:0}
+.av-price{font-size:21px;font-weight:600}
+
+/* customers, drawer, windows */
+.lcard{border-radius:4px;padding:14px}
+.lcard h3{font-size:17px}
+.lcard .price{font-size:18px;font-weight:600}
+.lcard .tick{border-radius:3px}
+.lcard[aria-checked="true"] .tick{background:var(--brand);border-color:var(--brand)}
+.lcard .tick svg{stroke:var(--on-brand)}
+.sendbar,.toast,.modal>div{border-radius:4px}
+.sendbar{box-shadow:none}
+.modal .body canvas{border-radius:0;border:1px solid var(--line)}
+.drawer{border-left:1px solid var(--rule)}
+
+@media (max-width:1150px){ .who b,.who span{display:none} .brand{padding-right:10px} }
+@media (min-width:761px) and (max-width:900px){ .brand{display:none} .navbtn{padding:14px 9px} }
+@media (max-width:760px){
+  .shell{grid-template-rows:auto}
+  .rail{position:fixed;top:auto;bottom:0;padding:0 2px env(safe-area-inset-bottom);border-bottom:0;border-top:1px solid var(--line)}
+  .navbtn{padding:10px 2px;font-size:11.5px}
+  .navbtn .ico{display:block;width:18px;height:18px}
+  .navbtn[aria-current="page"]::before{top:-1px;bottom:auto;left:20%;right:20%}
+  .main{margin:0}
+  .pagehead h1{font-size:21px}
+  .tablewrap tr{border-radius:4px}
+  .tablewrap .c-price{font-size:17px}
+  .av-tile{border-bottom-width:3px}
+  .av-head{flex-direction:column;align-items:center;padding:10px 4px 6px;gap:0}
+  .av-split{flex-direction:column;padding:0 6px 8px}
+}
+@media (max-width:360px){ .navbtn{font-size:9.5px} }
+.looksw{border-color:var(--line);border-radius:4px}
+.looksw button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand)}
+.who .looksw{margin-top:0}
+</style>
+<script>
+/* Which look to show. Remembered on this device. */
+let LOOK = 'new';
+try { if (localStorage.getItem('look') === 'classic') LOOK = 'classic'; } catch (e) {}
+document.getElementById('skin').disabled = LOOK === 'classic';
+</script>
 </head>
 <body>
 <div id="banner" class="banner hidden">Demo mode: sample data only, nothing is saved. Paste your Web App URL into API_URL at the top of this file to go live.</div>
@@ -323,6 +494,7 @@ tr.gone td:last-child{text-decoration:none;opacity:1}
     <div class="field"><label for="lu">Username</label><input class="in" id="lu" name="username" autocomplete="username" required></div>
     <div class="field"><label for="lp">Password</label><input class="in" id="lp" name="password" type="password" autocomplete="current-password" required></div>
     <div class="err" id="lerr" role="alert"></div>
+    <div style="margin-bottom:14px">Design: <span class="looksw" role="group" aria-label="Design"><button type="button" data-look="classic">Classic</button><button type="button" data-look="new">New</button></span></div>
     <button class="btn primary" style="width:100%;justify-content:center" id="lbtn">Sign in</button>
     <div class="hint hidden" id="demoHint">Demo logins: <b>admin / admin123</b> (full access) or <b>staff / staff123</b> (no address, owner or commission).</div>
   </form>
@@ -338,9 +510,9 @@ tr.gone td:last-child{text-decoration:none;opacity:1}
     <button class="navbtn" data-view="activity"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Activity</span></button>
     <button class="navbtn" data-view="settings" id="navSettings"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>Settings</span></button>
     <div class="sp"></div>
-    <div class="who"><b id="whoName"></b><span id="whoRole" class="muted"></span><br><button class="btn ghost sm" id="logout" style="color:var(--rail-ink);padding-left:0">Sign out</button></div>
+    <div class="who"><b id="whoName"></b><span id="whoRole" class="muted"></span><br><span class="looksw" role="group" aria-label="Design"><button type="button" data-look="classic">Classic</button><button type="button" data-look="new">New</button></span><br><button class="btn ghost sm" id="logout" style="color:var(--rail-ink);padding-left:0">Sign out</button></div>
   </nav>
-  <main class="main" id="main" aria-live="polite"></main>
+  <div style="min-width:0"><div class="looktop"><span class="looksw" role="group" aria-label="Design"><button type="button" data-look="classic">Classic</button><button type="button" data-look="new">New</button></span></div><main class="main" id="main" aria-live="polite"></main></div>
 </div>
 
 <div class="scrim" id="scrim"></div>
@@ -393,9 +565,9 @@ const ICON = {
 
 /* ======================= STATE + API ======================= */
 const S = { token: null, user: null, listings: [], audit: [], settings: {}, lists: {}, view: 'dashboard', period: 'day',
-  inv: { q: '', status: '', type: '', txn: '', mgr: '', deleted: false },
-  cust: { types: [], txn: '', locality: '', configs: [], min: '', max: '', area: '', furn: '', sel: new Set() },
-  act: '', skyAnimated: false, lastView: '', av: { type: '', txn: '', q: '', sort: 'new' } };
+  inv: { q: '', status: '', type: '', cat: '', txn: '', mgr: '', deleted: false },
+  cust: { types: [], cat: '', txn: '', locality: '', configs: [], min: '', max: '', area: '', furn: '', sel: new Set() },
+  act: '', skyAnimated: false, lastView: '', av: { type: '', txn: '', cat: '', q: '', sort: 'new' } };
 
 async function api(action, data = {}) {
   if (DEMO) return Mock.call(action, data, S.token);
@@ -496,7 +668,7 @@ function viewDashboard(m) {
 
   m.innerHTML = `
   <div class="pagehead">
-    <div><div class="muted">${new Date().toLocaleDateString('en-IN', {weekday:'long', day:'numeric', month:'long'})}</div><h1>${greet}, ${esc(S.user.username)}</h1></div>
+    <div><div class="muted">${new Date().toLocaleDateString('en-IN', {weekday:'long', day:'numeric', month:'long'})}</div><h1>${LOOK === 'classic' ? greet + ', ' + esc(S.user.username) : 'Overview'}</h1></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <div class="seg" role="group" aria-label="Period">${['day','week','month'].map(p => `<button data-p="${p}" aria-pressed="${S.period === p}">${{day:'Daily',week:'Weekly',month:'Monthly'}[p]}</button>`).join('')}</div>
       <button class="btn primary" data-add>${ICON.plus} Add listing</button>
@@ -506,7 +678,7 @@ function viewDashboard(m) {
   <section class="sky" aria-label="Inventory skyline">
     <div class="sky-head">
       <div><h2>${avail.length} available across ${blds} building${blds === 1 ? '' : 's'}</h2><div class="sub">Each window is one listing. Select a window to open it.</div></div>
-      <div class="legend"><span><i style="background:#F2A900"></i>Available</span><span><i style="border:1.5px solid #F2A900"></i>On hold</span><span><i style="background:#1C6B5A"></i>Sold or rented</span><span><i style="background:#3B4F5F"></i>Withdrawn</span></div>
+      ${LOOK === 'classic' ? `<div class="legend"><span><i style="background:#F2A900"></i>Available</span><span><i style="border:1.5px solid #F2A900"></i>On hold</span><span><i style="background:#1C6B5A"></i>Sold or rented</span><span><i style="background:#3B4F5F"></i>Withdrawn</span></div>` : `<div class="legend"><span><i class="key a"></i>Available</span><span><i class="key h"></i>On hold</span><span><i class="key c"></i>Sold or rented</span><span><i class="key w"></i>Withdrawn</span></div>`}
     </div>
     <div class="sky-scroll">${skylineHTML()}</div>
   </section>
@@ -616,6 +788,7 @@ function viewAvailable(m, entering) {
   <div class="av-bar">
     <div class="av-seg" id="avSeg"><i aria-hidden="true"></i>${[['', 'All'], ['Rent', 'Rent'], ['Sale', 'Sale']].map(([v, n]) => `<button data-v="${v}">${n}</button>`).join('')}</div>
     <input class="in" id="avq" placeholder="Search building or locality" aria-label="Search available listings" value="${esc(f.q)}">
+    <select class="in" id="avcat" aria-label="Property category"><option value="">All categories</option>${(S.lists.categories || []).map(x => `<option ${x === f.cat ? 'selected' : ''}>${x}</option>`).join('')}</select>
     <select class="in" id="avsort" aria-label="Sort by">${[['new', 'Newest first'], ['low', 'Price: low to high'], ['high', 'Price: high to low'], ['old', 'Waiting longest']].map(([v, n]) => `<option value="${v}" ${f.sort === v ? 'selected' : ''}>${n}</option>`).join('')}</select>
   </div>
   <div class="av-grid" id="avGrid"></div>
@@ -633,6 +806,7 @@ function viewAvailable(m, entering) {
   });
   $$('#avSeg button', m).forEach(b => b.onclick = () => { f.txn = b.dataset.v; if (!f.txn) f.type = ''; paintAvailable(true); });
   $('#avq').oninput = e => { f.q = e.target.value; paintAvailable(true); };
+  $('#avcat').onchange = e => { f.cat = e.target.value; paintAvailable(true); };
   $('#avsort').onchange = e => { f.sort = e.target.value; paintAvailable(true); };
   $('#avShareAll').onclick = () => { const r = availableRows(); if (r.length) openCatalogue(r); };
   $('#avGrid').onclick = e => {
@@ -647,11 +821,11 @@ function viewAvailable(m, entering) {
 function availableRows() {
   const f = S.av, q = f.q.trim().toLowerCase();
   const by = { new: (a, b) => new Date(b.listed) - new Date(a.listed), old: (a, b) => new Date(a.listed) - new Date(b.listed), low: (a, b) => a.price - b.price, high: (a, b) => b.price - a.price }[f.sort];
-  return availableNow().filter(l => (!f.type || l.type === f.type) && (!f.txn || l.txn === f.txn) && (!q || [l.building, l.locality, l.title, l.config].join(' ').toLowerCase().includes(q))).sort(by);
+  return availableNow().filter(l => (!f.type || l.type === f.type) && (!f.cat || l.category === f.cat) && (!f.txn || l.txn === f.txn) && (!q || [l.building, l.locality, l.title, l.config, l.category].join(' ').toLowerCase().includes(q))).sort(by);
 }
 
 function avCard(l) {
-  const facts = [l.area ? inr(l.area) + ' sq ft' : '', l.floor ? 'Floor ' + esc(l.floor) : '', l.furnishing].filter(Boolean);
+  const facts = [esc(l.category), l.area ? inr(l.area) + ' sq ft' : '', l.floor ? 'Floor ' + esc(l.floor) : '', l.furnishing].filter(Boolean);
   const age = Number(l.weeksOld) < 1 ? '<span class="av-new">New this week</span>' : `<span class="muted">${l.weeksOld} week${Number(l.weeksOld) === 1 ? '' : 's'} listed</span>`;
   return `<article class="av-card ${l.txn}" data-sn="${l.sn}">
     <div class="av-top"><span class="av-tag">${l.type} for ${l.txn.toLowerCase()}</span>${age}</div>
@@ -700,19 +874,20 @@ function viewInventory(m) {
     <select class="in" id="fstatus" aria-label="Status">${opt(L.statuses, f.status, 'All statuses')}</select>
     <select class="in" id="ftype" aria-label="Type">${opt(L.types, f.type, 'All types')}</select>
     <select class="in" id="ftxn" aria-label="Rent or sale">${opt(L.txns, f.txn, 'Rent and sale')}</select>
+    <select class="in" id="fcat" aria-label="Property category">${opt(L.categories || [], f.cat, 'All categories')}</select>
     <select class="in" id="fmgr" aria-label="Managed by">${opt(L.managedBy, f.mgr, 'Direct and via')}</select>
     ${isAdmin() ? `<label style="display:flex;gap:6px;align-items:center;font-weight:600"><input type="checkbox" id="fdel" ${f.deleted ? 'checked' : ''}> Show deleted</label>` : ''}
   </div>
   <div class="tablewrap" id="tbl"></div>`;
   const paint = () => {
     const q = f.q.toLowerCase();
-    const rows = S.listings.filter(l => (f.deleted || !l.deleted) && (!f.status || l.status === f.status) && (!f.type || l.type === f.type) && (!f.txn || l.txn === f.txn) && (!f.mgr || l.managedBy === f.mgr) &&
-      (!q || [l.building, l.title, l.locality, l.flatNo, l.agent].join(' ').toLowerCase().includes(q))).sort((a, b) => new Date(b.updated) - new Date(a.updated));
+    const rows = S.listings.filter(l => (f.deleted || !l.deleted) && (!f.status || l.status === f.status) && (!f.type || l.type === f.type) && (!f.cat || l.category === f.cat) && (!f.txn || l.txn === f.txn) && (!f.mgr || l.managedBy === f.mgr) &&
+      (!q || [l.building, l.title, l.locality, l.flatNo, l.agent, l.category].join(' ').toLowerCase().includes(q))).sort((a, b) => new Date(b.updated) - new Date(a.updated));
     const stale = Number(S.settings.staleWeeks || 4);
     $('#tbl').innerHTML = rows.length ? `<table><thead><tr><th>S/N</th><th>Listing</th><th>Type</th><th>Locality</th><th>Price</th><th>Status</th><th>Managed by</th><th>Weeks old</th><th>Updated</th><th></th></tr></thead><tbody>
     ${rows.map(l => `<tr class="clickable ${l.deleted ? 'gone' : ''}" data-edit="${l.sn}">
       <td class="num c-sn">${l.sn}</td><td class="c-name"><b>${esc(l.title)}</b><div class="muted" style="font-size:13px">${esc(l.building)}${l.flatNo ? ' · ' + esc(l.flatNo) : ''}</div></td>
-      <td class="c-type" data-label="Type">${l.type} · ${l.txn}</td><td class="c-loc" data-label="Locality">${esc(l.locality)}</td><td class="num c-price">${price(l.price, l.txn)}</td>
+      <td class="c-type" data-label="Type"><span>${l.type} · ${l.txn}${l.category ? '<div class="muted" style="font-size:13px">' + esc(l.category) + '</div>' : ''}</span></td><td class="c-loc" data-label="Locality">${esc(l.locality)}</td><td class="num c-price">${price(l.price, l.txn)}</td>
       <td class="c-status"><span class="pill ${statusKey(l.status)}">${l.status}</span></td>
       <td class="c-mgr" data-label="Managed by"><span>${l.managedBy}${l.managedBy === 'Via' ? '<div class="muted" style="font-size:13px">' + esc(l.agent) + '</div>' : ''}</span></td>
       <td data-label="Weeks old" class="num c-weeks ${['Available','On Hold'].includes(l.status) && l.weeksOld >= stale ? 'stale' : ''}">${l.weeksOld}</td>
@@ -722,7 +897,7 @@ function viewInventory(m) {
     bindCommon($('#tbl'));
   };
   const bind = (id, k, ev = 'input') => $(id)?.addEventListener(ev, e => { f[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; paint(); });
-  bind('#fq', 'q'); bind('#fstatus', 'status', 'change'); bind('#ftype', 'type', 'change'); bind('#ftxn', 'txn', 'change'); bind('#fmgr', 'mgr', 'change'); bind('#fdel', 'deleted', 'change');
+  bind('#fq', 'q'); bind('#fstatus', 'status', 'change'); bind('#ftype', 'type', 'change'); bind('#ftxn', 'txn', 'change'); bind('#fmgr', 'mgr', 'change'); bind('#fcat', 'cat', 'change'); bind('#fdel', 'deleted', 'change');
   paint(); bindCommon(m);
 }
 function bindCommon(root) {
@@ -755,6 +930,7 @@ function openForm(item) {
   <form id="lform" class="body" novalidate><div class="fgrid">
     <div class="fsec">Property</div>
     ${fld('Property type', sel('type', L.types, it.type))}
+    ${L.categories ? fld('Property category', `<select class="in" name="category" required><option value="">Select category</option>${L.categories.map(x => `<option ${x === it.category ? 'selected' : ''}>${x}</option>`).join('')}</select>`, 'full') : ''}
     ${fld('Rent or sale', sel('txn', L.txns, it.txn))}
     ${fld('Building name', txt('building', it.building, 'e.g. Sea Breeze Apartments', 'text', 'list="dl_b" required') + `<datalist id="dl_b">${bl.map(x => `<option value="${esc(x)}">`).join('')}</datalist>`)}
     ${fld('Locality (shown to customers)', txt('locality', it.locality, 'e.g. Byculla', 'text', 'list="dl_l" required') + `<datalist id="dl_l">${lc.map(x => `<option value="${esc(x)}">`).join('')}</datalist>`)}
@@ -824,7 +1000,7 @@ async function submitForm(form, it, isNew, force) {
 function custMatches() {
   const c = S.cust;
   return live().filter(l => l.status === 'Available' &&
-    (!c.types.length || c.types.includes(l.type)) && (!c.txn || l.txn === c.txn) && (!c.locality || l.locality === c.locality) &&
+    (!c.types.length || c.types.includes(l.type)) && (!c.cat || l.category === c.cat) && (!c.txn || l.txn === c.txn) && (!c.locality || l.locality === c.locality) &&
     (!c.configs.length || (l.type === 'Flat' && c.configs.includes(l.config))) &&
     (!c.min || Number(l.price) >= Number(c.min)) && (!c.max || Number(l.price) <= Number(c.max)) &&
     (!c.area || Number(l.area) >= Number(c.area)) && (!c.furn || l.furnishing === c.furn)).sort((a, b) => a.price - b.price);
@@ -839,6 +1015,7 @@ function viewCustomers(m) {
     <aside class="panel filters ${c.open ? 'open' : ''}" aria-label="Filters">
       <div class="field"><span class="lbl">Property type</span><div class="chips">${chips(L.types, c.types, 'types')}</div></div>
       <div class="field"><span class="lbl">Rent or sale</span><div class="chips">${['Rent', 'Sale'].map(x => `<button type="button" class="chip" data-chip="txn" data-v="${x}" aria-pressed="${c.txn === x}">${x}</button>`).join('')}</div></div>
+      <div class="field"><label for="ccat">Property category</label><select class="in" id="ccat"><option value="">Any category</option>${(S.lists.categories || []).map(x => `<option ${x === c.cat ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
       <div class="field"><label for="cl">Locality</label><select class="in" id="cl"><option value="">Any locality</option>${locs.map(x => `<option ${x === c.locality ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
       <div class="field"><span class="lbl">Flat configuration</span><div class="chips">${chips(L.configs, c.configs, 'configs')}</div></div>
       <div class="field"><span class="lbl">Budget (₹)</span><div class="two"><input class="in" id="cmin" type="number" min="0" placeholder="Min" value="${c.min}" aria-label="Minimum budget"><input class="in" id="cmax" type="number" min="0" placeholder="Max" value="${c.max}" aria-label="Maximum budget"></div></div>
@@ -855,8 +1032,8 @@ function viewCustomers(m) {
   });
   $('#filt').onclick = () => { c.open = !c.open; $('.filters', m).classList.toggle('open', c.open); $('#filt').textContent = c.open ? 'Hide filters' : 'Show filters'; $('#filt').setAttribute('aria-expanded', c.open); };
   const bi = (id, k, ev = 'input') => $(id).addEventListener(ev, e => { c[k] = e.target.value; paint(); });
-  bi('#cl', 'locality', 'change'); bi('#cmin', 'min'); bi('#cmax', 'max'); bi('#carea', 'area'); bi('#cf', 'furn', 'change');
-  $('#creset').onclick = () => { Object.assign(c, { types: [], txn: '', locality: '', configs: [], min: '', max: '', area: '', furn: '' }); viewCustomers(m); };
+  bi('#ccat', 'cat', 'change'); bi('#cl', 'locality', 'change'); bi('#cmin', 'min'); bi('#cmax', 'max'); bi('#carea', 'area'); bi('#cf', 'furn', 'change');
+  $('#creset').onclick = () => { Object.assign(c, { types: [], cat: '', txn: '', locality: '', configs: [], min: '', max: '', area: '', furn: '' }); viewCustomers(m); };
   function paint() {
     const rows = custMatches(); [...c.sel].forEach(sn => { if (!rows.find(r => r.sn === sn)) c.sel.delete(sn); });
     $('#cres').classList.toggle('has-sel', c.sel.size > 0);
@@ -866,7 +1043,7 @@ function viewCustomers(m) {
         <span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
         <div class="tag">${l.type} for ${l.txn.toLowerCase()}</div><h3>${l.type === 'Flat' && l.config ? l.config : l.type}</h3>
         <div>${S.settings.showBuilding === 'No' ? '' : esc(l.building) + ', '}${esc(l.locality)}</div>
-        <div class="muted" style="font-size:13.5px">${[l.area ? inr(l.area) + ' sq ft' : '', l.floor ? 'Floor ' + esc(l.floor) : '', l.furnishing].filter(Boolean).join(' · ') || '&nbsp;'}</div>
+        <div class="muted" style="font-size:13.5px">${[esc(l.category), l.area ? inr(l.area) + ' sq ft' : '', l.floor ? 'Floor ' + esc(l.floor) : '', l.furnishing].filter(Boolean).join(' · ') || '&nbsp;'}</div>
         <div class="price">${price(l.price, l.txn)}</div>${l.negotiable ? '<div class="muted" style="font-size:12.5px">Negotiable</div>' : ''}</div>`).join('')}</div>
       <div class="sendbar ${c.sel.size ? '' : 'hidden'}"><b>${c.sel.size} selected</b><button class="btn primary" id="mkimg">${ICON.img} Create image</button></div>`
       : '<div class="panel empty">No available listing matches. Widen the budget or clear a filter.</div>';
@@ -883,7 +1060,40 @@ function openModal(html) { $('#modalBox').innerHTML = html; $('#modal').classLis
 function closeModal() { $('#modal').classList.remove('on'); if (!$('#drawer').classList.contains('on')) $('#scrim').classList.remove('on'); }
 function fit(ctx, text, max) { text = String(text || ''); if (ctx.measureText(text).width <= max) return text; while (text.length > 1 && ctx.measureText(text + '…').width > max) text = text.slice(0, -1); return text + '…'; }
 function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
-function drawPage(items, st, page, pages) {
+function drawPageNew(items, st, page, pages) {
+  const W = 1080, M = 36, G = 22, CW = items.length === 1 ? W - M * 2 : (W - M * 2 - G) / 2, CH = 262, HEAD = 220, FOOT = 128;
+  const rowsN = Math.ceil(items.length / 2), H = HEAD + 32 + rowsN * (CH + G) - G + 30 + FOOT;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d');
+  const DISP = '"IBM Plex Sans",Arial,sans-serif', BODY = DISP;
+  x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, W, H);
+  // header
+  x.fillStyle = '#1D5A43'; x.fillRect(0, 0, W, 14); x.fillStyle = '#1A1E1C'; x.fillRect(M, HEAD + 6, W - M * 2, 3);
+  x.fillStyle = '#1A1E1C'; x.font = `700 54px ${DISP}`; x.fillText(fit(x, st.businessName || 'Available properties', W - M * 2), M, 96);
+  x.fillStyle = '#5B635F'; x.font = `400 27px ${BODY}`; x.fillText(fit(x, st.tagline || '', W - M * 2), M, 140);
+  x.fillStyle = '#1D5A43'; x.font = `600 25px ${BODY}`;
+  x.fillText(`Available on ${new Date().toLocaleDateString('en-IN', {day:'numeric', month:'long', year:'numeric'})}`, M, 188);
+  // cards
+  items.forEach((l, i) => {
+    const cx = M + (i % 2) * (CW + G), cy = HEAD + 8 + 24 + Math.floor(i / 2) * (CH + G);
+    x.strokeStyle = '#C9CEcB'; x.lineWidth = 2; rr(x, cx, cy, CW, CH, 6); x.stroke();
+    x.fillStyle = '#1D5A43'; x.font = `600 22px ${BODY}`; x.fillText(fit(x, `${l.type} for ${l.txn.toLowerCase()}` + (l.category ? '  ·  ' + l.category : ''), CW - 50), cx + 26, cy + 42);
+    x.fillStyle = '#10222F'; x.font = `700 44px ${DISP}`; x.fillText(fit(x, l.type === 'Flat' && l.config ? l.config : l.type, CW - 50), cx + 26, cy + 90);
+    x.fillStyle = '#10222F'; x.font = `600 24px ${BODY}`;
+    x.fillText(fit(x, (st.showBuilding === 'No' ? '' : l.building + ', ') + l.locality, CW - 50), cx + 26, cy + 130);
+    x.fillStyle = '#4A5B68'; x.font = `500 21px ${BODY}`;
+    x.fillText(fit(x, [l.area ? inr(l.area) + ' sq ft' : '', l.floor ? 'Floor ' + l.floor : '', l.furnishing].filter(Boolean).join('  ·  '), CW - 50), cx + 26, cy + 162);
+    x.fillStyle = '#10222F'; x.font = `700 40px ${DISP}`; x.fillText(price(l.price, l.txn), cx + 26, cy + 220);
+    if (l.negotiable) { x.fillStyle = '#0A6B52'; x.font = `700 20px ${BODY}`; const t = 'Negotiable'; x.fillText(t, cx + CW - 26 - x.measureText(t).width, cy + 218); }
+  });
+  // footer
+  const fy = H - FOOT; x.fillStyle = '#1D5A43'; x.fillRect(0, fy, W, FOOT);
+  x.fillStyle = '#FFFFFF'; x.font = `600 32px ${DISP}`;
+  const contact = [st.agentName, st.phone].filter(Boolean).join('   ·   '); x.fillText(fit(x, contact || (st.businessName || ''), W - M * 2 - 120), M, fy + 52);
+  x.fillStyle = '#D5E5DE'; x.font = `400 19px ${BODY}`; x.fillText(fit(x, st.footerNote || '', W - M * 2 - 120), M, fy + 90);
+  if (pages > 1) { const t = `${page} of ${pages}`; x.fillStyle = '#fff'; x.font = `600 22px ${BODY}`; x.fillText(t, W - M - x.measureText(t).width, fy + 52); }
+  return cv;
+}
+function drawPageClassic(items, st, page, pages) {
   const W = 1080, M = 36, G = 22, CW = items.length === 1 ? W - M * 2 : (W - M * 2 - G) / 2, CH = 262, HEAD = 220, FOOT = 128;
   const rowsN = Math.ceil(items.length / 2), H = HEAD + 32 + rowsN * (CH + G) - G + 30 + FOOT;
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d');
@@ -902,7 +1112,7 @@ function drawPage(items, st, page, pages) {
     const cx = M + (i % 2) * (CW + G), cy = HEAD + 8 + 24 + Math.floor(i / 2) * (CH + G);
     x.fillStyle = '#fff'; rr(x, cx, cy, CW, CH, 16); x.fill();
     x.fillStyle = '#F2A900'; x.fillRect(cx, cy + 22, 8, 60);
-    x.fillStyle = '#7A5400'; x.font = `700 22px ${BODY}`; x.fillText(`${l.type} for ${l.txn.toLowerCase()}`, cx + 26, cy + 42);
+    x.fillStyle = '#7A5400'; x.font = `700 22px ${BODY}`; x.fillText(fit(x, `${l.type} for ${l.txn.toLowerCase()}` + (l.category ? '  ·  ' + l.category : ''), CW - 50), cx + 26, cy + 42);
     x.fillStyle = '#10222F'; x.font = `700 44px ${DISP}`; x.fillText(fit(x, l.type === 'Flat' && l.config ? l.config : l.type, CW - 50), cx + 26, cy + 90);
     x.fillStyle = '#10222F'; x.font = `600 24px ${BODY}`;
     x.fillText(fit(x, (st.showBuilding === 'No' ? '' : l.building + ', ') + l.locality, CW - 50), cx + 26, cy + 130);
@@ -919,11 +1129,12 @@ function drawPage(items, st, page, pages) {
   if (pages > 1) { const t = `${page} of ${pages}`; x.fillStyle = '#fff'; x.font = `600 22px ${BODY}`; x.fillText(t, W - M - x.measureText(t).width, fy + 52); }
   return cv;
 }
+const drawPage = (...a) => (LOOK === 'classic' ? drawPageClassic : drawPageNew)(...a);
 let CAT = { canvases: [], items: [] };
 async function openCatalogue(items) {
   openModal(`<header><h2>Customer image</h2><button class="btn ghost sm" id="mclose" aria-label="Close">${ICON.x}</button></header><div class="body"><div class="muted"><span class="spin"></span> Preparing image</div></div>`);
   $('#mclose').onclick = closeModal;
-  try { await Promise.all([document.fonts.load('700 40px "Bricolage Grotesque"'), document.fonts.load('600 20px "Hanken Grotesk"'), document.fonts.load('500 20px "Hanken Grotesk"')]); } catch (e) {}
+  try { await Promise.all([document.fonts.load('700 40px "Bricolage Grotesque"'), document.fonts.load('600 20px "Hanken Grotesk"'), document.fonts.load('500 20px "Hanken Grotesk"'), document.fonts.load('700 40px "IBM Plex Sans"'), document.fonts.load('600 20px "IBM Plex Sans"'), document.fonts.load('400 20px "IBM Plex Sans"')]); } catch (e) {}
   const per = 6, pages = Math.ceil(items.length / per); CAT.items = items;
   CAT.canvases = Array.from({ length: pages }, (_, i) => drawPage(items.slice(i * per, i * per + per), S.settings, i + 1, pages));
   $('#modalBox').innerHTML = `<header><h2>${items.length} listing${items.length === 1 ? '' : 's'} · ${pages} image${pages === 1 ? '' : 's'}</h2><button class="btn ghost sm" id="mclose" aria-label="Close">${ICON.x}</button></header>
@@ -1044,7 +1255,7 @@ function paintTeam(slot, users) {
 /* ======================= DEMO BACKEND (mirrors Code.gs) ======================= */
 const Mock = (() => {
   const day = 86400000, now = Date.now(); let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, pick = a => a[Math.floor(rnd() * a.length)];
-  const lists = { types: ['Shop','Flat','Warehouse'], txns: ['Rent','Sale'], statuses: ['Available','On Hold','Sold','Rented','Withdrawn'], managedBy: ['Direct','Via'], furnishing: ['Unfurnished','Semi-Furnished','Furnished'], configs: ['1 RK','1 BHK','1.5 BHK','2 BHK','2.5 BHK','3 BHK','4+ BHK'] };
+  const lists = { categories: ['G.P Building','TMC Building'], types: ['Shop','Flat','Warehouse'], txns: ['Rent','Sale'], statuses: ['Available','On Hold','Sold','Rented','Withdrawn'], managedBy: ['Direct','Via'], furnishing: ['Unfurnished','Semi-Furnished','Furnished'], configs: ['1 RK','1 BHK','1.5 BHK','2 BHK','2.5 BHK','3 BHK','4+ BHK'] };
   const B = [['Sea Breeze Apartments','Byculla'],['Crown Plaza','Mazgaon'],['Al Noor Heights','Mumbra'],['Madina Mansion','Dongri'],['Kausa Residency','Mumbra'],['Rizvi Park','Kurla'],['Sagar Chambers','Fort'],['Heera Panna Arcade','Haji Ali'],['Green Acres Warehouse Park','Bhiwandi'],['Sunrise Towers','Andheri East'],['Lotus Court','Bandra West']];
   const agents = ['Imran Shaikh','Faisal Khan','Rukhsar Ansari'], iso = t => new Date(t).toISOString();
   let settings = { businessName: 'Ismail Realty', agentName: 'Masihuddin Sheikh', phone: '+91 98200 00000', tagline: 'Flats, shops and warehouses in Mumbai', footerNote: 'Prices and availability subject to change. Call for site visits.', showBuilding: 'Yes', staleWeeks: '4' };
@@ -1057,7 +1268,7 @@ const Mock = (() => {
     if (status === 'Sold' || status === 'Rented') closed = iso(listed + rnd() * (now - listed));
     const via = rnd() < .35, fl = 1 + Math.floor(rnd() * 14);
     db.push({ sn: ++sn, building: b, title: '', type, txn, status, locality: loc, address: `Plot ${10 + i}, ${loc}, Mumbai`, flatNo: type === 'Flat' ? `${fl}0${1 + (i % 4)}` : '', config: type === 'Flat' ? pick(['1 RK','1 BHK','1 BHK','2 BHK','2 BHK','3 BHK']) : '',
-      area: type === 'Flat' ? rng(350, 1400, 10) : type === 'Shop' ? rng(120, 900, 10) : rng(1500, 9000, 100), floor: type === 'Warehouse' ? 'Ground' : String(fl), furnishing: type === 'Flat' ? pick(lists.furnishing) : '', price: p,
+      category: loc === 'Mumbra' && i % 2 ? 'G.P Building' : 'TMC Building', area: type === 'Flat' ? rng(350, 1400, 10) : type === 'Shop' ? rng(120, 900, 10) : rng(1500, 9000, 100), floor: type === 'Warehouse' ? 'Ground' : String(fl), furnishing: type === 'Flat' ? pick(lists.furnishing) : '', price: p,
       deposit: txn === 'Rent' ? p * 3 : '', negotiable: rnd() < .5, managedBy: via ? 'Via' : 'Direct', agent: via ? pick(agents) : '', ownerName: 'Owner ' + (i + 1), ownerPhone: '98200' + String(10000 + i * 37).slice(-5), commission: Math.round(p * (txn === 'Rent' ? 1 : .01)),
       notes: '', listed: iso(listed), updated: iso(Math.min(now, listed + rnd() * 20 * day)), closed, deleted: false, deletedOn: '' });
     const o = db[db.length - 1]; o.title = auto(o);
@@ -1095,12 +1306,12 @@ const Mock = (() => {
     if (action === 'remove' || action === 'restore') { if (!admin) fail('FORBIDDEN', 'Only an admin can do this.'); const o = db.find(x => x.sn === d.sn); if (!o) fail('NOT_FOUND', 'Listing not found.'); const del = action === 'remove'; o.deleted = del; o.deletedOn = del ? iso(Date.now()) : ''; o.updated = iso(Date.now());
       audit.push({ ts: iso(Date.now()), user: user.username, action: del ? 'DELETE' : 'RESTORE', sn: o.sn, summary: (del ? 'Deleted ' : 'Restored ') + o.title }); return { ok: true }; }
     if (action === 'save') {
-      const it = d.item, num = ['area','price','deposit','commission'], ed = ['building','title','type','txn','status','locality','address','flatNo','config','area','floor','furnishing','price','deposit','negotiable','managedBy','agent','ownerName','ownerPhone','commission','notes','listed','closed'];
+      const it = d.item, num = ['area','price','deposit','commission'], ed = ['building','title','type','txn','status','locality','address','flatNo','config','area','floor','furnishing','price','deposit','negotiable','managedBy','agent','ownerName','ownerPhone','commission','notes','listed','closed','category'];
       const old = it.sn ? db.find(x => x.sn === it.sn) : null; if (it.sn && !old) fail('NOT_FOUND', 'Listing no longer exists.');
       const m = old ? { ...old } : { status: 'Available', negotiable: false, address: '', ownerName: '', ownerPhone: '', commission: '' };
       ed.forEach(k => { if (!(k in it)) return; if (!admin && ['address','ownerName','ownerPhone','commission'].includes(k)) return; m[k] = num.includes(k) ? (it[k] === '' ? '' : Number(it[k])) : k === 'negotiable' ? !!it[k] : String(it[k]).trim(); });
       const need = (c, t) => { if (!c) fail('INVALID', t); };
-      need(m.building, 'Building name is required.'); need(m.locality, 'Locality is required (shown to customers).'); need(m.price > 0, 'Price is required.');
+      need(m.building, 'Building name is required.'); need(lists.categories.includes(m.category), 'Choose a property category.'); need(m.locality, 'Locality is required (shown to customers).'); need(m.price > 0, 'Price is required.');
       if (m.type === 'Flat') need(m.flatNo, 'Flat number is required for flats.'); if (m.managedBy === 'Via') need(m.agent, 'Agent name is required when managed Via an agent.');
       if (m.status === 'Sold') need(m.txn === 'Sale', 'Only a Sale listing can be marked Sold.'); if (m.status === 'Rented') need(m.txn === 'Rent', 'Only a Rent listing can be marked Rented.');
       if (!m.title) m.title = auto(m);
@@ -1119,6 +1330,16 @@ const Mock = (() => {
   }
   return { call };
 })();
+
+/* ======================= LOOK SWITCH ======================= */
+function setLook(v) {
+  LOOK = v; try { localStorage.setItem('look', v); } catch (e) {}
+  $('#skin').disabled = v === 'classic';
+  $$('[data-look]').forEach(b => b.setAttribute('aria-pressed', b.dataset.look === v));
+  if (S.user && S.view === 'dashboard' && S.token) render();   // heading and legend differ
+}
+$$('[data-look]').forEach(b => b.onclick = () => setLook(b.dataset.look));
+setLook(LOOK);
 
 /* ======================= START ======================= */
 (async function init() {
