@@ -1,0 +1,1675 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ismail Real Estate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E9EEF2; --card:#FFFFFF; --ink:#10222F; --ink2:#4A5B68; --line:#D3DCE2; --soft:#F3F6F8;
+  --marigold:#F2A900; --marigold-ink:#7A5400; --teal:#0E8A6B; --brick:#B8442B; --navy:#1C3A52;
+  --rail:#10222F; --rail-ink:#C9D6DE; --shadow:0 1px 2px rgba(16,34,47,.06),0 6px 20px rgba(16,34,47,.06);
+  --display:'Bricolage Grotesque','Hanken Grotesk',system-ui,sans-serif;
+  --body:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--paper:#0B151D;--card:#13222D;--ink:#E8EEF1;--ink2:#9DB0BC;--line:#243643;--soft:#182A36;--rail:#0A121A;--shadow:0 1px 2px rgba(0,0,0,.3);--marigold-ink:#F2C14E}
+}
+:root[data-theme="dark"]{--paper:#0B151D;--card:#13222D;--ink:#E8EEF1;--ink2:#9DB0BC;--line:#243643;--soft:#182A36;--rail:#0A121A;--shadow:0 1px 2px rgba(0,0,0,.3);--marigold-ink:#F2C14E}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--marigold);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);margin:0;font-weight:700;letter-spacing:-.01em}
+.hidden{display:none!important}
+.muted{color:var(--ink2)}
+.num{font-variant-numeric:tabular-nums}
+
+/* buttons */
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:9px 14px;font-weight:600;display:inline-flex;align-items:center;gap:8px;transition:transform .12s,background .15s}
+.btn:hover{background:var(--soft)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--marigold);border-color:var(--marigold);color:#1B1300}
+.btn.primary:hover{background:#FFB91F}
+.btn.danger{color:var(--brick);border-color:color-mix(in srgb,var(--brick) 40%,var(--line))}
+.btn.sm{padding:6px 10px;font-size:13px}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.ico{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--rail)}
+.login-box{width:min(400px,100%);background:var(--card);border-radius:14px;padding:32px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.login-box h1{font-size:28px;margin-bottom:4px}
+.login-box p{margin:0 0 22px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field>label,.lbl{font-size:13px;font-weight:600;color:var(--ink2)}
+.in{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:10px 12px;width:100%}
+.in:focus{outline:2px solid var(--marigold);border-color:transparent}
+.err{color:var(--brick);font-size:13px;min-height:18px;margin:-4px 0 10px}
+.hint{font-size:12.5px;background:var(--soft);padding:10px 12px;border-radius:8px;margin-top:16px}
+
+/* shell */
+.shell{display:grid;grid-template-columns:228px minmax(0,1fr);min-height:100vh}
+.rail{background:var(--rail);color:var(--rail-ink);padding:22px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{padding:4px 10px 20px;display:flex;align-items:center;gap:10px;color:#fff}
+.brand b{font-family:var(--display);font-size:18px;line-height:1.1}
+.brand .logo{width:30px;height:30px;border-radius:6px;background:var(--marigold);display:grid;grid-template-columns:repeat(2,1fr);gap:3px;padding:6px}
+.brand .logo i{background:#10222F;border-radius:1px}
+.brand .logo i:nth-child(2){opacity:.35}
+.navbtn{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;border:0;background:transparent;color:inherit;text-align:left;font-weight:600;position:relative}
+.navbtn:hover{background:rgba(255,255,255,.06)}
+.navbtn[aria-current="page"]{background:rgba(255,255,255,.09);color:#fff}
+.navbtn[aria-current="page"]::before{content:"";position:absolute;left:-14px;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:var(--marigold)}
+.rail .sp{flex:1}
+.who{padding:10px 12px;font-size:13px;border-top:1px solid rgba(255,255,255,.1);margin-top:8px}
+.who b{display:block;color:#fff}
+.main{padding:28px clamp(16px,3vw,40px) 60px;max-width:1280px;width:100%}
+.banner{background:var(--marigold);color:#1B1300;padding:8px 16px;font-size:13px;font-weight:600;text-align:center}
+.pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.pagehead h1{font-size:clamp(26px,3.4vw,36px)}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;padding:7px 14px;border-radius:7px;font-weight:600;color:var(--ink2)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.panel h2{font-size:18px;margin-bottom:14px}
+
+/* skyline (the one bold moment) */
+.sky{background:linear-gradient(180deg,#0C1B26 0%,#1A3850 100%);border-radius:14px;padding:22px 22px 0;color:#DCE7ED;overflow:hidden;margin-bottom:20px;position:relative}
+.sky-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.sky h2{color:#fff;font-size:22px}
+.sky .sub{color:#9FB5C3;font-size:14px;margin-top:2px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:#B5C7D2}
+.legend i{display:inline-block;width:11px;height:13px;border-radius:2px;margin-right:6px;vertical-align:-2px}
+.sky-scroll{overflow-x:auto;padding:26px 0 0;margin:0 -22px;padding-left:22px;padding-right:22px}
+.sky-row{display:flex;align-items:flex-end;gap:10px;min-width:max-content;border-bottom:3px solid #0A1620;padding-top:6px}
+.bld{display:flex;flex-direction:column;align-items:center}
+.bld .body{background:#142B3C;border:1px solid #27455C;border-bottom:0;border-radius:3px 3px 0 0;padding:10px 8px 8px;display:grid;gap:5px}
+.bld .name{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11.5px;color:#9FB5C3;max-height:112px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:8px 0 10px}
+.win{width:20px;height:25px;border-radius:2px;border:1.5px solid transparent;background:#1E384C;padding:0;transition:background .5s ease var(--d,0ms),box-shadow .5s ease var(--d,0ms),border-color .3s}
+.win:hover{border-color:#fff}
+.win.s-Available.lit{background:var(--marigold);box-shadow:0 0 10px rgba(242,169,0,.55)}
+.win.s-OnHold{background:transparent;border-color:var(--marigold)}
+.win.s-Sold,.win.s-Rented{background:#1C6B5A}
+.win.s-Withdrawn{background:#3B4F5F}
+.win.s-Available:not(.lit){background:#1E384C}
+.sky-empty{padding:40px 0 30px;color:#9FB5C3}
+#tip{position:fixed;z-index:60;background:#fff;color:#10222F;padding:8px 10px;border-radius:8px;font-size:12.5px;box-shadow:0 8px 24px rgba(0,0,0,.25);pointer-events:none;max-width:240px;opacity:0;transition:opacity .1s}
+#tip b{display:block}
+
+/* stat strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:20px}
+.stat{padding:18px 22px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat .v{font-family:var(--display);font-size:clamp(34px,4vw,46px);font-weight:700;line-height:1}
+.stat .k{font-weight:600;margin-top:8px}
+.stat .d{font-size:13px;color:var(--ink2)}
+.stat .d.up{color:var(--teal)} .stat .d.dn{color:var(--brick)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+.chart-wrap{position:relative}
+.chart-wrap svg{width:100%;height:auto;display:block;overflow:visible}
+.bar{transform-origin:bottom;transform-box:fill-box;transform:scaleY(0);transition:transform .6s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+.chart-in .bar{transform:scaleY(1)}
+.ser{display:flex;gap:16px;font-size:13px;margin-bottom:6px;color:var(--ink2)}
+.ser i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+table{border-collapse:collapse;width:100%}
+th{font-size:13px;text-align:left;color:var(--ink2);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:hover{background:var(--soft)}
+tr.clickable{cursor:pointer}
+tr.gone td{opacity:.55;text-decoration:line-through}
+tr.gone td:last-child{text-decoration:none;opacity:1}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12.5px;font-weight:600;background:var(--soft);border:1px solid var(--line)}
+.pill.Available{background:#E1F4EC;color:#0A6B52;border-color:#B7E2D2}
+.pill.OnHold{background:#FFF1CC;color:#7A5400;border-color:#F6DB93}
+.pill.Sold,.pill.Rented{background:#DCE9F2;color:#1C3A52;border-color:#BDD3E3}
+.pill.Withdrawn{background:#ECECEC;color:#555}
+:root[data-theme="dark"] .pill.Available,:root:not([data-theme="light"]) .pill.Available{}
+.stale{color:var(--brick);font-weight:700}
+.list-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.list-row:last-child{border-bottom:0}
+.mx{width:100%}
+.mx td,.mx th{text-align:center}.mx td:first-child,.mx th:first-child{text-align:left}
+
+/* toolbar + filters */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.toolbar .in{width:auto;min-width:130px}
+.toolbar .grow{flex:1;min-width:200px}
+.tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.empty{padding:40px 20px;text-align:center;color:var(--ink2)}
+
+/* customers */
+.cust{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
+.filters{position:sticky;top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card);padding:6px 12px;border-radius:99px;font-weight:600;font-size:13.5px;color:var(--ink2)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.lcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;position:relative;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.lcard[aria-checked="true"]{border-color:var(--marigold);box-shadow:0 0 0 2px var(--marigold) inset}
+.lcard .tag{font-size:12.5px;font-weight:700;color:var(--marigold-ink)}
+.lcard h3{font-size:20px;margin:4px 0 2px}
+.lcard .price{font-family:var(--display);font-size:22px;font-weight:700;margin-top:10px}
+.lcard .tick{position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;background:var(--card)}
+.lcard[aria-checked="true"] .tick{background:var(--marigold);border-color:var(--marigold)}
+.lcard .tick svg{width:13px;height:13px;stroke:#1B1300;stroke-width:3;fill:none;opacity:0}
+.lcard[aria-checked="true"] .tick svg{opacity:1}
+.sendbar{position:sticky;bottom:14px;z-index:20;background:var(--ink);color:var(--card);border-radius:12px;padding:12px 16px;display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+
+/* drawer + modal */
+.scrim{position:fixed;inset:0;background:rgba(8,16,22,.55);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--card);z-index:50;transform:translateX(102%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer header{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.drawer header h2{font-size:20px}
+.drawer .body{padding:20px 22px;overflow:auto;flex:1}
+.drawer footer{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.fgrid .full{grid-column:1/-1}
+.fsec{font-family:var(--display);font-weight:700;margin:14px 0 8px;font-size:15px;grid-column:1/-1;padding-top:12px;border-top:1px solid var(--line)}
+.fsec:first-child{border-top:0;padding-top:0;margin-top:0}
+.modal{position:fixed;inset:0;z-index:55;display:grid;place-items:center;padding:16px;pointer-events:none}
+.modal>div{background:var(--card);border-radius:14px;width:min(900px,100%);max-height:92vh;display:flex;flex-direction:column;transform:translateY(16px) scale(.98);opacity:0;transition:.22s;pointer-events:none}
+.modal.on{pointer-events:auto}.modal.on>div{transform:none;opacity:1;pointer-events:auto}
+.modal header{padding:16px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.modal .body{padding:18px 22px;overflow:auto;display:flex;gap:16px;flex-wrap:wrap;justify-content:center;background:var(--soft)}
+.modal .body canvas{width:min(100%,380px);height:auto;border-radius:8px;box-shadow:var(--shadow);background:#fff}
+.modal footer{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--ink);color:var(--card);padding:11px 18px;border-radius:10px;z-index:80;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;font-weight:600}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.bad{background:var(--brick);color:#fff}
+.feed .row{display:grid;grid-template-columns:92px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.act{font-weight:700;font-size:13px}
+.act.ADD{color:var(--teal)}.act.EDIT{color:var(--navy)}.act.CLOSE{color:var(--marigold-ink)}.act.DELETE{color:var(--brick)}.act.RESTORE{color:var(--teal)}.act.SETTINGS{color:var(--ink2)}
+.diff{font-size:12.5px;color:var(--ink2);margin-top:3px}
+.diff s{opacity:.7}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+@media (max-width:980px){
+  .grid2,.cust{grid-template-columns:1fr}
+  .filters{position:static}
+  .strip{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3){border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:760px){
+  .shell{grid-template-columns:minmax(0,1fr);padding-bottom:64px}
+  .main{min-width:0}
+  .grid2,.cust{grid-template-columns:minmax(0,1fr)}
+  .rail{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;padding:6px;z-index:30;gap:2px;justify-content:space-around}
+  .rail .brand,.rail .sp,.rail .who{display:none}
+  .navbtn{flex-direction:column;gap:2px;font-size:11.5px;padding:6px 8px;align-items:center}
+  .navbtn[aria-current="page"]::before{left:20%;right:20%;top:-6px;bottom:auto;width:auto;height:3px;border-radius:0 0 3px 3px}
+  .fgrid{grid-template-columns:1fr}
+  .feed .row{grid-template-columns:1fr}
+}
+.filtbtn{display:none}
+.act.EDIT{color:color-mix(in srgb,var(--ink) 65%,#3B82C4)}
+@media (max-width:760px){
+  html,body{overflow-x:hidden}
+  .shell{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .main{padding:18px 14px 24px;max-width:100vw}
+  .rail{padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .navbtn{flex:1 1 0;min-width:0;padding:6px 2px}
+  .in{font-size:16px}
+  .pagehead{margin-bottom:14px;align-items:center}
+
+  /* inventory: search on top, filters two per row, listings as cards */
+  .toolbar.inv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .toolbar.inv .in{width:100%;min-width:0}
+  .toolbar.inv .grow{grid-column:1/-1}
+  .tablewrap{overflow:visible;background:transparent;border:0}
+  .tablewrap table,.tablewrap tbody{display:block}
+  .tablewrap thead{display:none}
+  .tablewrap tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+  .tablewrap td{display:block;border:0;padding:0;min-width:0;overflow-wrap:anywhere}
+  .tablewrap .c-sn,.tablewrap .c-upd{display:none}
+  .tablewrap .c-name{grid-column:1/-1}
+  .tablewrap .c-price{grid-column:1;font-family:var(--display);font-weight:700;font-size:20px}
+  .tablewrap .c-status{grid-column:2;justify-self:end;align-self:center}
+  .tablewrap .c-type,.tablewrap .c-loc,.tablewrap .c-mgr,.tablewrap .c-weeks{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;font-size:14px}
+  .tablewrap td[data-label]::before{content:attr(data-label);color:var(--ink2);font-weight:500}
+  .tablewrap .c-mgr div,.tablewrap .c-type div{display:inline;margin-left:6px}
+  .tablewrap .c-act{grid-column:1/-1;justify-self:end}
+  .tablewrap .c-act:empty{display:none}
+  .tablewrap .btn.sm{padding:9px 14px}
+
+  /* customers: filters fold away, send bar sits above the menu */
+  .filtbtn{display:inline-flex;width:100%;justify-content:center}
+  .cust{gap:12px}
+  .filters:not(.open){display:none}
+  .cards{grid-template-columns:minmax(0,1fr)}
+  .sendbar{position:fixed;left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom));margin:0}
+  #cres.has-sel{padding-bottom:76px}
+
+  .drawer .body{padding:16px}
+  .drawer footer{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+  .modal{padding:8px}
+  .modal .body{padding:12px}
+  .modal footer .btn{flex:1;justify-content:center}
+  .toast{bottom:calc(150px + env(safe-area-inset-bottom));width:max-content}
+}
+.list-row.team{flex-wrap:wrap}
+.team .acts{display:flex;gap:6px;flex-wrap:wrap}
+/* available right now */
+.av-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.av-tile{background:linear-gradient(170deg,#0C1B26,#1C3A52);color:#DCE7ED;border-radius:14px;overflow:hidden;border:2px solid transparent;transition:border-color .25s,transform .25s}
+.av-tile.on{border-color:var(--marigold);transform:translateY(-3px)}
+.av-head{width:100%;border:0;background:none;color:inherit;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"n art" "k art";text-align:left;padding:16px 18px 12px;align-items:end}
+.av-n{grid-area:n;font-family:var(--display);font-size:clamp(36px,5vw,56px);font-weight:700;line-height:1;color:#fff}
+.av-k{grid-area:k;font-weight:600}
+.av-art{grid-area:art;justify-self:end;align-self:center}
+.av-art svg{width:clamp(48px,7vw,84px);height:auto;display:block;fill:none;stroke:var(--marigold);stroke-width:1.5;stroke-linejoin:round}
+.av-split{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(255,255,255,.12)}
+.av-split button{border:0;background:none;color:#B5C7D2;padding:10px 14px;display:flex;justify-content:space-between;gap:8px;transition:background .2s,color .2s}
+.av-split button+button{border-left:1px solid rgba(255,255,255,.12)}
+.av-split button:hover{background:rgba(255,255,255,.07)}
+.av-split button[aria-pressed="true"]{background:var(--marigold);color:#1B1300}
+.av-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.av-bar .in{width:auto}
+.av-bar input.in{flex:1;min-width:180px}
+.av-seg{position:relative;display:grid;grid-template-columns:repeat(3,76px);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
+.av-seg i{position:absolute;top:3px;bottom:3px;left:3px;width:76px;border-radius:7px;background:var(--ink);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.av-seg button{position:relative;border:0;background:none;font-weight:600;color:var(--ink2);padding:7px 0;transition:color .25s}
+.av-seg button[aria-pressed="true"]{color:var(--card)}
+.av-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.av-card{--accent:var(--teal);background:var(--card);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:12px;padding:16px;display:flex;flex-direction:column;box-shadow:var(--shadow);min-width:0;overflow-wrap:anywhere}
+.av-card.Sale{--accent:var(--marigold)}
+.av-top{display:flex;justify-content:space-between;gap:8px;font-size:12.5px}
+.av-tag{font-weight:700}
+.av-new{color:var(--teal);font-weight:700}
+.av-card h3{font-size:30px;margin:10px 0 4px}
+.av-place{color:var(--ink2)}.av-place b{color:var(--ink)}
+.av-facts{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.av-facts span{background:var(--soft);border-radius:6px;padding:3px 8px;font-size:12.5px}
+.av-price{font-family:var(--display);font-size:26px;font-weight:700;margin-top:auto}
+.av-price small{display:block;font-family:var(--body);font-size:12.5px;font-weight:600;color:var(--ink2)}
+.av-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.av-acts .btn{justify-content:center}
+@media (max-width:760px){
+  .av-board{gap:8px}
+  .av-head{display:flex;flex-direction:column;align-items:center;text-align:center;padding:12px 4px 8px;gap:2px}
+  .av-art{align-self:center;order:-1}
+  .av-art svg{width:40px}
+  .av-k{font-size:13px}
+  .av-split{grid-template-columns:1fr}
+  .av-split button{padding:9px 10px;font-size:13.5px}
+  .av-split button+button{border-left:0;border-top:1px solid rgba(255,255,255,.12)}
+  .av-seg{width:100%;grid-template-columns:repeat(3,1fr)}
+  .av-seg i{width:calc((100% - 6px)/3)}
+  .av-bar .in{flex:1 1 140px;min-width:0}
+  .av-grid{grid-template-columns:minmax(0,1fr)}
+  .navbtn{font-size:10.5px}
+}
+@media (max-width:360px){.navbtn{font-size:9.5px;padding-left:0;padding-right:0}.rail{padding-left:2px;padding-right:2px}}
+
+.looksw{display:inline-flex;border:1px solid currentColor;border-radius:6px;overflow:hidden;opacity:.9}
+.looksw button{border:0;background:none;color:inherit;padding:4px 10px;font-size:12.5px;font-weight:600}
+.looksw button[aria-pressed="true"]{background:var(--marigold);color:#1B1300}
+.who .looksw{margin-top:8px}
+.looktop{display:none}
+@media (max-width:760px){.looktop{display:flex;justify-content:flex-end;padding:10px 14px 0;color:var(--ink2)}}
+.act.CONFIRM{color:var(--teal)}.act.ENQ{color:var(--ink2)}
+a.btn{text-decoration:none;color:inherit}
+.list-row.crm{flex-wrap:wrap}
+.crm-main{flex:1 1 240px;min-width:0;overflow-wrap:anywhere}
+.crm-meta{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px}
+.crm .acts{display:flex;gap:6px;flex-wrap:wrap}
+.crm-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.crm-h{font-size:13.5px;margin:16px 0 0;color:var(--ink2)}
+.insights{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:20px}
+.hbar{display:grid;grid-template-columns:minmax(90px,1.2fr) 1fr auto;gap:10px;align-items:center;padding:5px 0;font-size:13.5px}
+.hbar i{height:8px;background:var(--soft);display:block}
+.hbar b{display:block;height:100%;background:var(--marigold)}
+.rail{overflow-x:auto}
+@media (max-height:720px) and (min-width:761px){.rail{overflow-y:auto}}
+@media (max-width:760px){.rail{justify-content:flex-start;scrollbar-width:none}.rail .navbtn{flex:1 0 15.4%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.bar{transform:scaleY(1)}}
+.words{font-size:12.5px;color:var(--ink2);margin-top:4px;line-height:1.35}
+.av-words{font-size:12.5px;color:var(--ink2);line-height:1.35}
+.av-dep{font-size:13px;font-weight:600;margin-top:6px}
+.av-mgr{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:8px;align-items:center;background:linear-gradient(170deg,#0C1B26,#1C3A52);color:#DCE7ED;border-radius:14px;padding:10px 12px;margin-bottom:18px}
+.av-mgr-t{font-weight:700;padding:0 10px 0 4px}
+.av-mgr button{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.16);border-radius:9px;background:none;color:inherit;padding:9px 12px;font-weight:600;transition:background .2s,color .2s}
+.av-mgr button b{font-family:var(--display);font-size:20px}
+.av-mgr button:hover{background:rgba(255,255,255,.07)}
+.av-mgr button[aria-pressed="true"]{background:var(--marigold);border-color:var(--marigold);color:#1B1300}
+@media(max-width:700px){.av-mgr{grid-template-columns:1fr 1fr}.av-mgr-t{grid-column:1/-1}}
+</style>
+<style id="skin">
+/* =====================================================================
+   NEW LOOK. Switched off when "Classic" is chosen.
+   ===================================================================== */
+:root{
+  --paper:#F4F5F3; --card:#FFFFFF; --soft:#F0F2F0; --ink:#1A1E1C; --ink2:#5B635F; --line:#D8DCD9; --rule:#1A1E1C;
+  --brand:#1D5A43; --brand-d:#154633; --on-brand:#FFFFFF; --ochre:#B7791F;
+  --marigold:#1D5A43; --marigold-ink:#1D5A43; --teal:#1D6B4F; --brick:#A33A2A; --navy:#44524B; --shadow:none;
+  --display:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; --body:var(--display);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--paper:#121513;--card:#191D1B;--soft:#212624;--ink:#E7EAE8;--ink2:#9CA5A0;--line:#303633;--rule:#8C958F;--brand:#5FB893;--brand-d:#78C7A6;--on-brand:#0C1F17;--ochre:#D9A24A;--marigold:#5FB893;--marigold-ink:#78C7A6;--teal:#5FB893;--brick:#E07A68;--navy:#9CA5A0;--shadow:none}
+}
+:root[data-theme="dark"]{--paper:#121513;--card:#191D1B;--soft:#212624;--ink:#E7EAE8;--ink2:#9CA5A0;--line:#303633;--rule:#8C958F;--brand:#5FB893;--brand-d:#78C7A6;--on-brand:#0C1F17;--ochre:#D9A24A;--marigold:#5FB893;--marigold-ink:#78C7A6;--teal:#5FB893;--brick:#E07A68;--navy:#9CA5A0;--shadow:none}
+
+body{font-size:14.5px}
+h1,h2,h3{letter-spacing:0;font-weight:600}
+:focus-visible,.in:focus{outline-color:var(--brand)}
+.btn{border-radius:4px;font-weight:500;padding:8px 14px}
+.btn.sm{padding:5px 10px}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.btn.primary:hover{background:var(--brand-d)}
+.in{border-radius:4px;padding:8px 10px}
+.banner{background:var(--soft);color:var(--ink2);border-bottom:1px solid var(--line);font-weight:400}
+
+/* sign in */
+#login{background:var(--paper)}
+.login-box{border-radius:4px;border:1px solid var(--line);border-top:4px solid var(--brand);box-shadow:none}
+.login-box h1{font-size:22px}
+.hint{border-radius:4px}
+
+/* menu along the top */
+.shell{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+.rail{flex-direction:row;align-items:stretch;height:auto;padding:0 clamp(14px,2.5vw,32px);gap:2px;background:var(--card);color:var(--ink2);border-bottom:1px solid var(--line);z-index:30}
+.brand{padding:0 22px 0 0;color:var(--ink);align-items:center}
+.brand b{font-size:16px;font-weight:700;white-space:nowrap}
+.brand .logo{display:none}
+.navbtn{border-radius:0;padding:16px 12px;font-weight:500;gap:8px}
+.navbtn .ico{display:none}
+.navbtn:hover{background:var(--soft)}
+.navbtn[aria-current="page"]{background:none;color:var(--ink);font-weight:600}
+.navbtn[aria-current="page"]::before{left:8px;right:8px;top:auto;bottom:-1px;width:auto;height:3px;border-radius:0;background:var(--brand)}
+.who{display:flex;align-items:center;gap:8px;margin:0;padding:0;border:0;white-space:nowrap}
+.who b{color:var(--ink);font-weight:600}
+.who br{display:none}
+#logout{color:var(--brand)!important;padding:5px 8px!important}
+.main{margin:0 auto;padding-top:24px}
+.pagehead{border-bottom:2px solid var(--rule);padding-bottom:12px;margin-bottom:18px}
+.pagehead h1{font-size:24px}
+
+/* tabs and chips */
+.seg{background:none;border:0;border-radius:0;padding:0;gap:4px}
+.seg button{border-radius:0;border-bottom:3px solid transparent;padding:6px 10px;font-weight:500}
+.seg button[aria-pressed="true"]{background:none;color:var(--ink);border-bottom-color:var(--brand);font-weight:600}
+.chip{border-radius:4px;font-weight:500;padding:5px 10px}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.panel,.tablewrap,.strip{border-radius:4px}
+.panel h2{font-size:15px}
+
+/* building elevation */
+.sky{background:var(--card);border:1px solid var(--line);border-radius:4px;color:var(--ink);padding:18px 18px 0}
+.sky h2{color:var(--ink);font-size:16px}
+.sky .sub,.legend,.bld .name,.sky-empty{color:var(--ink2)}
+.sky-scroll{margin:0 -18px;padding:20px 18px 0}
+.sky-row{border-bottom:2px solid var(--rule);gap:14px}
+.bld .body{background:none;border:1.5px solid var(--rule);border-bottom:0;border-radius:0;position:relative;margin-top:5px}
+.bld .body::before{content:"";position:absolute;left:-4px;right:-4px;top:-6px;height:4px;border:1.5px solid var(--rule)}
+.bld{flex-direction:column}
+.bld .name{order:0;font-size:11px}
+.win{border-radius:0;border:1.5px solid var(--rule)}
+.win:hover{border-color:var(--brand);outline:2px solid var(--brand)}
+.win.s-Available,.win.s-Available:not(.lit){background:var(--card)}
+.win.s-Available.lit,.key.a{background:var(--brand);box-shadow:none;border-color:var(--brand)}
+.win.s-OnHold,.key.h{background:repeating-linear-gradient(45deg,var(--ochre) 0 3px,transparent 3px 6px);border-color:var(--ochre)}
+.win.s-Sold,.win.s-Rented,.key.c{background:var(--line);border-color:var(--ink2)}
+.win.s-Withdrawn,.key.w{background:none;border-style:dashed;border-color:var(--ink2)}
+.legend .key{display:inline-block;width:11px;height:13px;border:1.5px solid;border-radius:0}
+.legend .key.w{border-width:1.5px}
+#tip{background:var(--ink);color:var(--card);border-radius:4px;box-shadow:none}
+
+/* counts, chart, tables */
+.stat{padding:12px 18px}
+.stat .v{font-size:28px;font-weight:600}
+.stat .k{margin-top:4px;font-weight:500}
+.ser,.chart-wrap{--teal:var(--ochre);--navy:#A3ABA7}
+.bar{rx:0}
+th{background:var(--soft);color:var(--ink);font-size:12.5px;border-bottom:1px solid var(--rule)}
+td{padding:9px 12px}
+.pill{background:none!important;border:0!important;padding:0;font-weight:500;color:var(--ink)!important;white-space:nowrap}
+.pill::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;background:var(--ink2)}
+.pill.Available::before{background:var(--brand)}
+.pill.OnHold::before{background:var(--ochre)}
+.pill.Withdrawn::before{background:none;border:1px dashed var(--ink2);width:6px;height:6px}
+.act{font-weight:600}
+.act.EDIT{color:var(--ink)}
+
+/* available */
+.av-board{gap:0;border:1px solid var(--line);border-radius:4px;background:var(--card)}
+.av-tile{background:none;color:var(--ink);border-radius:0;border:0;border-left:1px solid var(--line);border-bottom:3px solid transparent}
+.av-tile:first-child{border-left:0}
+.av-tile.on{border-bottom-color:var(--brand);transform:none;background:var(--soft)}
+.av-art{display:none}
+.av-head{display:flex;flex-direction:row;align-items:baseline;justify-content:flex-start;gap:8px;text-align:left;padding:12px 16px 8px}
+.av-n{color:var(--ink);font-size:28px;font-weight:600}
+.av-k{font-weight:500}
+.av-split{display:flex;gap:6px;border:0;padding:0 14px 10px;flex-wrap:wrap}
+.av-split button,.av-split button+button{border:1px solid var(--line);border-radius:4px;color:var(--ink2);padding:4px 10px;gap:8px}
+.av-split button:hover{background:var(--soft)}
+.av-split button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.av-mgr{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px}
+.av-mgr button{border-color:var(--line);border-radius:4px;font-weight:500}
+.av-mgr button:hover{background:var(--soft)}
+.av-mgr button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.av-seg{border-radius:4px;padding:2px}
+.av-seg i{border-radius:2px;background:var(--brand);top:2px;bottom:2px;left:2px}
+.av-seg button[aria-pressed="true"]{color:var(--on-brand)}
+.av-grid{gap:12px}
+.av-card{border-top-width:1px;border-radius:4px;box-shadow:none;padding:14px}
+.av-card.Sale,.av-card{border-top-color:var(--line)}
+.av-top{border-bottom:1px solid var(--line);padding-bottom:8px}
+.av-tag{color:var(--accent)}
+.av-card.Sale{--accent:var(--ochre)}
+.av-card h3{font-size:20px}
+.av-facts{gap:0;font-size:12.5px}
+.av-facts span{background:none;border-radius:0;padding:0 8px;border-left:1px solid var(--line)}
+.av-facts span:first-child{padding-left:0;border-left:0}
+.av-price{font-size:21px;font-weight:600}
+
+/* customers, drawer, windows */
+.lcard{border-radius:4px;padding:14px}
+.lcard h3{font-size:17px}
+.lcard .price{font-size:18px;font-weight:600}
+.lcard .tick{border-radius:3px}
+.lcard[aria-checked="true"] .tick{background:var(--brand);border-color:var(--brand)}
+.lcard .tick svg{stroke:var(--on-brand)}
+.sendbar,.toast,.modal>div{border-radius:4px}
+.sendbar{box-shadow:none}
+.modal .body canvas{border-radius:0;border:1px solid var(--line)}
+.drawer{border-left:1px solid var(--rule)}
+
+@media (max-width:1150px){ .who b,.who span{display:none} .brand{padding-right:10px} }
+@media (min-width:761px) and (max-width:900px){ .brand{display:none} .navbtn{padding:14px 9px} }
+@media (max-width:760px){
+  .shell{grid-template-rows:auto}
+  .rail{position:fixed;top:auto;bottom:0;padding:0 2px env(safe-area-inset-bottom);border-bottom:0;border-top:1px solid var(--line)}
+  .navbtn{padding:10px 2px;font-size:11.5px}
+  .navbtn .ico{display:block;width:18px;height:18px}
+  .navbtn[aria-current="page"]::before{top:-1px;bottom:auto;left:20%;right:20%}
+  .main{margin:0}
+  .pagehead h1{font-size:21px}
+  .tablewrap tr{border-radius:4px}
+  .tablewrap .c-price{font-size:17px}
+  .av-tile{border-bottom-width:3px}
+  .av-head{flex-direction:column;align-items:center;padding:10px 4px 6px;gap:0}
+  .av-split{flex-direction:column;padding:0 6px 8px}
+}
+@media (max-width:360px){ .navbtn{font-size:9.5px} }
+.looksw{border-color:var(--line);border-radius:4px}
+.looksw button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand)}
+.who .looksw{margin-top:0}
+@media (min-width:761px) and (max-width:1320px){.navbtn{padding-left:8px;padding-right:8px}.who b,.who span:not(.looksw){display:none}.brand{padding-right:10px}}
+@media (min-width:761px) and (max-width:1050px){.brand{display:none}.navbtn{padding-left:6px;padding-right:6px;font-size:13.5px}}
+</style>
+<script>
+/* Which look to show. Remembered on this device. */
+let LOOK = 'classic';
+try { if (localStorage.getItem('lookChoice') === 'new') LOOK = 'new'; } catch (e) {}
+document.getElementById('skin').disabled = LOOK === 'classic';
+</script>
+</head>
+<body>
+<div id="banner" class="banner hidden">Demo mode: sample data only, nothing is saved. Paste your Web App URL into API_URL at the top of this file to go live.</div>
+
+<section id="login" class="hidden">
+  <form class="login-box" id="loginForm" autocomplete="on">
+    <h1>Ismail Real Estate</h1>
+    <p class="muted">Sign in to manage your listings.</p>
+    <div class="field"><label for="lu">Username</label><input class="in" id="lu" name="username" autocomplete="username" required></div>
+    <div class="field"><label for="lp">Password</label><input class="in" id="lp" name="password" type="password" autocomplete="current-password" required></div>
+    <div class="err" id="lerr" role="alert"></div>
+    <div style="margin-bottom:14px">Design: <span class="looksw" role="group" aria-label="Design"><button type="button" data-look="classic">Classic</button><button type="button" data-look="new">New</button></span></div>
+    <button class="btn primary" style="width:100%;justify-content:center" id="lbtn">Sign in</button>
+    <div class="hint hidden" id="demoHint">Demo logins: <b>admin / admin123</b> (full access) or <b>staff / staff123</b> (no address, owner or commission).</div>
+  </form>
+</section>
+
+<div class="shell hidden" id="shell">
+  <nav class="rail" aria-label="Main">
+    <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b id="brandName">Inventory</b></div>
+    <button class="navbtn" data-view="dashboard"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21V9l6-4v16M9 21V3l8 4v14M3 21h18M13 11h2M13 15h2"/></svg><span>Dashboard</span></button>
+    <button class="navbtn" data-view="available"><svg class="ico" viewBox="0 0 24 24"><path d="M6 21V4a1 1 0 011-1h10a1 1 0 011 1v17M3 21h18M14.5 12.5h.01"/></svg><span>Available</span></button>
+    <button class="navbtn" data-view="enquiries"><svg class="ico" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><span>Enquiries</span></button>
+    <button class="navbtn" data-view="inventory"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Inventory</span></button>
+    <button class="navbtn" data-view="customers"><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3-5.5 6.5-5.5s5.9 1.9 6.5 5.5M17 11a3 3 0 100-6M18.5 14.7c1.9.7 3 2.4 3.3 5.3"/></svg><span>Customers</span></button>
+    <button class="navbtn" data-view="deals" id="navDeals"><svg class="ico" viewBox="0 0 24 24"><path d="M7 5h11M7 9h11M14 5c0 5-3 7-7 7l7 8"/></svg><span>Deals</span></button>
+    <button class="navbtn" data-view="activity"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Activity</span></button>
+    <button class="navbtn" data-view="settings" id="navSettings"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>Settings</span></button>
+    <div class="sp"></div>
+    <div class="who"><b id="whoName"></b><span id="whoRole" class="muted"></span><br><span class="looksw" role="group" aria-label="Design"><button type="button" data-look="classic">Classic</button><button type="button" data-look="new">New</button></span><br><button class="btn ghost sm" id="logout" style="color:var(--rail-ink);padding-left:0">Sign out</button></div>
+  </nav>
+  <div style="min-width:0"><div class="looktop"><span class="looksw" role="group" aria-label="Design"><button type="button" data-look="classic">Classic</button><button type="button" data-look="new">New</button></span></div><main class="main" id="main" aria-live="polite"></main></div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-label="Listing form"></aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div id="modalBox"></div></div>
+<div id="tip"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ======================= CONFIG ======================= */
+// Paste the Web App URL from Apps Script (Deploy > New deployment > Web app). Leave empty for demo mode.
+const API_URL = 'https://script.google.com/macros/s/AKfycby0BLQLJvIP-K5WvtGG-FNvatgovzSyAA1PQ-WsvEa7LVVs5KwSPMkYUsU1vG5Gt_aK/exec';
+
+/* ======================= HELPERS ======================= */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DEMO = !API_URL;
+const inr = n => Number(n).toLocaleString('en-IN');
+const isVia = l => /^Via/.test(l.managedBy || '');
+const areaList = l => [l.area ? 'Carpet ' + inr(l.area) + ' sq ft' : '', l.builtup ? 'Built-up ' + inr(l.builtup) + ' sq ft' : ''].filter(Boolean);
+const depositText = l => l.txn === 'Rent' && Number(l.deposit) > 0 ? 'Deposit ₹' + inr(l.deposit) + (l.depositTerm ? ' (' + l.depositTerm.toLowerCase() + ')' : '') : '';
+const priceTerm = l => l.negotiable ? 'Negotiable' : 'Final';
+/* Same wording as words_() in Code.gs: crore, lakh, thousand */
+function words(n) {
+  n = Math.round(Number(n));
+  if (!isFinite(n) || n <= 0) return '';
+  const one = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+  const ten = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+  const two = x => x < 20 ? one[x] : ten[Math.floor(x / 10)] + (x % 10 ? ' ' + one[x % 10] : '');
+  const say = x => {
+    const out = [];
+    if (x >= 1e7) { out.push(say(Math.floor(x / 1e7)) + ' Crore'); x %= 1e7; }
+    if (x >= 1e5) { out.push(two(Math.floor(x / 1e5)) + ' Lakh'); x %= 1e5; }
+    if (x >= 1e3) { out.push(two(Math.floor(x / 1e3)) + ' Thousand'); x %= 1e3; }
+    if (x >= 100) { out.push(one[Math.floor(x / 100)] + ' Hundred'); x %= 100; }
+    if (x) out.push(two(x));
+    return out.join(' ');
+  };
+  return 'Rupees ' + say(n) + ' only';
+}
+function price(n, txn) {
+  n = Number(n); if (!n) return '—';
+  if (txn === 'Rent') return '₹' + inr(n) + '/mo';
+  if (n >= 1e7) return '₹' + (+(n / 1e7).toFixed(2)) + ' Cr';
+  if (n >= 1e5) return '₹' + (+(n / 1e5).toFixed(2)) + ' L';
+  return '₹' + inr(n);
+}
+const D = v => v ? new Date(v) : null;
+const startOfDay = d => { const x = new Date(d); x.setHours(0,0,0,0); return x; };
+const startOfWeek = d => { const x = startOfDay(d); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
+const startOfMonth = d => { const x = startOfDay(d); x.setDate(1); return x; };
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const addMonths = (d, n) => { const x = new Date(d); x.setMonth(x.getMonth() + n); return x; };
+const fmtDate = v => v ? new Date(v).toLocaleDateString('en-IN', {day:'2-digit', month:'short', year:'numeric'}) : '—';
+function ago(v) {
+  const s = (Date.now() - new Date(v)) / 1000;
+  if (s < 60) return 'just now'; if (s < 3600) return Math.floor(s / 60) + ' min ago';
+  if (s < 86400) return Math.floor(s / 3600) + ' h ago'; if (s < 86400 * 7) return Math.floor(s / 86400) + ' d ago';
+  return fmtDate(v);
+}
+const ICON = {
+  plus: '<svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  edit: '<svg class="ico" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>',
+  trash: '<svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
+  undo: '<svg class="ico" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/></svg>',
+  img: '<svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>',
+  wa: '<svg class="ico" viewBox="0 0 24 24"><path d="M3 21l1.6-5A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4-1L3 21z"/></svg>',
+  down: '<svg class="ico" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>',
+  x: '<svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+};
+
+/* ======================= STATE + API ======================= */
+const S = { token: null, user: null, listings: [], audit: [], settings: {}, lists: {}, view: 'dashboard', period: 'day',
+  inv: { q: '', status: '', type: '', cat: '', txn: '', mgr: '', deleted: false },
+  cust: { types: [], cat: '', txn: '', locality: '', configs: [], min: '', max: '', area: '', furn: '', sel: new Set() },
+  act: '', skyAnimated: false, lastView: '', enquiries: null, team: [], enqf: { tab: 'open', q: '', who: '' }, av: { type: '', txn: '', cat: '', mgr: '', q: '', sort: 'new' } };
+
+async function api(action, data = {}) {
+  if (DEMO) return Mock.call(action, data, S.token);
+  let res;
+  try {
+    res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, token: S.token, ...data }) });
+  } catch (e) { const er = new Error('Cannot reach the server. Check your internet connection.'); er.code = 'NETWORK'; throw er; }
+  let j; try { j = await res.json(); } catch (e) { const er = new Error('The server sent an unreadable response. Check the Web App deployment.'); er.code = 'BADRESP'; throw er; }
+  if (!j.ok) { const er = new Error(j.error || 'Something went wrong.'); er.code = j.code; throw er; }
+  return j;
+}
+
+function toast(msg, bad) {
+  const t = $('#toast'); t.textContent = msg; t.classList.toggle('bad', !!bad); t.classList.add('on');
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), bad ? 5000 : 2600);
+}
+
+/* ======================= AUTH ======================= */
+function showLogin(msg) {
+  $('#shell').classList.add('hidden'); $('#login').classList.remove('hidden');
+  $('#lerr').textContent = msg || ''; $('#demoHint').classList.toggle('hidden', !DEMO);
+  try { sessionStorage.removeItem('tok'); } catch (e) {}
+  S.token = null; S.view = 'dashboard'; S.lastView = '';
+}
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault(); const b = $('#lbtn'); b.disabled = true; b.innerHTML = '<span class="spin"></span> Signing in';
+  try {
+    const r = await api('login', { username: $('#lu').value, password: $('#lp').value });
+    S.token = r.token; try { sessionStorage.setItem('tok', r.token); } catch (e) {}
+    await boot();
+  } catch (er) { $('#lerr').textContent = er.message; }
+  b.disabled = false; b.textContent = 'Sign in';
+});
+$('#logout').onclick = async () => { try { await api('logout'); } catch (e) {} showLogin(); };
+
+async function boot() {
+  const r = await api('bootstrap');
+  Object.assign(S, { user: r.user, listings: r.listings, audit: r.audit, settings: r.settings, lists: r.lists, enquiries: r.enquiries || null, team: r.team || [] });
+  $('#navDeals').classList.toggle('hidden', r.user.role !== 'admin');
+  S.enqf = { tab: 'open', q: '', who: '' };
+  $('#login').classList.add('hidden'); $('#shell').classList.remove('hidden');
+  $('#whoName').textContent = S.user.username; $('#whoRole').textContent = S.user.role === 'admin' ? 'Admin' : 'Staff';
+  $('#brandName').textContent = S.settings.businessName || 'Inventory';
+  render();
+}
+async function refresh() {
+  try {
+    const r = await api('bootstrap');
+    Object.assign(S, { listings: r.listings, audit: r.audit, settings: r.settings, enquiries: r.enquiries || null, team: r.team || [] });
+    $('#brandName').textContent = S.settings.businessName || 'Inventory'; render();
+  } catch (e) { handleErr(e); }
+}
+function handleErr(e) {
+  if (e.code === 'AUTH') { showLogin(e.message); return; }
+  toast(e.message, true);
+}
+
+/* ======================= NAV + RENDER ======================= */
+$$('.navbtn').forEach(b => b.onclick = () => { S.view = b.dataset.view; render(); window.scrollTo(0, 0); });
+function render() {
+  $$('.navbtn').forEach(b => b.setAttribute('aria-current', b.dataset.view === S.view ? 'page' : 'false'));
+  const m = $('#main');
+  if (innerWidth <= 760) { const b = $(`.navbtn[data-view="${S.view}"]`); if (b) $('.rail').scrollLeft = b.offsetLeft - innerWidth / 2 + b.offsetWidth / 2; }
+  const entering = S.lastView !== S.view; S.lastView = S.view;
+  ({ available: x => viewAvailable(x, entering), dashboard: viewDashboard, inventory: viewInventory, customers: viewCustomers, activity: viewActivity, settings: viewSettings, enquiries: viewEnquiries, deals: viewDeals }[S.view])(m);
+}
+const live = () => S.listings.filter(l => !l.deleted);
+const isAdmin = () => S.user && S.user.role === 'admin';
+const statusKey = s => String(s).replace(/\s/g, '');
+
+/* ======================= DASHBOARD ======================= */
+const PERIODS = {
+  day:   { n: 14, start: startOfDay,   step: (d, k) => addDays(d, k),      name: 'Today',      prev: 'yesterday',  lab: (d, i) => d.getDate() === 1 || i === 0 ? d.toLocaleDateString('en-IN', {day:'numeric', month:'short'}) : String(d.getDate()) },
+  week:  { n: 12, start: startOfWeek,  step: (d, k) => addDays(d, 7 * k),  name: 'This week',  prev: 'last week',  lab: d => d.toLocaleDateString('en-IN', {day:'numeric', month:'short'}) },
+  month: { n: 12, start: startOfMonth, step: (d, k) => addMonths(d, k),    name: 'This month', prev: 'last month', lab: d => d.toLocaleDateString('en-IN', {month:'short'}) },
+};
+function series(period) {
+  const P = PERIODS[period], cur = P.start(new Date());
+  const starts = []; for (let i = P.n - 1; i >= 0; i--) starts.push(P.step(cur, -i));
+  const end = P.step(cur, 1);
+  const mk = () => new Array(P.n).fill(0);
+  const out = { starts, added: mk(), closed: mk(), edited: mk(), deleted: mk() };
+  const put = (arr, v) => { const t = D(v); if (!t) return; for (let i = P.n - 1; i >= 0; i--) if (t >= starts[i]) { if (t < (i === P.n - 1 ? end : starts[i + 1])) arr[i]++; return; } };
+  S.listings.forEach(l => { put(out.added, l.listed); put(out.closed, l.closed); });
+  S.audit.forEach(a => { if (a.action === 'EDIT') put(out.edited, a.ts); if (a.action === 'DELETE') put(out.deleted, a.ts); });
+  return out;
+}
+function countUp(el, to) {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) { el.textContent = to; return; }
+  const t0 = performance.now(), dur = 700;
+  (function f(t) { const p = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); })(t0);
+}
+function viewDashboard(m) {
+  const sr = series(S.period), P = PERIODS[S.period], last = P.n - 1;
+  const avail = live().filter(l => l.status === 'Available');
+  const hour = new Date().getHours(), greet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  const kp = [['added', 'Added'], ['edited', 'Edited'], ['closed', 'Sold or rented'], ['deleted', 'Deleted']];
+  const stale = avail.filter(l => Number(l.weeksOld) >= Number(S.settings.staleWeeks || 4)).sort((a, b) => b.weeksOld - a.weeksOld);
+  const hold = live().filter(l => l.status === 'On Hold').length;
+  const blds = new Set(live().map(l => l.building)).size;
+
+  m.innerHTML = `
+  <div class="pagehead">
+    <div><div class="muted">${new Date().toLocaleDateString('en-IN', {weekday:'long', day:'numeric', month:'long'})}</div><h1>${LOOK === 'classic' ? greet + ', ' + esc(S.user.username) : 'Overview'}</h1></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <div class="seg" role="group" aria-label="Period">${['day','week','month'].map(p => `<button data-p="${p}" aria-pressed="${S.period === p}">${{day:'Daily',week:'Weekly',month:'Monthly'}[p]}</button>`).join('')}</div>
+      <button class="btn primary" data-add>${ICON.plus} Add listing</button>
+    </div>
+  </div>
+
+  ${S.enquiries ? todayHTML() : ''}
+  <section class="sky" aria-label="Inventory skyline">
+    <div class="sky-head">
+      <div><h2>${avail.length} available across ${blds} building${blds === 1 ? '' : 's'}</h2><div class="sub">Each window is one listing. Select a window to open it.</div></div>
+      ${LOOK === 'classic' ? `<div class="legend"><span><i style="background:#F2A900"></i>Available</span><span><i style="border:1.5px solid #F2A900"></i>On hold</span><span><i style="background:#1C6B5A"></i>Sold or rented</span><span><i style="background:#3B4F5F"></i>Withdrawn</span></div>` : `<div class="legend"><span><i class="key a"></i>Available</span><span><i class="key h"></i>On hold</span><span><i class="key c"></i>Sold or rented</span><span><i class="key w"></i>Withdrawn</span></div>`}
+    </div>
+    <div class="sky-scroll">${skylineHTML()}</div>
+  </section>
+
+  <div class="strip">${kp.map(([k, label]) => {
+    const cur = sr[k][last], prev = sr[k][last - 1], diff = cur - prev;
+    const cls = k === 'deleted' ? (diff > 0 ? 'dn' : '') : (diff > 0 ? 'up' : '');
+    return `<div class="stat"><div class="v num" data-count="${cur}">0</div><div class="k">${label} ${P.name.toLowerCase()}</div><div class="d ${cls}">${diff === 0 ? 'Same as ' + P.prev : (diff > 0 ? '+' : '') + diff + ' vs ' + P.prev}</div></div>`;
+  }).join('')}</div>
+
+  <div class="grid2">
+    <section class="panel"><h2>Activity over time</h2>
+      <div class="ser"><span><i style="background:var(--marigold)"></i>Added</span><span><i style="background:var(--teal)"></i>Sold or rented</span><span><i style="background:var(--navy)"></i>Edited</span></div>
+      <div class="chart-wrap" id="chart">${chartSVG(sr, P)}</div>
+    </section>
+    <div style="display:grid;gap:20px;align-content:start">
+      <section class="panel"><h2>Confirm with owner</h2>
+        ${needsConfirm().length ? needsConfirm().slice(0, 6).map(confirmRow).join('') : '<div class="muted">No listing has gone ' + (S.settings.staleWeeks || 4) + ' weeks without being confirmed.</div>'}
+        ${hold ? `<div class="muted" style="margin-top:10px;font-size:13px">${hold} listing${hold === 1 ? ' is' : 's are'} on hold.</div>` : ''}
+      </section>
+      <section class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px"><h2 style="margin:0">Available right now</h2><button class="btn sm" id="goAv">View all</button></div>
+        <table class="mx"><thead><tr><th></th><th>Rent</th><th>Sale</th></tr></thead><tbody>
+        ${['Flat','Shop','Warehouse'].map(t => `<tr><td>${t}</td><td class="num">${avail.filter(l => l.type === t && l.txn === 'Rent').length}</td><td class="num">${avail.filter(l => l.type === t && l.txn === 'Sale').length}</td></tr>`).join('')}
+        </tbody></table>
+      </section>
+    </div>
+  </div>`;
+
+  $$('[data-p]', m).forEach(b => b.onclick = () => { S.period = b.dataset.p; viewDashboard(m); });
+  $$('[data-count]', m).forEach(el => countUp(el, +el.dataset.count));
+  m.insertAdjacentHTML('beforeend', insightsHTML());
+  bindCommon(m); bindCrm(m);
+  $('#goAv').onclick = () => { S.view = 'available'; render(); scrollTo(0, 0); };
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    $('#chart')?.classList.add('chart-in');
+    $$('.win.s-Available', m).forEach(w => w.classList.add('lit'));
+  }));
+  bindChartTips(sr, P);
+  S.skyAnimated = true;
+}
+function skylineHTML() {
+  const by = {}; live().forEach(l => (by[l.building] = by[l.building] || []).push(l));
+  let list = Object.entries(by).sort((a, b) => b[1].length - a[1].length).slice(0, 18);
+  if (!list.length) return '<div class="sky-empty">No listings yet. Add your first listing to light up a window.</div>';
+  const arr = []; list.forEach(([n, items], i) => i % 2 ? arr.unshift([n, items]) : arr.push([n, items]));
+  let k = 0;
+  return `<div class="sky-row">${arr.map(([name, items]) => {
+    const cols = items.length > 8 ? 4 : items.length > 3 ? 3 : 2;
+    items.sort((a, b) => a.sn - b.sn);
+    return `<div class="bld"><div class="body" style="grid-template-columns:repeat(${cols},20px)">${items.map(l =>
+      `<button class="win s-${statusKey(l.status)}" style="--d:${S.skyAnimated ? 0 : (k++ * 35)}ms" data-edit="${l.sn}" data-tip="${esc(l.title)}|${esc(l.status)}|${price(l.price, l.txn)}|${l.weeksOld}w" aria-label="${esc(l.title)}, ${esc(l.status)}"></button>`).join('')}</div><div class="name" title="${esc(name)}">${esc(name)}</div></div>`;
+  }).join('')}</div>`;
+}
+function chartSVG(sr, P) {
+  const phone = innerWidth <= 760, W = phone ? 360 : 640, H = 230, pl = 28, pb = 28, pt = 10, n = P.n;
+  const keys = ['added', 'closed', 'edited'], cols = ['var(--marigold)', 'var(--teal)', 'var(--navy)'];
+  const mx = Math.max(3, ...keys.flatMap(k => sr[k])), top = Math.ceil(mx / 3) * 3;
+  const gw = (W - pl) / n, bw = Math.min(14, (gw - (phone ? 6 : 8)) / 3), ph = H - pb - pt;
+  let g = '';
+  for (let i = 0; i <= 3; i++) { const y = pt + ph - ph * i / 3; g += `<line x1="${pl}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${pl - 6}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${Math.round(top * i / 3)}</text>`; }
+  sr.starts.forEach((s, i) => {
+    const x0 = pl + i * gw + (gw - bw * 3 - 4) / 2;
+    keys.forEach((k, j) => { const v = sr[k][i], h = v / top * ph;
+      g += `<rect class="bar" style="--d:${i * 25 + j * 40}ms" x="${x0 + j * (bw + 2)}" y="${pt + ph - h}" width="${bw}" height="${Math.max(h, v ? 2 : 0)}" rx="2" fill="${cols[j]}"/>`; });
+    if (!phone || (n - 1 - i) % (S.period === 'week' ? 3 : 2) === 0) g += `<text x="${pl + i * gw + gw / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${P.lab(s, i)}</text>`;
+    g += `<rect data-i="${i}" x="${pl + i * gw}" y="${pt}" width="${gw}" height="${ph + pb}" fill="transparent"/>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Added, closed and edited listings per period">${g}</svg>`;
+}
+function bindChartTips(sr, P) {
+  const svg = $('#chart svg'); if (!svg) return;
+  $$('rect[data-i]', svg).forEach(r => {
+    r.onmousemove = e => { const i = +r.dataset.i, d = sr.starts[i];
+      const lbl = S.period === 'month' ? d.toLocaleDateString('en-IN', {month:'long', year:'numeric'}) : S.period === 'week' ? 'Week of ' + fmtDate(d) : fmtDate(d);
+      showTip(e, `<b>${lbl}</b>Added ${sr.added[i]} · Sold or rented ${sr.closed[i]}<br>Edited ${sr.edited[i]} · Deleted ${sr.deleted[i]}`); };
+    r.onmouseleave = hideTip;
+  });
+}
+function showTip(e, html) {
+  const t = $('#tip'); t.innerHTML = html; t.style.opacity = 1;
+  const w = t.offsetWidth; t.style.left = Math.min(innerWidth - w - 8, e.clientX + 14) + 'px'; t.style.top = (e.clientY + 16) + 'px';
+}
+const hideTip = () => { $('#tip').style.opacity = 0; };
+document.addEventListener('mousemove', e => {
+  const w = e.target.closest?.('.win'); if (!w) { if (!e.target.closest?.('svg')) hideTip(); return; }
+  const [t, s, p, wk] = w.dataset.tip.split('|'); showTip(e, `<b>${t}</b>${s} · ${p} · ${wk} old`);
+});
+
+/* ======================= AVAILABLE RIGHT NOW ======================= */
+const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+const AV_ICON = {
+  Flat: '<svg viewBox="0 0 48 40"><path d="M10 38V5h28v33M4 38h40M16 11h5v5h-5zM27 11h5v5h-5zM16 21h5v5h-5zM27 21h5v5h-5zM21 38v-7h6v7"/></svg>',
+  Shop: '<svg viewBox="0 0 48 40"><path d="M7 16v22h34V16M4 38h40M5 16l4-11h30l4 11zM15 5l-2 11M33 5l2 11M24 5v11M13 38V24h9v14M27 24h9v8h-9z"/></svg>',
+  Warehouse: '<svg viewBox="0 0 48 40"><path d="M5 38V15L24 4l19 11v23M2 38h44M13 38V21h22v17M13 27h22M13 32h22"/></svg>'
+};
+const availableNow = () => live().filter(l => l.status === 'Available');
+
+function viewAvailable(m, entering) {
+  const f = S.av;
+  m.innerHTML = `
+  <div class="pagehead"><div><h1>Available right now</h1><div class="muted" id="avSum"></div></div>
+    <button class="btn primary" id="avShareAll">${ICON.img} Share these</button></div>
+  <div class="av-board" id="avBoard">${S.lists.types.map(t => `
+    <div class="av-tile" data-tile="${t}">
+      <button class="av-head" data-type="${t}" data-txn=""><span class="av-art" aria-hidden="true">${AV_ICON[t] || ''}</span><span class="av-n num">0</span><span class="av-k">${t}s</span></button>
+      <div class="av-split">${S.lists.txns.map(x => `<button data-type="${t}" data-txn="${x}"><span>${x}</span><b class="num">0</b></button>`).join('')}</div>
+    </div>`).join('')}</div>
+  <div class="av-mgr" id="avMgr" role="group" aria-label="Direct or via"><span class="av-mgr-t">Direct / Via</span>${S.lists.managedBy.map(x => `<button data-mgr="${esc(x)}" aria-pressed="false"><span>${esc(x)}</span><b class="num">0</b></button>`).join('')}</div>
+  <div class="av-bar">
+    <div class="av-seg" id="avSeg"><i aria-hidden="true"></i>${[['', 'All'], ['Rent', 'Rent'], ['Sale', 'Sale']].map(([v, n]) => `<button data-v="${v}">${n}</button>`).join('')}</div>
+    <input class="in" id="avq" placeholder="Search building or locality" aria-label="Search available listings" value="${esc(f.q)}">
+    <select class="in" id="avcat" aria-label="Property category"><option value="">All categories</option>${(S.lists.categories || []).map(x => `<option ${x === f.cat ? 'selected' : ''}>${x}</option>`).join('')}</select>
+    <select class="in" id="avsort" aria-label="Sort by">${[['new', 'Newest first'], ['low', 'Price: low to high'], ['high', 'Price: high to low'], ['old', 'Waiting longest']].map(([v, n]) => `<option value="${v}" ${f.sort === v ? 'selected' : ''}>${n}</option>`).join('')}</select>
+  </div>
+  <div class="av-grid" id="avGrid"></div>
+  <div class="panel empty hidden" id="avNone">Nothing available matches. Tap “All” or clear the search.</div>`;
+
+  const all = availableNow();
+  $$('.av-tile', m).forEach(t => {
+    const mine = all.filter(l => l.type === t.dataset.tile), n = $('.av-n', t);
+    if (entering) countUp(n, mine.length); else n.textContent = mine.length;
+    $$('.av-split button', t).forEach(b => $('b', b).textContent = mine.filter(l => l.txn === b.dataset.txn).length);
+  });
+  $$('[data-mgr]', m).forEach(b => {
+    $('b', b).textContent = all.filter(l => l.managedBy === b.dataset.mgr).length;
+    b.onclick = () => { f.mgr = f.mgr === b.dataset.mgr ? '' : b.dataset.mgr; paintAvailable(true); };
+  });
+  $$('[data-type]', m).forEach(b => b.onclick = () => {
+    const same = f.type === b.dataset.type && f.txn === b.dataset.txn;
+    f.type = same ? '' : b.dataset.type; f.txn = same ? '' : b.dataset.txn; paintAvailable(true);
+  });
+  $$('#avSeg button', m).forEach(b => b.onclick = () => { f.txn = b.dataset.v; if (!f.txn) f.type = f.mgr = ''; paintAvailable(true); });
+  $('#avq').oninput = e => { f.q = e.target.value; paintAvailable(true); };
+  $('#avcat').onchange = e => { f.cat = e.target.value; paintAvailable(true); };
+  $('#avsort').onchange = e => { f.sort = e.target.value; paintAvailable(true); };
+  $('#avShareAll').onclick = () => { const r = availableRows(); if (r.length) openCatalogue(r); };
+  $('#avGrid').onclick = e => {
+    const card = e.target.closest('[data-sn]'); if (!card) return;
+    const l = S.listings.find(x => String(x.sn) === card.dataset.sn);
+    if (e.target.closest('[data-share]')) openCatalogue([l]); else if (e.target.closest('[data-open]')) openForm(l);
+  };
+  if (entering && !calm()) $$('.av-tile', m).forEach((t, i) => t.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: i * 70, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
+  paintAvailable(entering);
+}
+
+function availableRows() {
+  const f = S.av, q = f.q.trim().toLowerCase();
+  const by = { new: (a, b) => new Date(b.listed) - new Date(a.listed), old: (a, b) => new Date(a.listed) - new Date(b.listed), low: (a, b) => a.price - b.price, high: (a, b) => b.price - a.price }[f.sort];
+  return availableNow().filter(l => (!f.type || l.type === f.type) && (!f.cat || l.category === f.cat) && (!f.mgr || l.managedBy === f.mgr) && (!f.txn || l.txn === f.txn) && (!q || [l.building, l.locality, l.title, l.config, l.category].join(' ').toLowerCase().includes(q))).sort(by);
+}
+
+function avCard(l) {
+  const facts = [esc(l.managedBy), ...areaList(l), l.floor ? 'Floor ' + esc(l.floor) : '', l.furnishing].filter(Boolean);
+  const age = Number(l.weeksOld) < 1 ? '<span class="av-new">New this week</span>' : `<span class="muted">${l.weeksOld} week${Number(l.weeksOld) === 1 ? '' : 's'} listed</span>`;
+  return `<article class="av-card ${l.txn}" data-sn="${l.sn}">
+    <div class="av-top"><span class="av-tag">${l.type} for ${l.txn.toLowerCase()}</span>${age}</div>
+    <h3>${l.type === 'Flat' && l.config ? esc(l.config) : l.type}</h3>
+    <div class="av-place"><b>${esc(l.building)}</b><br>${esc(l.locality)}</div>
+    <div class="av-facts">${facts.map(x => `<span>${x}</span>`).join('')}</div>
+    <div class="av-price num">${price(l.price, l.txn)}<small>${priceTerm(l)}</small></div>
+    <div class="av-words">${words(l.price)}</div>${depositText(l) ? `<div class="av-dep">${esc(depositText(l))}</div>` : ''}
+    <div class="av-acts"><button class="btn sm" data-open>Details</button><button class="btn sm primary" data-share>${ICON.img} Share</button></div>
+  </article>`;
+}
+
+/* Cards that stay glide to their new place; new ones rise in (FLIP animation). */
+function paintAvailable(animate) {
+  const f = S.av, grid = $('#avGrid'); if (!grid) return;
+  const rows = availableRows(), move = animate && !calm();
+  const before = new Map($$('.av-card', grid).map(c => [c.dataset.sn, c.getBoundingClientRect()]));
+  grid.innerHTML = rows.map(avCard).join('');
+  if (move) {
+    let k = 0;
+    $$('.av-card', grid).forEach(c => {
+      const old = before.get(c.dataset.sn), now = c.getBoundingClientRect();
+      if (now.top > innerHeight && (!old || old.top > innerHeight)) return;
+      if (old) c.animate([{ transform: `translate(${old.left - now.left}px,${old.top - now.top}px)` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      else c.animate([{ opacity: 0, transform: 'translateY(22px) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: Math.min(k++, 8) * 45, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+    });
+  }
+  $('#avNone').classList.toggle('hidden', rows.length > 0);
+  $('#avShareAll').disabled = !rows.length;
+  const total = availableNow().length;
+  $('#avSum').textContent = rows.length === total ? `${total} listing${total === 1 ? '' : 's'} ready to show` : `Showing ${rows.length} of ${total}`;
+  $$('.av-tile').forEach(t => t.classList.toggle('on', f.type === t.dataset.tile));
+  $$('[data-mgr]').forEach(b => b.setAttribute('aria-pressed', f.mgr === b.dataset.mgr));
+  $$('[data-type]').forEach(b => b.setAttribute('aria-pressed', f.type === b.dataset.type && f.txn === b.dataset.txn));
+  const seg = $('#avSeg'), btns = $$('button', seg), i = Math.max(0, btns.findIndex(b => b.dataset.v === f.txn));
+  btns.forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+  $('i', seg).style.transform = `translateX(${i * 100}%)`;
+}
+
+/* ======================= INVENTORY ======================= */
+function viewInventory(m) {
+  const f = S.inv, L = S.lists;
+  const opt = (arr, v, all) => `<option value="">${all}</option>` + arr.map(x => `<option ${x === v ? 'selected' : ''}>${x}</option>`).join('');
+  m.innerHTML = `
+  <div class="pagehead"><h1>Inventory</h1><button class="btn primary" data-add>${ICON.plus} Add listing</button></div>
+  <div class="toolbar inv">
+    <input class="in grow" id="fq" placeholder="Search building, title, locality, flat number" value="${esc(f.q)}" aria-label="Search listings">
+    <select class="in" id="fstatus" aria-label="Status">${opt(L.statuses, f.status, 'All statuses')}</select>
+    <select class="in" id="ftype" aria-label="Type">${opt(L.types, f.type, 'All types')}</select>
+    <select class="in" id="ftxn" aria-label="Rent or sale">${opt(L.txns, f.txn, 'Rent and sale')}</select>
+    <select class="in" id="fcat" aria-label="Property category">${opt(L.categories || [], f.cat, 'All categories')}</select>
+    <select class="in" id="fmgr" aria-label="Managed by">${opt(L.managedBy, f.mgr, 'Direct and via')}</select>
+    ${isAdmin() ? `<label style="display:flex;gap:6px;align-items:center;font-weight:600"><input type="checkbox" id="fdel" ${f.deleted ? 'checked' : ''}> Show deleted</label>` : ''}
+  </div>
+  <div class="tablewrap" id="tbl"></div>`;
+  const paint = () => {
+    const q = f.q.toLowerCase();
+    const rows = S.listings.filter(l => (f.deleted || !l.deleted) && (!f.status || l.status === f.status) && (!f.type || l.type === f.type) && (!f.cat || l.category === f.cat) && (!f.txn || l.txn === f.txn) && (!f.mgr || l.managedBy === f.mgr) &&
+      (!q || [l.building, l.title, l.locality, l.flatNo, l.agent, l.agentPhone, l.category, l.managedBy].join(' ').toLowerCase().includes(q))).sort((a, b) => new Date(b.updated) - new Date(a.updated));
+    const stale = Number(S.settings.staleWeeks || 4);
+    $('#tbl').innerHTML = rows.length ? `<table><thead><tr><th>S/N</th><th>Listing</th><th>Type</th><th>Locality</th><th>Price</th><th>Status</th><th>Managed by</th><th>Weeks old</th><th>Updated</th><th></th></tr></thead><tbody>
+    ${rows.map(l => `<tr class="clickable ${l.deleted ? 'gone' : ''}" data-edit="${l.sn}">
+      <td class="num c-sn">${l.sn}</td><td class="c-name"><b>${esc(l.title)}</b><div class="muted" style="font-size:13px">${esc(l.building)}${l.flatNo ? ' · ' + esc(l.flatNo) : ''}</div></td>
+      <td class="c-type" data-label="Type"><span>${l.type} · ${l.txn}${l.category ? '<div class="muted" style="font-size:13px">' + esc(l.category) + '</div>' : ''}</span></td><td class="c-loc" data-label="Locality">${esc(l.locality)}</td><td class="num c-price">${price(l.price, l.txn)}</td>
+      <td class="c-status"><span class="pill ${statusKey(l.status)}">${l.status}</span></td>
+      <td class="c-mgr" data-label="Managed by"><span>${l.managedBy}${isVia(l) ? '<div class="muted" style="font-size:13px">' + esc([l.agent, l.agentPhone].filter(Boolean).join(', ')) + '</div>' : ''}</span></td>
+      <td data-label="Weeks old" class="num c-weeks ${['Available','On Hold'].includes(l.status) && l.weeksOld >= stale ? 'stale' : ''}">${l.weeksOld}</td>
+      <td class="c-upd">${fmtDate(l.updated)}</td>
+      <td class="c-act" style="white-space:nowrap">${l.deleted ? `<button class="btn sm" data-restore="${l.sn}">${ICON.undo} Restore</button>` : (isAdmin() ? `<button class="btn sm danger" data-del="${l.sn}" aria-label="Delete listing ${l.sn}">${ICON.trash}</button>` : '')}</td></tr>`).join('')}
+    </tbody></table>` : '<div class="empty">No listings match these filters. Clear a filter or add a new listing.</div>';
+    bindCommon($('#tbl'));
+  };
+  const bind = (id, k, ev = 'input') => $(id)?.addEventListener(ev, e => { f[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; paint(); });
+  bind('#fq', 'q'); bind('#fstatus', 'status', 'change'); bind('#ftype', 'type', 'change'); bind('#ftxn', 'txn', 'change'); bind('#fmgr', 'mgr', 'change'); bind('#fcat', 'cat', 'change'); bind('#fdel', 'deleted', 'change');
+  paint(); bindCommon(m);
+}
+function bindCommon(root) {
+  $$('[data-add]', root).forEach(b => b.onclick = () => openForm());
+  $$('[data-edit]', root).forEach(b => b.onclick = e => { if (e.target.closest('[data-del],[data-restore]')) return; openForm(S.listings.find(l => String(l.sn) === b.dataset.edit)); });
+  $$('[data-del]', root).forEach(b => b.onclick = async e => { e.stopPropagation(); const l = S.listings.find(x => String(x.sn) === b.dataset.del);
+    if (!confirm(`Delete "${l.title}"? You can restore it later from Show deleted.`)) return;
+    try { await api('remove', { sn: l.sn }); toast('Deleted'); await refresh(); } catch (er) { handleErr(er); } });
+  $$('[data-restore]', root).forEach(b => b.onclick = async e => { e.stopPropagation();
+    try { await api('restore', { sn: +b.dataset.restore }); toast('Restored'); await refresh(); } catch (er) { handleErr(er); } });
+}
+
+/* ======================= FORM DRAWER ======================= */
+function openDrawer() { hideTip(); $('#scrim').classList.add('on'); $('#drawer').classList.add('on'); $('#drawer').setAttribute('aria-hidden', 'false'); }
+function closeDrawer() { $('#scrim').classList.remove('on'); $('#drawer').classList.remove('on'); $('#drawer').setAttribute('aria-hidden', 'true'); }
+$('#scrim').onclick = () => { closeDrawer(); closeModal(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDrawer(); closeModal(); } });
+
+function openForm(item) {
+  const L = S.lists, it = item || { status: 'Available', negotiable: false, managedBy: '', txn: 'Rent', type: 'Flat' };
+  if (item && item.deleted) { toast('This listing is deleted. Restore it first.', true); return; }
+  const isNew = !item;
+  const sel = (name, arr, v) => `<select class="in" name="${name}" id="f_${name}">${arr.map(x => `<option ${x === v ? 'selected' : ''}>${x}</option>`).join('')}</select>`;
+  const dt = ymd;
+  const fld = (label, html, cls = '', id = '') => `<div class="field ${cls}" ${id ? `id="w_${id}"` : ''}><label>${label}</label>${html}</div>`;
+  const txt = (name, v, ph = '', type = 'text', extra = '') => `<input class="in" name="${name}" type="${type}" value="${esc(v ?? '')}" placeholder="${ph}" ${extra}>`;
+  const bl = [...new Set(S.listings.map(l => l.building))], lc = [...new Set(S.listings.map(l => l.locality))];
+  $('#drawer').innerHTML = `
+  <header><h2>${isNew ? 'Add listing' : 'Edit listing #' + it.sn}</h2><button class="btn ghost sm" id="dclose" aria-label="Close">${ICON.x}</button></header>
+  <form id="lform" class="body" novalidate><div class="fgrid">
+    <div class="fsec">Property</div>
+    ${fld('Property type', sel('type', L.types, it.type))}
+    ${fld('Direct / Via', `<select class="in" name="managedBy" required><option value="">Select</option>${L.managedBy.map(x => `<option ${x === it.managedBy ? 'selected' : ''}>${x}</option>`).join('')}</select>`)}
+    ${fld('Agent name', txt('agent', it.agent, 'Agent who holds this inventory'), '', 'agent')}
+    ${fld('Agent number', txt('agentPhone', it.agentPhone, '10 digit mobile', 'tel'), '', 'agentPhone')}
+    ${fld('Rent or sale', sel('txn', L.txns, it.txn))}
+    ${fld('Building name', txt('building', it.building, 'e.g. Sea Breeze Apartments', 'text', 'list="dl_b" required') + `<datalist id="dl_b">${bl.map(x => `<option value="${esc(x)}">`).join('')}</datalist>`)}
+    ${fld('Locality (shown to customers)', txt('locality', it.locality, 'e.g. Byculla', 'text', 'list="dl_l" required') + `<datalist id="dl_l">${lc.map(x => `<option value="${esc(x)}">`).join('')}</datalist>`)}
+    ${fld('Flat number', txt('flatNo', it.flatNo, 'e.g. 704'), '', 'flatNo')}
+    ${fld('Configuration', `<select class="in" name="config"><option value="">—</option>${L.configs.map(x => `<option ${x === it.config ? 'selected' : ''}>${x}</option>`).join('')}</select>`, '', 'config')}
+    ${fld('Carpet area (sq ft)', txt('area', it.area, '', 'number', 'min="0"'))}
+    ${fld('Built-up area (sq ft)', txt('builtup', it.builtup, '', 'number', 'min="0"'))}
+    ${fld('Floor', txt('floor', it.floor, 'e.g. 7 of 14'))}
+    ${fld('Furnishing', `<select class="in" name="furnishing"><option value="">—</option>${L.furnishing.map(x => `<option ${x === it.furnishing ? 'selected' : ''}>${x}</option>`).join('')}</select>`)}
+    ${fld('Listing title (optional)', txt('title', it.title, 'Created automatically if left blank'), 'full')}
+    <div class="fsec">Price and status</div>
+    ${fld('Price (₹)', txt('price', it.price, 'Monthly rent or sale price', 'number', 'min="0" required') + '<div class="words" id="words_price" aria-live="polite"></div>')}
+    ${fld('Price is', `<select class="in" name="negotiable"><option value="No">Final</option><option value="Yes" ${it.negotiable ? 'selected' : ''}>Negotiable</option></select>`)}
+    ${fld('Deposit (₹)', txt('deposit', it.deposit, '', 'number', 'min="0"') + '<div class="words" id="words_deposit" aria-live="polite"></div>', '', 'deposit')}
+    ${fld('Deposit is', sel('depositTerm', L.terms || ['Final', 'Negotiable'], it.depositTerm), '', 'depositTerm')}
+    ${fld('Status', `<select class="in" name="status" id="f_status"></select>`)}
+    ${fld('Closed on', txt('closed', dt(it.closed), '', 'date'), '', 'closed')}
+    ${fld('Listed on', txt('listed', dt(it.listed), '', 'date'))}
+    ${fld('Rent agreement ends on', txt('agreementEnd', dt(it.agreementEnd), '', 'date'), '', 'agreementEnd')}
+    ${isAdmin() ? `<div class="fsec">Admin only</div>
+    ${fld('Address (never shared)', txt('address', it.address, 'Full address'), 'full')}
+    ${fld('Owner name', txt('ownerName', it.ownerName))}
+    ${fld('Owner phone', txt('ownerPhone', it.ownerPhone, '', 'tel'))}
+    ${fld('Commission (₹)', txt('commission', it.commission, '', 'number', 'min="0"'))}
+    ${fld('Commission received (₹)', txt('commReceived', it.commReceived, '', 'number', 'min="0"'), '', 'commReceived')}` : ''}
+    ${fld('Notes', `<textarea class="in" name="notes" rows="3">${esc(it.notes || '')}</textarea>`, 'full')}
+  </div><div class="err" id="ferr" role="alert"></div></form>
+  <footer><button class="btn" id="dcancel">Cancel</button><button class="btn primary" id="dsave">${isNew ? 'Add listing' : 'Save changes'}</button></footer>`;
+  const form = $('#lform');
+  const sync = () => {
+    const v = n => form.elements[n].value, txn = v('txn');
+    const stOpts = L.statuses.filter(s => !(txn === 'Rent' && s === 'Sold') && !(txn === 'Sale' && s === 'Rented'));
+    const cur = $('#f_status').value || it.status;
+    $('#f_status').innerHTML = stOpts.map(s => `<option ${s === cur ? 'selected' : ''}>${s}</option>`).join('');
+    $('#w_flatNo').classList.toggle('hidden', v('type') !== 'Flat'); $('#w_config').classList.toggle('hidden', v('type') !== 'Flat');
+    $('#w_deposit').classList.toggle('hidden', txn !== 'Rent'); $('#w_depositTerm').classList.toggle('hidden', txn !== 'Rent');
+    ['#w_agent', '#w_agentPhone'].forEach(id => $(id).classList.toggle('hidden', !/^Via/.test(v('managedBy'))));
+    const done = ['Sold', 'Rented'].includes($('#f_status').value), rented = $('#f_status').value === 'Rented';
+    $('#w_closed').classList.toggle('hidden', !done);
+    $('#w_commReceived')?.classList.toggle('hidden', !done);
+    $('#w_agreementEnd').classList.toggle('hidden', !rented);
+  };
+  ['type', 'txn', 'managedBy', 'status'].forEach(n => form.elements[n].addEventListener('change', sync)); sync();
+  ['price', 'deposit'].forEach(n => { const show = () => $('#words_' + n).textContent = words(form.elements[n].value); form.elements[n].addEventListener('input', show); show(); });
+  // Leave and licence agreements usually run 11 months: suggest that, the agent can change it
+  form.elements.status.addEventListener('change', () => { const a = form.elements.agreementEnd; if (form.elements.status.value === 'Rented' && !a.value) a.value = ymd(addMonths(form.elements.closed.value || new Date(), 11)); });
+  if (!isNew && it.status === 'Available') {
+    const waiting = waitingFor(it);
+    form.insertAdjacentHTML('afterbegin', `<div class="hint" style="margin:0 0 14px">${it.confirmed ? 'Owner confirmed on ' + fmtDate(it.confirmed) + '.' : 'Not yet confirmed with the owner.'}
+      ${waiting.length ? `<br>Waiting customers: ${waiting.map(q => esc(q.name)).join(', ')}` : ''}
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button type="button" class="btn sm" id="dask">Still available?</button><button type="button" class="btn sm" id="dconf">Mark confirmed</button></div></div>`);
+    $('#dask').onclick = () => askOwner(it);
+    $('#dconf').onclick = async () => { if (await act('confirm', { sn: it.sn }, 'Marked as confirmed')) closeDrawer(); };
+  }
+  $('#dclose').onclick = $('#dcancel').onclick = closeDrawer;
+  $('#dsave').onclick = () => submitForm(form, it, isNew, false);
+  form.addEventListener('submit', e => { e.preventDefault(); submitForm(form, it, isNew, false); });
+  openDrawer(); setTimeout(() => form.elements[isNew ? 'building' : 'price'].focus(), 300);
+}
+async function submitForm(form, it, isNew, force) {
+  const fd = new FormData(form), item = {}; fd.forEach((v, k) => item[k] = v);
+  item.negotiable = form.elements.negotiable.value === 'Yes';
+  if (!isNew) item.sn = it.sn;
+  const hidden = n => form.elements[n]?.closest('.field')?.classList.contains('hidden');
+  if (hidden('flatNo')) { item.flatNo = ''; item.config = ''; }
+  if (hidden('deposit')) item.deposit = '';
+  if (hidden('depositTerm') || !item.deposit) item.depositTerm = '';
+  if (hidden('agent')) item.agent = item.agentPhone = '';
+  if (hidden('closed')) item.closed = '';
+  if (hidden('agreementEnd')) item.agreementEnd = '';
+  if (hidden('commReceived')) item.commReceived = '';
+  const err = $('#ferr'), btn = $('#dsave'); err.textContent = ''; btn.disabled = true; const old = btn.textContent; btn.innerHTML = '<span class="spin"></span> Saving';
+  try {
+    const r = await api('save', { item, force });
+    closeDrawer(); toast(r.unchanged ? 'No changes to save' : (r.created ? 'Listing added' : 'Changes saved'));
+    await refresh();
+    const n = r.created && r.item ? waitingFor(r.item).length : 0;
+    if (n) toast(`Listing added. ${plural(n, 'waiting customer')} may want it. See Today.`);
+  } catch (e) {
+    if (e.code === 'DUPLICATE' && confirm(e.message + '\n\nSave this listing anyway?')) { btn.disabled = false; btn.textContent = old; return submitForm(form, it, isNew, true); }
+    if (e.code === 'AUTH') { closeDrawer(); handleErr(e); } else err.textContent = e.message;
+  }
+  btn.disabled = false; btn.textContent = old;
+}
+
+/* ======================= CUSTOMERS ======================= */
+function custMatches() {
+  const c = S.cust;
+  return live().filter(l => l.status === 'Available' &&
+    (!c.types.length || c.types.includes(l.type)) && (!c.cat || l.category === c.cat) && (!c.txn || l.txn === c.txn) && (!c.locality || l.locality === c.locality) &&
+    (!c.configs.length || (l.type === 'Flat' && c.configs.includes(l.config))) &&
+    (!c.min || Number(l.price) >= Number(c.min)) && (!c.max || Number(l.price) <= Number(c.max)) &&
+    (!c.area || Number(l.area) >= Number(c.area)) && (!c.furn || l.furnishing === c.furn)).sort((a, b) => a.price - b.price);
+}
+function viewCustomers(m) {
+  const c = S.cust, L = S.lists, locs = [...new Set(live().filter(l => l.status === 'Available').map(l => l.locality))].sort();
+  const chips = (arr, sel, key) => arr.map(x => `<button type="button" class="chip" data-chip="${key}" data-v="${x}" aria-pressed="${sel.includes(x)}">${x}</button>`).join('');
+  m.innerHTML = `
+  <div class="pagehead"><div><div class="muted">Show customers only what is available today</div><h1>Customers</h1></div></div>
+  <div class="cust">
+    <button type="button" class="btn filtbtn" id="filt" aria-expanded="${!!c.open}">${c.open ? 'Hide filters' : 'Show filters'}</button>
+    <aside class="panel filters ${c.open ? 'open' : ''}" aria-label="Filters">
+      <div class="field"><span class="lbl">Property type</span><div class="chips">${chips(L.types, c.types, 'types')}</div></div>
+      <div class="field"><span class="lbl">Rent or sale</span><div class="chips">${['Rent', 'Sale'].map(x => `<button type="button" class="chip" data-chip="txn" data-v="${x}" aria-pressed="${c.txn === x}">${x}</button>`).join('')}</div></div>
+      <div class="field"><label for="ccat">Property category</label><select class="in" id="ccat"><option value="">Any category</option>${(S.lists.categories || []).map(x => `<option ${x === c.cat ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+      <div class="field"><label for="cl">Locality</label><select class="in" id="cl"><option value="">Any locality</option>${locs.map(x => `<option ${x === c.locality ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
+      <div class="field"><span class="lbl">Flat configuration</span><div class="chips">${chips(L.configs, c.configs, 'configs')}</div></div>
+      <div class="field"><span class="lbl">Budget (₹)</span><div class="two"><input class="in" id="cmin" type="number" min="0" placeholder="Min" value="${c.min}" aria-label="Minimum budget"><input class="in" id="cmax" type="number" min="0" placeholder="Max" value="${c.max}" aria-label="Maximum budget"></div></div>
+      <div class="field"><label for="carea">Minimum carpet area (sq ft)</label><input class="in" id="carea" type="number" min="0" value="${c.area}"></div>
+      <div class="field"><label for="cf">Furnishing</label><select class="in" id="cf"><option value="">Any</option>${L.furnishing.map(x => `<option ${x === c.furn ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+      <button class="btn sm" id="creset">Clear filters</button>
+    </aside>
+    <section><div id="cres"></div></section>
+  </div>`;
+  $$('[data-chip]', m).forEach(b => b.onclick = () => {
+    const k = b.dataset.chip, v = b.dataset.v;
+    if (k === 'txn') c.txn = c.txn === v ? '' : v; else c[k] = c[k].includes(v) ? c[k].filter(x => x !== v) : [...c[k], v];
+    b.setAttribute('aria-pressed', k === 'txn' ? c.txn === v : c[k].includes(v)); if (k === 'txn') $$('[data-chip="txn"]', m).forEach(x => x.setAttribute('aria-pressed', c.txn === x.dataset.v)); paint();
+  });
+  $('#filt').onclick = () => { c.open = !c.open; $('.filters', m).classList.toggle('open', c.open); $('#filt').textContent = c.open ? 'Hide filters' : 'Show filters'; $('#filt').setAttribute('aria-expanded', c.open); };
+  const bi = (id, k, ev = 'input') => $(id).addEventListener(ev, e => { c[k] = e.target.value; paint(); });
+  bi('#ccat', 'cat', 'change'); bi('#cl', 'locality', 'change'); bi('#cmin', 'min'); bi('#cmax', 'max'); bi('#carea', 'area'); bi('#cf', 'furn', 'change');
+  $('#creset').onclick = () => { Object.assign(c, { types: [], cat: '', txn: '', locality: '', configs: [], min: '', max: '', area: '', furn: '' }); viewCustomers(m); };
+  function paint() {
+    const rows = custMatches(); [...c.sel].forEach(sn => { if (!rows.find(r => r.sn === sn)) c.sel.delete(sn); });
+    $('#cres').classList.toggle('has-sel', c.sel.size > 0);
+    $('#cres').innerHTML = rows.length ? `
+      <div class="toolbar"><b>${rows.length} available</b><span class="muted">Select the listings to include in the image.</span><span style="flex:1"></span><button class="btn sm" id="selall">${rows.every(r => c.sel.has(r.sn)) ? 'Clear selection' : 'Select all'}</button></div>
+      <div class="cards">${rows.map(l => `<div class="lcard" role="checkbox" tabindex="0" aria-checked="${c.sel.has(l.sn)}" data-sn="${l.sn}">
+        <span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
+        <div class="tag">${l.type} for ${l.txn.toLowerCase()}</div><h3>${l.type === 'Flat' && l.config ? l.config : l.type}</h3>
+        <div>${S.settings.showBuilding === 'No' ? '' : esc(l.building) + ', '}${esc(l.locality)}</div>
+        <div class="muted" style="font-size:13.5px">${[esc(l.managedBy), ...areaList(l), l.floor ? 'Floor ' + esc(l.floor) : '', l.furnishing].filter(Boolean).join(' · ') || '&nbsp;'}</div>
+        <div class="price">${price(l.price, l.txn)}</div><div class="muted" style="font-size:12.5px">${[priceTerm(l), esc(depositText(l))].filter(Boolean).join(' · ')}</div></div>`).join('')}</div>
+      <div class="sendbar ${c.sel.size ? '' : 'hidden'}"><b>${c.sel.size} selected</b><button class="btn primary" id="mkimg">${ICON.img} Create image</button></div>`
+      : '<div class="panel empty">No available listing matches. Widen the budget or clear a filter.</div>';
+    $$('.lcard', m).forEach(card => { const tgl = () => { const sn = +card.dataset.sn; c.sel.has(sn) ? c.sel.delete(sn) : c.sel.add(sn); paint(); };
+      card.onclick = tgl; card.onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); tgl(); } }; });
+    $('#selall')?.addEventListener('click', () => { const all = rows.every(r => c.sel.has(r.sn)); rows.forEach(r => all ? c.sel.delete(r.sn) : c.sel.add(r.sn)); paint(); });
+    $('#mkimg')?.addEventListener('click', () => openCatalogue(rows.filter(r => c.sel.has(r.sn))));
+  }
+  paint();
+}
+
+/* ======================= CATALOGUE IMAGE ======================= */
+function openModal(html) { $('#modalBox').innerHTML = html; $('#modal').classList.add('on'); $('#scrim').classList.add('on'); }
+function closeModal() { $('#modal').classList.remove('on'); if (!$('#drawer').classList.contains('on')) $('#scrim').classList.remove('on'); }
+function fit(ctx, text, max) { text = String(text || ''); if (ctx.measureText(text).width <= max) return text; while (text.length > 1 && ctx.measureText(text + '…').width > max) text = text.slice(0, -1); return text + '…'; }
+function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function drawPageNew(items, st, page, pages) {
+  const W = 1080, M = 36, G = 22, CW = items.length === 1 ? W - M * 2 : (W - M * 2 - G) / 2, CH = 322, HEAD = 220, FOOT = 128;
+  const rowsN = Math.ceil(items.length / 2), H = HEAD + 32 + rowsN * (CH + G) - G + 30 + FOOT;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d');
+  const DISP = '"IBM Plex Sans",Arial,sans-serif', BODY = DISP;
+  x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, W, H);
+  // header
+  x.fillStyle = '#1D5A43'; x.fillRect(0, 0, W, 14); x.fillStyle = '#1A1E1C'; x.fillRect(M, HEAD + 6, W - M * 2, 3);
+  x.fillStyle = '#1A1E1C'; x.font = `700 54px ${DISP}`; x.fillText(fit(x, st.businessName || 'Available properties', W - M * 2), M, 96);
+  x.fillStyle = '#5B635F'; x.font = `400 27px ${BODY}`; x.fillText(fit(x, st.tagline || '', W - M * 2), M, 140);
+  x.fillStyle = '#1D5A43'; x.font = `600 25px ${BODY}`;
+  x.fillText(`Available on ${new Date().toLocaleDateString('en-IN', {day:'numeric', month:'long', year:'numeric'})}`, M, 188);
+  // cards
+  items.forEach((l, i) => {
+    const cx = M + (i % 2) * (CW + G), cy = HEAD + 8 + 24 + Math.floor(i / 2) * (CH + G);
+    x.strokeStyle = '#C9CEcB'; x.lineWidth = 2; rr(x, cx, cy, CW, CH, 6); x.stroke();
+    x.fillStyle = '#1D5A43'; x.font = `600 22px ${BODY}`; x.fillText(fit(x, `${l.type} for ${l.txn.toLowerCase()}` + (l.category ? '  ·  ' + l.category : ''), CW - 50), cx + 26, cy + 42);
+    x.fillStyle = '#10222F'; x.font = `700 44px ${DISP}`; x.fillText(fit(x, l.type === 'Flat' && l.config ? l.config : l.type, CW - 50), cx + 26, cy + 90);
+    x.fillStyle = '#10222F'; x.font = `600 24px ${BODY}`;
+    x.fillText(fit(x, (st.showBuilding === 'No' ? '' : l.building + ', ') + l.locality, CW - 50), cx + 26, cy + 130);
+    x.fillStyle = '#4A5B68'; x.font = `500 21px ${BODY}`;
+    x.fillText(fit(x, areaList(l).join('  ·  '), CW - 50), cx + 26, cy + 162);
+    x.fillText(fit(x, [l.floor ? 'Floor ' + l.floor : '', l.furnishing].filter(Boolean).join('  ·  '), CW - 50), cx + 26, cy + 192);
+    x.fillStyle = '#10222F'; x.font = `700 40px ${DISP}`; x.fillText(price(l.price, l.txn), cx + 26, cy + 244);
+    const term = priceTerm(l); x.fillStyle = l.negotiable ? '#0A6B52' : '#4A5B68'; x.font = `700 20px ${BODY}`; x.fillText(term, cx + CW - 26 - x.measureText(term).width, cy + 242);
+    x.fillStyle = '#4A5B68'; x.font = `500 17px ${BODY}`; x.fillText(fit(x, words(l.price), CW - 50), cx + 26, cy + 272);
+    x.fillStyle = '#10222F'; x.font = `600 19px ${BODY}`; x.fillText(fit(x, depositText(l), CW - 50), cx + 26, cy + 302);
+  });
+  // footer
+  const fy = H - FOOT; x.fillStyle = '#1D5A43'; x.fillRect(0, fy, W, FOOT);
+  x.fillStyle = '#FFFFFF'; x.font = `600 32px ${DISP}`;
+  const contact = [st.agentName, st.phone].filter(Boolean).join('   ·   '); x.fillText(fit(x, contact || (st.businessName || ''), W - M * 2 - 120), M, fy + 52);
+  x.fillStyle = '#D5E5DE'; x.font = `400 19px ${BODY}`; x.fillText(fit(x, st.footerNote || '', W - M * 2 - 120), M, fy + 90);
+  if (pages > 1) { const t = `${page} of ${pages}`; x.fillStyle = '#fff'; x.font = `600 22px ${BODY}`; x.fillText(t, W - M - x.measureText(t).width, fy + 52); }
+  return cv;
+}
+function drawPageClassic(items, st, page, pages) {
+  const W = 1080, M = 36, G = 22, CW = items.length === 1 ? W - M * 2 : (W - M * 2 - G) / 2, CH = 322, HEAD = 220, FOOT = 128;
+  const rowsN = Math.ceil(items.length / 2), H = HEAD + 32 + rowsN * (CH + G) - G + 30 + FOOT;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d');
+  const DISP = '"Bricolage Grotesque","Hanken Grotesk",Arial,sans-serif', BODY = '"Hanken Grotesk",Arial,sans-serif';
+  x.fillStyle = '#E9EEF2'; x.fillRect(0, 0, W, H);
+  // header
+  const g = x.createLinearGradient(0, 0, 0, HEAD); g.addColorStop(0, '#0C1B26'); g.addColorStop(1, '#1C3A52'); x.fillStyle = g; x.fillRect(0, 0, W, HEAD);
+  for (let i = 0; i < 9; i++) for (let j = 0; j < 3; j++) { x.fillStyle = (i * 7 + j * 3) % 4 === 0 ? '#F2A900' : '#24455E'; x.fillRect(W - 70 - i * 34, HEAD - 28 - j * 32, 20, 24); }
+  x.fillStyle = '#F2A900'; x.fillRect(0, HEAD, W, 8);
+  x.fillStyle = '#fff'; x.font = `700 58px ${DISP}`; x.fillText(fit(x, st.businessName || 'Available properties', W - M * 2), M, 96);
+  x.fillStyle = '#9FB5C3'; x.font = `500 28px ${BODY}`; x.fillText(fit(x, st.tagline || '', W - M * 2), M, 140);
+  x.fillStyle = '#fff'; x.font = `700 26px ${BODY}`;
+  x.fillText(`Available on ${new Date().toLocaleDateString('en-IN', {day:'numeric', month:'long', year:'numeric'})}`, M, 188);
+  // cards
+  items.forEach((l, i) => {
+    const cx = M + (i % 2) * (CW + G), cy = HEAD + 8 + 24 + Math.floor(i / 2) * (CH + G);
+    x.fillStyle = '#fff'; rr(x, cx, cy, CW, CH, 16); x.fill();
+    x.fillStyle = '#F2A900'; x.fillRect(cx, cy + 22, 8, 60);
+    x.fillStyle = '#7A5400'; x.font = `700 22px ${BODY}`; x.fillText(fit(x, `${l.type} for ${l.txn.toLowerCase()}` + (l.category ? '  ·  ' + l.category : ''), CW - 50), cx + 26, cy + 42);
+    x.fillStyle = '#10222F'; x.font = `700 44px ${DISP}`; x.fillText(fit(x, l.type === 'Flat' && l.config ? l.config : l.type, CW - 50), cx + 26, cy + 90);
+    x.fillStyle = '#10222F'; x.font = `600 24px ${BODY}`;
+    x.fillText(fit(x, (st.showBuilding === 'No' ? '' : l.building + ', ') + l.locality, CW - 50), cx + 26, cy + 130);
+    x.fillStyle = '#4A5B68'; x.font = `500 21px ${BODY}`;
+    x.fillText(fit(x, areaList(l).join('  ·  '), CW - 50), cx + 26, cy + 162);
+    x.fillText(fit(x, [l.floor ? 'Floor ' + l.floor : '', l.furnishing].filter(Boolean).join('  ·  '), CW - 50), cx + 26, cy + 192);
+    x.fillStyle = '#10222F'; x.font = `700 40px ${DISP}`; x.fillText(price(l.price, l.txn), cx + 26, cy + 244);
+    const term = priceTerm(l); x.fillStyle = l.negotiable ? '#0A6B52' : '#4A5B68'; x.font = `700 20px ${BODY}`; x.fillText(term, cx + CW - 26 - x.measureText(term).width, cy + 242);
+    x.fillStyle = '#4A5B68'; x.font = `500 17px ${BODY}`; x.fillText(fit(x, words(l.price), CW - 50), cx + 26, cy + 272);
+    x.fillStyle = '#10222F'; x.font = `600 19px ${BODY}`; x.fillText(fit(x, depositText(l), CW - 50), cx + 26, cy + 302);
+  });
+  // footer
+  const fy = H - FOOT; x.fillStyle = '#10222F'; x.fillRect(0, fy, W, FOOT);
+  x.fillStyle = '#F2A900'; x.font = `700 34px ${DISP}`;
+  const contact = [st.agentName, st.phone].filter(Boolean).join('   ·   '); x.fillText(fit(x, contact || (st.businessName || ''), W - M * 2 - 120), M, fy + 52);
+  x.fillStyle = '#9FB5C3'; x.font = `500 19px ${BODY}`; x.fillText(fit(x, st.footerNote || '', W - M * 2 - 120), M, fy + 90);
+  if (pages > 1) { const t = `${page} of ${pages}`; x.fillStyle = '#fff'; x.font = `600 22px ${BODY}`; x.fillText(t, W - M - x.measureText(t).width, fy + 52); }
+  return cv;
+}
+const drawPage = (...a) => (LOOK === 'classic' ? drawPageClassic : drawPageNew)(...a);
+let CAT = { canvases: [], items: [] };
+async function openCatalogue(items) {
+  openModal(`<header><h2>Customer image</h2><button class="btn ghost sm" id="mclose" aria-label="Close">${ICON.x}</button></header><div class="body"><div class="muted"><span class="spin"></span> Preparing image</div></div>`);
+  $('#mclose').onclick = closeModal;
+  try { await Promise.all([document.fonts.load('700 40px "Bricolage Grotesque"'), document.fonts.load('600 20px "Hanken Grotesk"'), document.fonts.load('500 20px "Hanken Grotesk"'), document.fonts.load('700 40px "IBM Plex Sans"'), document.fonts.load('600 20px "IBM Plex Sans"'), document.fonts.load('400 20px "IBM Plex Sans"')]); } catch (e) {}
+  const per = 6, pages = Math.ceil(items.length / per); CAT.items = items;
+  CAT.canvases = Array.from({ length: pages }, (_, i) => drawPage(items.slice(i * per, i * per + per), S.settings, i + 1, pages));
+  $('#modalBox').innerHTML = `<header><h2>${items.length} listing${items.length === 1 ? '' : 's'} · ${pages} image${pages === 1 ? '' : 's'}</h2><button class="btn ghost sm" id="mclose" aria-label="Close">${ICON.x}</button></header>
+    <div class="body" id="mprev"></div>
+    <footer><button class="btn" id="mdl">${ICON.down} Download</button><button class="btn primary" id="mwa">${ICON.wa} Share on WhatsApp</button></footer>`;
+  CAT.canvases.forEach(c => $('#mprev').appendChild(c));
+  $('#mclose').onclick = closeModal; $('#mdl').onclick = () => downloadAll(); $('#mwa').onclick = shareWA;
+}
+const blobOf = c => new Promise(r => c.toBlob(r, 'image/png'));
+async function downloadAll() {
+  for (let i = 0; i < CAT.canvases.length; i++) {
+    const b = await blobOf(CAT.canvases[i]), a = document.createElement('a');
+    a.href = URL.createObjectURL(b); a.download = `available-properties-${new Date().toISOString().slice(0, 10)}-${i + 1}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+}
+async function shareWA() {
+  const st = S.settings, text = `${st.businessName || 'Available properties'}: ${CAT.items.length} available propert${CAT.items.length === 1 ? 'y' : 'ies'}.${st.phone ? ' Call ' + st.phone + '.' : ''}`;
+  try {
+    const files = await Promise.all(CAT.canvases.map(async (c, i) => new File([await blobOf(c)], `available-properties-${i + 1}.png`, { type: 'image/png' })));
+    if (navigator.canShare && navigator.canShare({ files })) { await navigator.share({ files, text }); return; }
+  } catch (e) { if (e.name === 'AbortError') return; }
+  await downloadAll(); window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  toast('Image downloaded. Attach it in the WhatsApp chat.');
+}
+
+/* ======================= ACTIVITY ======================= */
+function viewActivity(m) {
+  const acts = ['ADD', 'EDIT', 'CLOSE', 'DELETE', 'RESTORE', 'CONFIRM', 'ENQ'].concat(isAdmin() ? ['USER'] : []), names = { USER: 'Logins', CONFIRM: 'Confirmed', ENQ: 'Enquiries', ADD: 'Added', EDIT: 'Edited', CLOSE: 'Closed', DELETE: 'Deleted', RESTORE: 'Restored', SETTINGS: 'Settings' };
+  const rows = S.audit.filter(a => (isAdmin() || (a.action !== 'USER' && a.action !== 'SETTINGS')) && (!S.act || a.action === S.act)).sort((a, b) => new Date(b.ts) - new Date(a.ts)).slice(0, 200);
+  const diff = a => { if (!a.changes) return ''; try { const c = typeof a.changes === 'string' ? JSON.parse(a.changes) : a.changes;
+    return '<div class="diff">' + Object.entries(c).map(([k, [o, n]]) => `${esc(k)}: <s>${esc(o === '' ? 'empty' : o)}</s> → ${esc(n === '' ? 'empty' : n)}`).join('<br>') + '</div>'; } catch (e) { return ''; } };
+  m.innerHTML = `<div class="pagehead"><h1>Activity</h1><div class="chips"><button class="chip" data-a="" aria-pressed="${!S.act}">Everything</button>${acts.map(a => `<button class="chip" data-a="${a}" aria-pressed="${S.act === a}">${names[a]}</button>`).join('')}</div></div>
+  <section class="panel feed">${rows.length ? rows.map(a => `<div class="row"><div class="act ${a.action}">${names[a.action] || a.action}</div><div><div>${esc(a.summary)}${a.sn ? ' <span class="muted">#' + esc(a.sn) + '</span>' : ''}</div>${diff(a)}<div class="muted" style="font-size:12.5px">by ${esc(a.user)}</div></div><div class="muted" style="font-size:13px" title="${new Date(a.ts).toLocaleString('en-IN')}">${ago(a.ts)}</div></div>`).join('') : '<div class="empty">No activity yet. Changes appear here as soon as someone adds or edits a listing.</div>'}</section>`;
+  $$('[data-a]', m).forEach(b => b.onclick = () => { S.act = b.dataset.a; viewActivity(m); });
+}
+
+/* ======================= SETTINGS ======================= */
+function pwField(id, label, auto) {
+  return `<div class="field"><label for="${id}">${label}</label><input class="in" type="password" id="${id}" autocomplete="${auto}" required></div>`;
+}
+function viewSettings(m) {
+  m.innerHTML = `<div class="pagehead"><h1>Settings</h1></div>
+  <div style="display:grid;gap:20px;max-width:640px">
+    <form class="panel" id="pwform"><h2>Change your password</h2>
+      <input type="text" autocomplete="username" value="${esc(S.user.username)}" class="hidden" readonly>
+      ${pwField('pw0', 'Current password', 'current-password')}${pwField('pw1', 'New password (8 characters or more)', 'new-password')}${pwField('pw2', 'Type the new password again', 'new-password')}
+      <div class="err" id="pwerr" role="alert"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between"><button class="btn primary">Change password</button><button type="button" class="btn" id="logout2">Sign out</button></div>
+    </form>
+    <div id="teamSlot"></div>
+    <div id="bizSlot"></div>
+  </div>`;
+  $('#logout2').onclick = () => $('#logout').click();
+  $('#pwform').onsubmit = async e => {
+    e.preventDefault(); const err = $('#pwerr'), btn = $('button.primary', e.target); err.textContent = '';
+    if ($('#pw1').value !== $('#pw2').value) { err.textContent = 'The two new passwords do not match.'; return; }
+    btn.disabled = true;
+    try {
+      const r = await api('changePassword', { current: $('#pw0').value, password: $('#pw1').value });
+      S.token = r.token; try { sessionStorage.setItem('tok', r.token); } catch (x) {}
+      e.target.reset(); toast('Password changed');
+    } catch (er) { if (er.code === 'AUTH') return handleErr(er); err.textContent = er.message; }
+    btn.disabled = false;
+  };
+  if (!isAdmin()) return;
+  viewTeam();
+  const s = S.settings;
+  const f = (k, label, extra = '') => `<div class="field"><label for="s_${k}">${label}</label><input class="in" id="s_${k}" name="${k}" value="${esc(s[k])}" ${extra}></div>`;
+  $('#bizSlot').innerHTML = `<form class="panel" id="sform"><h2>Details printed on shared images</h2>
+    ${f('businessName', 'Business name')}${f('agentName', 'Agent name')}${f('phone', 'Phone number', 'type="tel"')}${f('tagline', 'Tagline')}${f('footerNote', 'Footer note')}
+    <div class="field"><label for="s_showBuilding">Show building name on shared images</label><select class="in" id="s_showBuilding" name="showBuilding"><option ${s.showBuilding !== 'No' ? 'selected' : ''}>Yes</option><option ${s.showBuilding === 'No' ? 'selected' : ''}>No</option></select></div>
+    <h2 style="margin-top:22px">Dashboard</h2>
+    ${f('staleWeeks', 'Ask to confirm with owner after (weeks)', 'type="number" min="1"')}
+    ${f('renewDays', 'Remind before a rent agreement ends (days)', 'type="number" min="1"')}
+    <div class="err" id="serr"></div><button class="btn primary">Save settings</button></form>`;
+  $('#sform').onsubmit = async e => { e.preventDefault(); const o = {}; new FormData(e.target).forEach((v, k) => o[k] = v);
+    try { const r = await api('saveSettings', { settings: o }); S.settings = r.settings; $('#brandName').textContent = S.settings.businessName; toast('Settings saved'); } catch (er) { $('#serr').textContent = er.message; } };
+}
+
+/* ----- Team (admin only) ----- */
+async function viewTeam() {
+  const slot = $('#teamSlot');
+  slot.innerHTML = '<section class="panel"><h2>Team</h2><span class="spin"></span> Loading logins</section>';
+  try { const r = await api('listUsers'); if (slot.isConnected) paintTeam(slot, r.users); }
+  catch (er) {
+    if (er.code === 'AUTH') return handleErr(er);
+    if (slot.isConnected) slot.innerHTML = `<section class="panel"><h2>Team</h2><div class="err">${esc(er.code === 'BAD_ACTION' ? 'Your Apps Script is an older version. Paste the new Code.gs, then deploy a new version.' : er.message)}</div></section>`;
+  }
+}
+function paintTeam(slot, users) {
+  slot.innerHTML = `<section class="panel"><h2>Team</h2>
+    ${users.map(u => `<div class="list-row team"><div><b>${esc(u.username)}</b> <span class="pill">${u.role === 'admin' ? 'Admin' : 'Staff'}</span>${u.ready ? '' : ' <span class="muted">No password yet</span>'}</div>
+      ${u.username === S.user.username ? '<span class="muted">You</span>' : `<div class="acts"><button class="btn sm" data-reset="${esc(u.username)}">Reset password</button><button class="btn sm" data-role="${esc(u.username)}" data-to="${u.role === 'admin' ? 'staff' : 'admin'}">Make ${u.role === 'admin' ? 'staff' : 'admin'}</button><button class="btn sm danger" data-remove="${esc(u.username)}">Remove</button></div>`}</div>`).join('')}
+    <form id="uform" autocomplete="off" style="margin-top:18px"><h2>Add staff</h2>
+      <div class="fgrid">
+        <div class="field"><label for="u_name">Username</label><input class="in" id="u_name" autocapitalize="none" autocomplete="off" required></div>
+        <div class="field"><label for="u_role">Access</label><select class="in" id="u_role"><option value="staff">Staff</option><option value="admin">Admin</option></select></div>
+        <div class="field full"><label for="u_pw">Temporary password (8 characters or more)</label><input class="in" id="u_pw" type="text" autocapitalize="none" autocomplete="off" required></div>
+      </div>
+      <p class="muted" style="font-size:13px;margin:0 0 12px">Staff can add and edit listings. They cannot delete, or see address, owner or commission.</p>
+      <div class="err" id="uerr" role="alert"></div><button class="btn primary">Add login</button></form></section>`;
+  const run = async (action, data, done, errEl) => {
+    try { const r = await api(action, data); toast(done); if (slot.isConnected) paintTeam(slot, r.users); return true; }
+    catch (er) { if (er.code === 'AUTH') handleErr(er); else if (errEl) errEl.textContent = er.message; else toast(er.message, true); return false; }
+  };
+  $('#uform', slot).onsubmit = async e => { e.preventDefault(); const b = $('button', e.target); b.disabled = true; $('#uerr').textContent = '';
+    if (!await run('addUser', { username: $('#u_name').value, password: $('#u_pw').value, role: $('#u_role').value }, 'Login added', $('#uerr'))) b.disabled = false; };
+  $$('[data-role]', slot).forEach(b => b.onclick = () => { if (confirm(`Make ${b.dataset.role} ${b.dataset.to}?`)) run('setRole', { username: b.dataset.role, role: b.dataset.to }, 'Access changed'); });
+  $$('[data-remove]', slot).forEach(b => b.onclick = () => { if (confirm(`Remove the login "${b.dataset.remove}"? They are signed out immediately. Their past changes stay in Activity.`)) run('removeUser', { username: b.dataset.remove }, 'Login removed'); });
+  $$('[data-reset]', slot).forEach(b => b.onclick = () => {
+    const name = b.dataset.reset;
+    openModal(`<header><h2>Reset password</h2><button class="btn ghost sm" id="mclose" aria-label="Close">${ICON.x}</button></header>
+      <div class="body"><form id="rform" style="width:100%"><div class="field"><label for="r_pw">New password for ${esc(name)}</label><input class="in" id="r_pw" type="text" autocapitalize="none" autocomplete="off" required></div><div class="err" id="rerr" role="alert"></div><button class="btn primary">Reset password</button></form></div>`);
+    $('#mclose').onclick = closeModal;
+    $('#rform').onsubmit = async e => { e.preventDefault(); if (await run('resetPassword', { username: name, password: $('#r_pw').value }, 'Password reset', $('#rerr'))) closeModal(); };
+  });
+}
+
+/* ======================= ENQUIRIES, FOLLOW-UPS, RENEWALS, DEALS ======================= */
+const pad2 = n => String(n).padStart(2, '0');
+const ymd = v => { if (!v) return ''; const d = new Date(v); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; };
+const daysFromToday = v => Math.round((startOfDay(new Date(v)) - startOfDay(new Date())) / 86400000);
+const daysSince = v => Math.floor((Date.now() - new Date(v)) / 86400000);
+const isOpenEnq = q => !['Won', 'Lost'].includes(q.status);
+const enquiries = () => S.enquiries || [];
+const isDue = q => isOpenEnq(q) && q.nextDate && daysFromToday(q.nextDate) <= 0;
+const waNumber = p => { const d = String(p || '').replace(/\D/g, ''); return d.length === 10 ? '91' + d : d; };
+const openWA = (phone, text) => window.open('https://wa.me/' + waNumber(phone) + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const rupees = n => '₹' + inr(Math.round(n || 0));
+
+function matchesFor(q) {
+  const loc = String(q.locality || '').trim().toLowerCase(), max = Number(q.budget) * 1.1;
+  return live().filter(l => l.status === 'Available' && l.txn === q.txn &&
+    (!q.type || l.type === q.type) && (!q.category || l.category === q.category) && (!q.config || l.config === q.config) &&
+    (!loc || String(l.locality).toLowerCase().includes(loc)) && (!max || Number(l.price) <= max + 0.5)).sort((a, b) => a.price - b.price);
+}
+const waitingFor = l => enquiries().filter(q => isOpenEnq(q) && matchesFor(q).some(x => String(x.sn) === String(l.sn)));
+const wants = q => [q.config || q.type || 'Any property', 'to ' + (q.txn === 'Rent' ? 'rent' : 'buy'), q.category, q.locality, q.budget ? 'up to ' + price(q.budget, q.txn) : ''].filter(Boolean).join(', ');
+function dueText(q) {
+  if (!q.nextDate) return '<span class="muted">No follow-up date</span>';
+  const n = daysFromToday(q.nextDate), what = esc(q.nextType || 'Follow up');
+  if (n < 0) return `<span class="stale">${what} overdue by ${plural(-n, 'day')}</span>`;
+  return n === 0 ? `<b>${what} today</b>` : `<span class="muted">${what} on ${fmtDate(q.nextDate)}</span>`;
+}
+const renewals = () => live().filter(l => l.status === 'Rented' && l.agreementEnd && daysFromToday(l.agreementEnd) <= Number(S.settings.renewDays || 60)).sort((a, b) => new Date(a.agreementEnd) - new Date(b.agreementEnd));
+const needsConfirm = () => live().filter(l => l.status === 'Available' && daysSince(l.confirmed || l.listed) >= Number(S.settings.staleWeeks || 4) * 7).sort((a, b) => new Date(a.confirmed || a.listed) - new Date(b.confirmed || b.listed));
+
+async function act(action, data, done) {
+  try { await api(action, data); toast(done); await refresh(); return true; } catch (e) { handleErr(e); return false; }
+}
+function askOwner(l) { openWA((isVia(l) && l.agentPhone) || l.ownerPhone, `Hello, is ${l.title} still available at ${price(l.price, l.txn)}?`); }
+
+/* ----- shared rows + buttons ----- */
+const enqRow = q => {
+  const n = isOpenEnq(q) ? matchesFor(q).length : 0;
+  return `<div class="list-row crm"><div class="crm-main"><b>${esc(q.name)}</b> <span class="muted">${esc(q.phone)}</span>
+    <div>${esc(wants(q))}</div><div class="crm-meta">${isOpenEnq(q) ? dueText(q) : `<span class="muted">${esc(q.status)}</span>`}<span class="muted">${esc([q.status, q.source].filter(Boolean).join(', '))}${isAdmin() ? ' · ' + esc(q.assignedTo) : ''}</span></div></div>
+    <div class="acts">${n ? `<button class="btn sm primary" data-matches="${q.id}">${plural(n, 'match').replace('matchs', 'matches')}</button>` : ''}
+      <a class="btn sm" href="tel:${esc(String(q.phone).replace(/[^\d+]/g, ''))}">Call</a><button class="btn sm" data-wa="${q.id}">WhatsApp</button><button class="btn sm" data-enq="${q.id}">Update</button></div></div>`;
+};
+const renewRow = l => {
+  const n = daysFromToday(l.agreementEnd);
+  return `<div class="list-row crm"><div class="crm-main"><b>${esc(l.title)}</b><div class="crm-meta"><span class="${n <= 15 ? 'stale' : ''}">${n < 0 ? `Agreement ended ${plural(-n, 'day')} ago` : `Agreement ends in ${plural(n, 'day')}`}</span><span class="muted">${fmtDate(l.agreementEnd)}</span></div></div>
+    <div class="acts"><button class="btn sm" data-renew="${l.sn}">Renewed</button><button class="btn sm" data-relist="${l.sn}">List again</button></div></div>`;
+};
+const confirmRow = l => `<div class="list-row crm"><div class="crm-main"><b>${esc(l.title)}</b><div class="crm-meta"><span class="stale">${l.confirmed ? 'Confirmed ' + daysSince(l.confirmed) + ' days ago' : 'Never confirmed'}</span><span class="muted">${l.weeksOld} weeks listed, ${price(l.price, l.txn)}</span></div></div>
+  <div class="acts"><button class="btn sm" data-ask="${l.sn}">Still available?</button><button class="btn sm" data-confirm="${l.sn}">Confirmed</button><button class="btn sm" data-edit="${l.sn}">Review</button></div></div>`;
+
+const listingBy = sn => S.listings.find(l => String(l.sn) === String(sn));
+const enqBy = id => enquiries().find(q => String(q.id) === String(id));
+function bindCrm(root) {
+  $$('[data-enq]', root).forEach(b => b.onclick = () => openEnquiry(enqBy(b.dataset.enq)));
+  $$('[data-addenq]', root).forEach(b => b.onclick = () => openEnquiry());
+  $$('[data-matches]', root).forEach(b => b.onclick = () => showMatches(enqBy(b.dataset.matches)));
+  $$('[data-wa]', root).forEach(b => b.onclick = () => { const q = enqBy(b.dataset.wa); openWA(q.phone, `Hello ${q.name},`); });
+  $$('[data-confirm]', root).forEach(b => b.onclick = () => act('confirm', { sn: +b.dataset.confirm }, 'Marked as confirmed'));
+  $$('[data-ask]', root).forEach(b => b.onclick = () => askOwner(listingBy(b.dataset.ask)));
+  $$('[data-renew]', root).forEach(b => b.onclick = () => renewModal(listingBy(b.dataset.renew)));
+  $$('[data-relist]', root).forEach(b => b.onclick = () => { const l = listingBy(b.dataset.relist); if (confirm(`List "${l.title}" again as available? The earlier rent deal stays on record.`)) act('relist', { sn: l.sn }, 'Listed again'); });
+}
+
+function renewModal(l) {
+  openModal(`<header><h2>Agreement renewed</h2><button class="btn ghost sm" id="mclose" aria-label="Close">${ICON.x}</button></header>
+    <div class="body"><form id="rnform" style="width:100%"><p style="margin-top:0">${esc(l.title)}</p><div class="field"><label for="rn_end">New agreement ends on</label><input class="in" type="date" id="rn_end" value="${ymd(addMonths(l.agreementEnd, 11))}" required></div><button class="btn primary">Save new date</button></form></div>`);
+  $('#mclose').onclick = closeModal;
+  $('#rnform').onsubmit = async e => { e.preventDefault(); if (await act('agreement', { sn: l.sn, end: $('#rn_end').value }, 'Agreement updated')) closeModal(); };
+}
+
+function showMatches(q) {
+  const rows = matchesFor(q), st = S.settings;
+  openModal(`<header><h2>Matches for ${esc(q.name)}</h2><button class="btn ghost sm" id="mclose" aria-label="Close">${ICON.x}</button></header>
+    <div class="body" style="display:block">${rows.map(l => `<div class="list-row"><div><b>${esc(l.title)}</b><div class="muted">${esc([l.category, ...areaList(l)].filter(Boolean).join(', '))}</div></div><div style="text-align:right"><b>${price(l.price, l.txn)}</b>${q.budget && l.price > q.budget ? '<div class="stale" style="font-size:12.5px">Above budget</div>' : ''}</div></div>`).join('')}</div>
+    <footer><button class="btn" id="mimg">${ICON.img} Create image</button><button class="btn primary" id="msend">${ICON.wa} Send list on WhatsApp</button></footer>`);
+  $('#mclose').onclick = closeModal;
+  $('#mimg').onclick = () => openCatalogue(rows);
+  $('#msend').onclick = () => openWA(q.phone, `Hello ${q.name},\nThese match what you are looking for:\n` +
+    rows.slice(0, 10).map((l, i) => `${i + 1}. ${l.config || l.type} for ${l.txn.toLowerCase()}, ${st.showBuilding === 'No' ? '' : l.building + ', '}${l.locality}${l.category ? ' (' + l.category + ')' : ''}: ${price(l.price, l.txn)}`).join('\n') +
+    `\n\n${[st.agentName || st.businessName, st.phone].filter(Boolean).join(', ')}`);
+}
+
+/* ----- enquiries tab ----- */
+function viewEnquiries(m) {
+  if (!S.enquiries) { m.innerHTML = '<div class="pagehead"><h1>Enquiries</h1></div><div class="panel empty">Your Apps Script is an older version. Paste the new Code.gs, then deploy a new version.</div>'; return; }
+  const f = S.enqf;
+  m.innerHTML = `<div class="pagehead"><div><h1>Enquiries</h1><div class="muted">${isAdmin() ? 'All customers' : 'Customers you added or were assigned'}</div></div><button class="btn primary" data-addenq>${ICON.plus} Add enquiry</button></div>
+    <div class="toolbar"><div class="chips">${[['open', 'Open'], ['due', 'Due now'], ['Won', 'Won'], ['Lost', 'Lost']].map(([v, n]) => `<button class="chip" data-f="${v}" aria-pressed="${f.tab === v}">${n}</button>`).join('')}</div>
+      <input class="in grow" id="eq" placeholder="Search name, phone or locality" aria-label="Search enquiries" value="${esc(f.q)}">
+      ${isAdmin() ? `<select class="in" id="ewho" aria-label="Assigned to"><option value="">Everyone</option>${S.team.map(u => `<option ${u === f.who ? 'selected' : ''}>${esc(u)}</option>`).join('')}</select>` : ''}</div>
+    <section class="panel" id="elist"></section>`;
+  const paint = () => {
+    const q = f.q.trim().toLowerCase();
+    const rows = enquiries().filter(e => (f.tab === 'open' ? isOpenEnq(e) : f.tab === 'due' ? isDue(e) : e.status === f.tab) && (!f.who || e.assignedTo === f.who) && (!q || [e.name, e.phone, e.locality].join(' ').toLowerCase().includes(q)))
+      .sort((a, b) => new Date(a.nextDate || '2999-01-01') - new Date(b.nextDate || '2999-01-01'));
+    $('#elist').innerHTML = rows.length ? rows.map(enqRow).join('') : '<div class="empty">No enquiries here. Add one while the customer is on the call.</div>';
+    bindCrm($('#elist'));
+  };
+  $$('[data-f]', m).forEach(b => b.onclick = () => { f.tab = b.dataset.f; viewEnquiries(m); });
+  $('#eq').oninput = e => { f.q = e.target.value; paint(); };
+  $('#ewho')?.addEventListener('change', e => { f.who = e.target.value; paint(); });
+  bindCrm($('.pagehead', m)); paint();
+}
+
+function openEnquiry(item) {
+  const L = S.lists, isNew = !item, it = item || { txn: 'Rent', status: 'New', source: 'Phone call', nextType: 'Call', nextDate: ymd(addDays(new Date(), 1)), assignedTo: S.user.username };
+  const opts = (arr, v, blank) => (blank === undefined ? '' : `<option value="">${blank}</option>`) + arr.map(x => `<option ${x === v ? 'selected' : ''}>${esc(x)}</option>`).join('');
+  const sel = (n, arr, blank) => `<select class="in" name="${n}">${opts(arr, it[n], blank)}</select>`;
+  const inp = (n, type = 'text', extra = '') => `<input class="in" name="${n}" type="${type}" value="${esc(n === 'nextDate' ? ymd(it[n]) : it[n] ?? '')}" ${extra}>`;
+  const fld = (label, html, id = '', cls = '') => `<div class="field ${cls}" ${id ? `id="w_${id}"` : ''}><label>${label}</label>${html}</div>`;
+  const locs = [...new Set(live().map(l => l.locality))];
+  $('#drawer').innerHTML = `<header><h2>${isNew ? 'Add enquiry' : esc(it.name)}</h2><button class="btn ghost sm" id="dclose" aria-label="Close">${ICON.x}</button></header>
+    <form id="eform" class="body" novalidate><div class="fgrid">
+      ${fld('Customer name', inp('name'))}${fld('Phone number', inp('phone', 'tel'))}
+      <div class="fsec">Looking for</div>
+      ${fld('Rent or sale', sel('txn', L.txns))}${fld('Property type', sel('type', L.types, 'Any'))}
+      ${fld('Property category', sel('category', L.categories, 'Any'))}${fld('Configuration', sel('config', L.configs, 'Any'), 'config')}
+      ${fld('Locality', inp('locality', 'text', 'list="dl_el"') + `<datalist id="dl_el">${locs.map(x => `<option value="${esc(x)}">`).join('')}</datalist>`)}${fld('Budget (₹)', inp('budget', 'number', 'min="0"'))}
+      <div class="full field"><div id="ematch" class="hint" style="margin:0"></div></div>
+      <div class="fsec">Follow-up</div>
+      ${fld('Status', sel('status', L.enqStatuses))}${fld('Next action', sel('nextType', L.nextTypes, 'None'))}
+      ${fld('On date', inp('nextDate', 'date'))}${fld('Came from', sel('source', L.sources))}
+      ${fld('Referred by', inp('sourceName'), 'sourceName')}
+      ${isAdmin() ? fld('Assigned to', sel('assignedTo', S.team)) : ''}
+      ${fld('Notes', `<textarea class="in" name="notes" rows="3">${esc(it.notes || '')}</textarea>`, '', 'full')}
+    </div><div class="err" id="ferr" role="alert"></div></form>
+    <footer>${!isNew && isAdmin() ? `<button class="btn danger" id="edel" style="margin-right:auto">Delete</button>` : ''}<button class="btn" id="dcancel">Cancel</button><button class="btn primary" id="dsave">${isNew ? 'Add enquiry' : 'Save changes'}</button></footer>`;
+  const form = $('#eform');
+  const read = () => { const o = {}; new FormData(form).forEach((v, k) => o[k] = v); if (o.type && o.type !== 'Flat') o.config = ''; if (!['Referral', 'Agent'].includes(o.source)) o.sourceName = ''; return o; };
+  const sync = () => {
+    const o = read();
+    $('#w_config').classList.toggle('hidden', !!form.elements.type.value && form.elements.type.value !== 'Flat');
+    $('#w_sourceName').classList.toggle('hidden', !['Referral', 'Agent'].includes(o.source));
+    const n = matchesFor(o).length; $('#ematch').textContent = n ? `${plural(n, 'available listing')} match right now.` : 'Nothing available matches yet. You will see it here when something does.';
+  };
+  form.addEventListener('input', sync); form.addEventListener('change', sync); sync();
+  const save = async force => {
+    const data = read(); if (!isNew) data.id = it.id;
+    const btn = $('#dsave'), old = btn.textContent; $('#ferr').textContent = ''; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Saving';
+    try { await api('saveEnquiry', { item: data, force }); closeDrawer(); toast(isNew ? 'Enquiry added' : 'Enquiry saved'); await refresh(); return; }
+    catch (e) {
+      if (e.code === 'DUPLICATE' && confirm(e.message + '\n\nSave anyway?')) { btn.disabled = false; btn.textContent = old; return save(true); }
+      if (e.code === 'AUTH') { closeDrawer(); handleErr(e); } else $('#ferr').textContent = e.message;
+    }
+    btn.disabled = false; btn.textContent = old;
+  };
+  $('#dsave').onclick = () => save(false); form.addEventListener('submit', e => { e.preventDefault(); save(false); });
+  $('#edel')?.addEventListener('click', async () => { if (confirm(`Delete the enquiry from ${it.name}?`) && await act('removeEnquiry', { id: it.id }, 'Enquiry deleted')) closeDrawer(); });
+  $('#dclose').onclick = $('#dcancel').onclick = closeDrawer;
+  openDrawer();
+}
+
+/* ----- deals tab (admin) ----- */
+const closedDeals = () => live().filter(l => l.status === 'Sold' || l.status === 'Rented');
+const pendingOf = l => Math.max(0, Number(l.commission || 0) - Number(l.commReceived || 0));
+function viewDeals(m) {
+  if (!isAdmin()) { S.view = 'dashboard'; return render(); }
+  const deals = closedDeals(), sum = (arr, f) => arr.reduce((t, l) => t + f(l), 0);
+  const months = [...Array(6)].map((_, i) => addMonths(startOfMonth(new Date()), -i));
+  const inMonth = d => deals.filter(l => l.closed && ymd(l.closed).slice(0, 7) === ymd(d).slice(0, 7));
+  const pend = deals.filter(l => pendingOf(l) > 0).sort((a, b) => new Date(a.closed) - new Date(b.closed)), rn = renewals(), thisM = inMonth(months[0]);
+  const missing = deals.filter(l => !Number(l.commission)).length;
+  const stat = (v, k, d) => `<div class="stat"><div class="v num">${v}</div><div class="k">${k}</div><div class="d">${d}</div></div>`;
+  m.innerHTML = `<div class="pagehead"><div><h1>Deals and commission</h1><div class="muted">Only admins can see this</div></div></div>
+    <div class="strip">${stat(thisM.length, 'Deals this month', plural(deals.length, 'deal') + ' in all')}${stat(rupees(sum(thisM, l => Number(l.commission || 0))), 'Commission this month', 'On deals closed this month')}${stat(rupees(sum(thisM, l => Number(l.commReceived || 0))), 'Received', 'On deals closed this month')}${stat(rupees(sum(pend, pendingOf)), 'Still to collect', plural(pend.length, 'deal'))}</div>
+    <div class="grid2"><section class="panel"><h2>Payments pending</h2>${pend.length ? pend.map(l => `<div class="list-row crm"><div class="crm-main"><b>${esc(l.title)}</b><div class="crm-meta"><span class="muted">${l.status} ${fmtDate(l.closed)}</span><span>${rupees(pendingOf(l))} of ${rupees(l.commission)}</span></div></div><div class="acts"><button class="btn sm" data-paid="${l.sn}">Mark received</button><button class="btn sm" data-edit="${l.sn}">Edit</button></div></div>`).join('') : '<div class="muted">Nothing to collect.</div>'}
+      ${missing ? `<p class="muted" style="font-size:13px">${plural(missing, 'closed deal')} with no commission entered. Open the listing to add it.</p>` : ''}</section>
+    <div style="display:grid;gap:20px;align-content:start"><section class="panel"><h2>Last six months</h2><table class="mx"><thead><tr><th>Month</th><th>Deals</th><th>Commission</th><th>Received</th></tr></thead><tbody>
+      ${months.map(d => { const x = inMonth(d); return `<tr><td>${d.toLocaleDateString('en-IN', { month: 'short', year: '2-digit' })}</td><td class="num">${x.length}</td><td class="num">${rupees(sum(x, l => Number(l.commission || 0)))}</td><td class="num">${rupees(sum(x, l => Number(l.commReceived || 0)))}</td></tr>`; }).join('')}</tbody></table></section>
+    <section class="panel"><h2>Agreements ending</h2>${rn.length ? rn.map(renewRow).join('') : `<div class="muted">None in the next ${S.settings.renewDays || 60} days.</div>`}</section></div></div>`;
+  $$('[data-paid]', m).forEach(b => b.onclick = () => { const l = listingBy(b.dataset.paid); if (confirm(`Mark ${rupees(l.commission)} as received for "${l.title}"?`)) act('save', { item: { sn: l.sn, commReceived: l.commission } }, 'Payment recorded'); });
+  bindCrm(m); bindCommon(m);
+}
+
+/* ----- dashboard additions ----- */
+function todayHTML() {
+  const due = enquiries().filter(isDue).sort((a, b) => new Date(a.nextDate) - new Date(b.nextDate)), rn = renewals();
+  const recent = new Set(live().filter(l => daysSince(l.listed) <= 7).map(l => String(l.sn)));
+  const fresh = enquiries().filter(q => isOpenEnq(q) && !isDue(q) && matchesFor(q).some(l => recent.has(String(l.sn))));
+  const block = (title, rows, fn) => rows.length ? `<h3 class="crm-h">${title} (${rows.length})</h3>${rows.slice(0, 5).map(fn).join('')}` : '';
+  const body = block('Calls and visits due', due, enqRow) + block('New listings match these customers', fresh, enqRow) + block('Rent agreements ending', rn, renewRow);
+  return `<section class="panel" id="today" style="margin-bottom:20px"><div class="crm-top"><h2 style="margin:0">Today</h2><button class="btn sm" data-addenq>${ICON.plus} Add enquiry</button></div>${body || '<div class="muted" style="margin-top:10px">Nothing due today.</div>'}</section>`;
+}
+function insightsHTML() {
+  const avail = live().filter(l => l.status === 'Available'), deals = closedDeals().filter(l => l.closed);
+  const bar = (name, n, max) => `<div class="hbar"><span>${esc(name)}</span><i><b style="width:${max ? n / max * 100 : 0}%"></b></i><span class="num">${n}</span></div>`;
+  const rows = (pairs, empty) => { const max = Math.max(1, ...pairs.map(p => p[1])); return pairs.length ? pairs.map(p => bar(p[0], p[1], max)).join('') : `<div class="muted">${empty}</div>`; };
+  const tally = (arr, key) => Object.entries(arr.reduce((o, x) => { const k = key(x); if (k) o[k] = (o[k] || 0) + 1; return o; }, {})).sort((a, b) => b[1] - a[1]);
+  const cats = (S.lists.categories || []).map(c => [c, avail.filter(l => l.category === c).length]);
+  const unset = avail.filter(l => !l.category).length; if (unset) cats.push(['Not set', unset]);
+  const avg = t => { const d = deals.filter(l => l.txn === t); return d.length ? Math.round(d.reduce((s, l) => s + Math.max(0, new Date(l.closed) - new Date(l.listed)) / 86400000, 0) / d.length) + ' days' : 'No deals yet'; };
+  const band = q => !q.budget ? '' : q.txn === 'Rent' ? (q.budget <= 25000 ? 'Rent up to ₹25k' : q.budget <= 50000 ? 'Rent ₹25k to 50k' : 'Rent above ₹50k') : (q.budget <= 5e6 ? 'Buy up to ₹50 L' : q.budget <= 1e7 ? 'Buy ₹50 L to 1 Cr' : 'Buy above ₹1 Cr');
+  const open = enquiries().filter(isOpenEnq);
+  const panel = (t, body) => `<section class="panel"><h2>${t}</h2>${body}</section>`;
+  return `<div class="insights">
+    ${panel('Available by category', rows(cats, 'No listings yet.'))}
+    ${panel('Time to close', `<div class="list-row"><span>To rent out</span><b>${avg('Rent')}</b></div><div class="list-row"><span>To sell</span><b>${avg('Sale')}</b></div>`)}
+    ${panel('Deals by source', rows(tally(deals, l => isVia(l) ? l.agent || 'Via agent' : 'Direct').slice(0, 5), 'No deals closed yet.'))}
+    ${panel('Customers asking for', rows(tally(open, q => q.locality).slice(0, 3), 'No locality noted yet.') + '<div style="height:10px"></div>' + rows(tally(open, band).slice(0, 3), 'No budgets noted yet.'))}
+  </div>`;
+}
+
+/* ======================= DEMO BACKEND (mirrors Code.gs) ======================= */
+const Mock = (() => {
+  const day = 86400000, now = Date.now(); let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, pick = a => a[Math.floor(rnd() * a.length)];
+  const lists = { sources: ['Phone call','WhatsApp','Walk-in','Referral','Agent'], enqStatuses: ['New','Following up','Visit planned','Won','Lost'], nextTypes: ['Call','Site visit','Send options','Other'], categories: ['G.P Building','TMC Building'], types: ['Shop','Flat','Warehouse'], txns: ['Rent','Sale'], statuses: ['Available','On Hold','Sold','Rented','Withdrawn'], managedBy: ['Direct-TMC','Direct-GP','Via-TMC','Via-GP'], terms: ['Final','Negotiable'], furnishing: ['Unfurnished','Semi-Furnished','Furnished'], configs: ['1 RK','1 BHK','1.5 BHK','2 BHK','2.5 BHK','3 BHK','4+ BHK'] };
+  const B = [['Sea Breeze Apartments','Byculla'],['Crown Plaza','Mazgaon'],['Al Noor Heights','Mumbra'],['Madina Mansion','Dongri'],['Kausa Residency','Mumbra'],['Rizvi Park','Kurla'],['Sagar Chambers','Fort'],['Heera Panna Arcade','Haji Ali'],['Green Acres Warehouse Park','Bhiwandi'],['Sunrise Towers','Andheri East'],['Lotus Court','Bandra West']];
+  const agents = ['Imran Shaikh','Faisal Khan','Rukhsar Ansari'], iso = t => new Date(t).toISOString();
+  let settings = { businessName: 'Ismail Realty', agentName: 'Masihuddin Sheikh', phone: '+91 98200 00000', tagline: 'Flats, shops and warehouses in Mumbai', footerNote: 'Prices and availability subject to change. Call for site visits.', showBuilding: 'Yes', staleWeeks: '4', renewDays: '60' };
+  const db = [], audit = []; let sn = 0;
+  for (let i = 0; i < 38; i++) {
+    const [b, loc] = pick(B), r = rnd(), type = r < .58 ? 'Flat' : r < .84 ? 'Shop' : 'Warehouse', txn = rnd() < .6 ? 'Rent' : 'Sale', listed = now - rnd() * rnd() * 120 * day - day / 3;
+    const rng = (a, z, s) => Math.round((a + rnd() * (z - a)) / s) * s;
+    const p = type === 'Flat' ? (txn === 'Rent' ? rng(18000, 95000, 1000) : rng(6e6, 3e7, 50000)) : type === 'Shop' ? (txn === 'Rent' ? rng(30000, 200000, 5000) : rng(8e6, 4e7, 100000)) : (txn === 'Rent' ? rng(60000, 300000, 5000) : rng(15e6, 8e7, 100000));
+    const s = rnd(); let status = s < .74 ? 'Available' : s < .83 ? 'On Hold' : s < .96 ? (txn === 'Rent' ? 'Rented' : 'Sold') : 'Withdrawn', closed = '';
+    if (status === 'Sold' || status === 'Rented') closed = iso(listed + rnd() * (now - listed));
+    const via = rnd() < .35, fl = 1 + Math.floor(rnd() * 14);
+    db.push({ sn: ++sn, building: b, title: '', type, txn, status, locality: loc, address: `Plot ${10 + i}, ${loc}, Mumbai`, flatNo: type === 'Flat' ? `${fl}0${1 + (i % 4)}` : '', config: type === 'Flat' ? pick(['1 RK','1 BHK','1 BHK','2 BHK','2 BHK','3 BHK']) : '',
+      category: loc === 'Mumbra' && i % 2 ? 'G.P Building' : 'TMC Building', area: type === 'Flat' ? rng(350, 1400, 10) : type === 'Shop' ? rng(120, 900, 10) : rng(1500, 9000, 100), floor: type === 'Warehouse' ? 'Ground' : String(fl), furnishing: type === 'Flat' ? pick(lists.furnishing) : '', price: p,
+      deposit: txn === 'Rent' ? p * 3 : '', negotiable: rnd() < .5, managedBy: (via ? 'Via' : 'Direct') + (loc === 'Mumbra' && i % 2 ? '-GP' : '-TMC'), agent: via ? pick(agents) : '', agentPhone: via ? '98900' + String(20000 + i * 53).slice(-5) : '', depositTerm: txn === 'Rent' ? (i % 3 ? 'Final' : 'Negotiable') : '', ownerName: 'Owner ' + (i + 1), ownerPhone: '98200' + String(10000 + i * 37).slice(-5), commission: Math.round(p * (txn === 'Rent' ? 1 : .01)),
+      notes: '', listed: iso(listed), updated: iso(Math.min(now, listed + rnd() * 20 * day)), closed, deleted: false, deletedOn: '' });
+    const o = db[db.length - 1]; o.title = auto(o); o.builtup = o.type === 'Warehouse' ? '' : Math.round(o.area * 1.25 / 10) * 10;
+    audit.push({ ts: iso(listed), user: 'admin', action: 'ADD', sn: o.sn, summary: 'Added ' + o.title });
+    if (closed) audit.push({ ts: closed, user: 'admin', action: 'CLOSE', sn: o.sn, summary: 'Marked ' + o.status + ' — ' + o.title, changes: JSON.stringify({ status: ['Available', o.status] }) });
+    if (rnd() < .45) { const t = now - rnd() * 60 * day; audit.push({ ts: iso(t), user: pick(['admin','staff']), action: 'EDIT', sn: o.sn, summary: 'Edited price — ' + o.title, changes: JSON.stringify({ price: [Math.round(p * 1.05 / 1000) * 1000, p] }) }); }
+  }
+  db[5].deleted = true; db[5].deletedOn = iso(now - 2 * day); audit.push({ ts: db[5].deletedOn, user: 'admin', action: 'DELETE', sn: db[5].sn, summary: 'Deleted ' + db[5].title });
+  function auto(m) { return [m.type === 'Flat' && m.config ? m.config : '', m.type, m.txn === 'Rent' ? 'for Rent' : 'for Sale'].filter(Boolean).join(' ') + ' in ' + m.building + ', ' + m.locality; }
+  // a few agreements about to end, part-paid commissions, and sample enquiries
+  db.filter(o => o.txn === 'Rent' && o.status === 'On Hold').slice(0, 3).forEach(o => { o.status = 'Rented'; o.closed = iso(now - 3 * day); });
+  db.filter(o => o.status === 'Rented').forEach((o, i) => { o.agreementEnd = iso(now + (i < 2 ? 12 + i * 30 : 200) * day); });
+  db.filter(o => o.status === 'Rented' || o.status === 'Sold').forEach((o, i) => { o.commReceived = i % 2 ? o.commission : ''; });
+  const enq = [['Arif Khan','9820011111','Rent','Flat','Mumbra',40000,'Phone call',0,'admin'],['Neha Patil','9820022222','Sale','Flat','',20000000,'Walk-in',-2,'staff'],['Salim Shaikh','9820033333','Rent','Shop','',150000,'WhatsApp',3,'staff']]
+    .map((a, i) => ({ id: i + 1, name: a[0], phone: a[1], txn: a[2], type: a[3], locality: a[4], budget: a[5], source: a[6], category: '', config: '', sourceName: '', status: 'Following up', nextType: i === 1 ? 'Site visit' : 'Call', nextDate: iso(now + a[7] * day), assignedTo: a[8], createdBy: a[8], notes: '', created: iso(now), updated: iso(now) }));
+  const wk = o => Math.max(0, Math.floor(((['Sold','Rented'].includes(o.status) && o.closed ? new Date(o.closed) : now) - new Date(o.listed)) / (7 * day)));
+  const users = { admin: ['admin123', 'admin'], staff: ['staff123', 'staff'] }, sessions = {};
+  const fail = (code, msg) => { const e = new Error(msg); e.code = code; throw e; };
+  const view = (o, role) => { const c = { ...o, weeksOld: wk(o) }; if (role !== 'admin') ['address','ownerName','ownerPhone','commission','commReceived'].forEach(k => delete c[k]); return c; };
+  const delay = ms => new Promise(r => setTimeout(r, ms));
+  async function call(action, d, token) {
+    await delay(220);
+    if (action === 'login') { const u = users[String(d.username).trim().toLowerCase()]; if (!u || u[0] !== d.password) fail('LOGIN', 'Wrong username or password.'); const t = 'demo' + Math.random().toString(36).slice(2); sessions[t] = { username: d.username.toLowerCase(), role: u[1] }; return { ok: true, token: t, user: sessions[t] }; }
+    const user = sessions[token]; if (!user || !users[user.username]) fail('AUTH', 'Session expired. Please sign in again.');
+    user.role = users[user.username][1];
+    const admin = user.role === 'admin';
+    if (action === 'bootstrap') return { ok: true, user, listings: db.filter(o => admin || !o.deleted).map(o => view(o, user.role)), audit: audit.filter(a => admin || a.action !== 'ENQ' || a.user === user.username).map(a => admin ? a : { ...a, changes: undefined }), settings: { ...settings }, lists, enquiries: enq.filter(q => admin || q.assignedTo === user.username || q.createdBy === user.username).map(q => ({ ...q })), team: admin ? Object.keys(users) : [user.username] };
+    if (action === 'logout') { delete sessions[token]; return { ok: true }; }
+    const goodPw = p => { if (String(p || '').length < 8) fail('INVALID', 'Password must be at least 8 characters.'); return p; };
+    const list = () => ({ ok: true, users: Object.entries(users).map(([username, u]) => ({ username, role: u[1], ready: true })) });
+    if (action === 'changePassword') { if (users[user.username][0] !== d.current) fail('INVALID', 'Current password is wrong.'); users[user.username][0] = goodPw(d.password); return { ok: true, token }; }
+    if (['listUsers','addUser','resetPassword','setRole','removeUser'].includes(action)) {
+      if (!admin) fail('FORBIDDEN', 'Only an admin can do this.');
+      const name = String(d.username || '').trim().toLowerCase();
+      if (action === 'addUser') { if (!/^[a-z][a-z0-9._-]{2,29}$/.test(name)) fail('INVALID', 'Username: 3 to 30 characters, starting with a letter.'); if (users[name]) fail('INVALID', 'That username already exists.'); users[name] = [goodPw(d.password), d.role === 'admin' ? 'admin' : 'staff']; }
+      else if (action !== 'listUsers') { if (!users[name] || name === user.username) fail('INVALID', 'That login cannot be changed.');
+        if (action === 'resetPassword') users[name][0] = goodPw(d.password); if (action === 'setRole') users[name][1] = d.role; if (action === 'removeUser') delete users[name]; }
+      return list();
+    }
+    if (action === 'saveSettings') { if (!admin) fail('FORBIDDEN', 'Only an admin can do this.'); Object.assign(settings, d.settings); audit.push({ ts: iso(Date.now()), user: user.username, action: 'SETTINGS', sn: '', summary: 'Updated settings' }); return { ok: true, settings: { ...settings } }; }
+    if (action === 'remove' || action === 'restore') { if (!admin) fail('FORBIDDEN', 'Only an admin can do this.'); const o = db.find(x => x.sn === d.sn); if (!o) fail('NOT_FOUND', 'Listing not found.'); const del = action === 'remove'; o.deleted = del; o.deletedOn = del ? iso(Date.now()) : ''; o.updated = iso(Date.now());
+      audit.push({ ts: iso(Date.now()), user: user.username, action: del ? 'DELETE' : 'RESTORE', sn: o.sn, summary: (del ? 'Deleted ' : 'Restored ') + o.title }); return { ok: true }; }
+    const note = (a, sn2, summary) => audit.push({ ts: iso(Date.now()), user: user.username, action: a, sn: sn2, summary });
+    if (action === 'saveEnquiry') { const it = d.item, old = it.id ? enq.find(q => q.id === it.id) : null; const m = { ...(old || { id: enq.length + 100, status: 'New', createdBy: user.username, assignedTo: user.username, created: iso(Date.now()) }), ...it };
+      if (!admin) m.assignedTo = old ? old.assignedTo : user.username;
+      if (!m.name) fail('INVALID', 'Customer name is required.'); if (String(m.phone).replace(/\D/g, '').length < 10) fail('INVALID', 'Enter a phone number with at least 10 digits.');
+      m.budget = m.budget ? Number(m.budget) : ''; if (['Won','Lost'].includes(m.status)) { m.nextDate = ''; m.nextType = ''; }
+      if (!d.force && enq.some(q => q.id !== m.id && isOpenEnq(q) && String(q.phone).slice(-10) === String(m.phone).slice(-10))) fail('DUPLICATE', 'This number already has an open enquiry.');
+      old ? Object.assign(old, m) : enq.push(m); note('ENQ', '', (old ? 'Updated' : 'New') + ' enquiry: ' + m.name); return { ok: true }; }
+    if (action === 'removeEnquiry') { if (!admin) fail('FORBIDDEN', 'Only an admin can do this.'); enq.splice(enq.findIndex(q => q.id === d.id), 1); return { ok: true }; }
+    if (['confirm','agreement','relist'].includes(action)) { const o = db.find(x => x.sn === d.sn && !x.deleted); if (!o) fail('NOT_FOUND', 'Listing not found.');
+      if (action === 'confirm') { o.confirmed = iso(Date.now()); note('CONFIRM', o.sn, 'Confirmed still available: ' + o.title); }
+      if (action === 'agreement') { o.agreementEnd = iso(new Date(d.end)); note('EDIT', o.sn, 'Agreement renewed: ' + o.title); }
+      if (action === 'relist') { db.push({ ...o, sn: ++sn, status: 'Available', listed: iso(Date.now()), updated: iso(Date.now()), confirmed: iso(Date.now()), closed: '', agreementEnd: '', commReceived: '' }); o.agreementEnd = ''; note('ADD', sn, 'Listed again after rent: ' + o.title); }
+      return { ok: true }; }
+    if (action === 'save') {
+      const it = d.item, num = ['area','builtup','price','deposit','commission','commReceived'], ed = ['building','title','type','txn','status','locality','address','flatNo','config','area','floor','furnishing','price','deposit','negotiable','managedBy','agent','ownerName','ownerPhone','commission','notes','listed','closed','category','agreementEnd','commReceived','builtup','depositTerm','agentPhone'];
+      const old = it.sn ? db.find(x => x.sn === it.sn) : null; if (it.sn && !old) fail('NOT_FOUND', 'Listing no longer exists.');
+      const m = old ? { ...old } : { status: 'Available', negotiable: false, address: '', ownerName: '', ownerPhone: '', commission: '' };
+      ed.forEach(k => { if (!(k in it)) return; if (!admin && ['address','ownerName','ownerPhone','commission'].includes(k)) return; m[k] = num.includes(k) ? (it[k] === '' ? '' : Number(it[k])) : k === 'negotiable' ? !!it[k] : String(it[k]).trim(); });
+      const need = (c, t) => { if (!c) fail('INVALID', t); };
+      need(m.building, 'Building name is required.'); need(m.locality, 'Locality is required (shown to customers).'); need(m.price > 0, 'Price is required.'); need(lists.managedBy.includes(m.managedBy), 'Choose Direct-TMC, Direct-GP, Via-TMC or Via-GP.');
+      if (m.type === 'Flat') need(m.flatNo, 'Flat number is required for flats.'); if (isVia(m)) { need(m.agent, 'Agent name is required when managed Via an agent.'); need(String(m.agentPhone || '').replace(/\D/g, '').length >= 10, "Enter the agent's number (at least 10 digits)."); }
+      m.category = /-TMC$/.test(m.managedBy) ? 'TMC Building' : 'G.P Building';
+      if (!isVia(m)) { m.agent = ''; m.agentPhone = ''; }
+      if (m.txn !== 'Rent' || !m.deposit) m.depositTerm = '';
+      if (m.status === 'Sold') need(m.txn === 'Sale', 'Only a Sale listing can be marked Sold.'); if (m.status === 'Rented') need(m.txn === 'Rent', 'Only a Rent listing can be marked Rented.');
+      if (!m.title) m.title = auto(m);
+      if (!d.force && m.type === 'Flat') { const dup = db.find(o => !o.deleted && o.sn !== m.sn && ['Available','On Hold'].includes(o.status) && o.building.toLowerCase() === m.building.toLowerCase() && String(o.flatNo).toLowerCase() === m.flatNo.toLowerCase() && o.txn === m.txn); if (dup) fail('DUPLICATE', `Flat ${dup.flatNo} in ${dup.building} is already listed for ${dup.txn.toLowerCase()} (#${dup.sn}).`); }
+      m.listed = m.listed ? iso(new Date(m.listed)) : iso(Date.now());
+      const closedNow = ['Sold','Rented'].includes(m.status), wasClosed = old && ['Sold','Rented'].includes(old.status);
+      m.closed = closedNow ? (it.closed ? iso(new Date(it.closed)) : (!wasClosed || !m.closed ? iso(Date.now()) : m.closed)) : '';
+      m.updated = iso(Date.now()); m.deleted = false;
+      m.agreementEnd = m.status === 'Rented' && m.agreementEnd ? iso(new Date(m.agreementEnd)) : ''; if (!closedNow) m.commReceived = '';
+      if (!old) { m.sn = ++sn; db.push(m); audit.push({ ts: m.updated, user: user.username, action: 'ADD', sn: m.sn, summary: 'Added ' + m.title }); return { ok: true, created: true, item: view(m, user.role) }; }
+      const ch = {}; ed.forEach(k => { if (k === 'closed') return; const a = k === 'listed' ? String(old[k]).slice(0, 10) : old[k], b = k === 'listed' ? String(m[k]).slice(0, 10) : m[k]; if (String(a ?? '').toLowerCase() !== String(b ?? '').toLowerCase()) ch[k] = [old[k], m[k]]; });
+      if (!Object.keys(ch).length) return { ok: true, unchanged: true };
+      Object.assign(old, m); audit.push({ ts: m.updated, user: user.username, action: closedNow && !wasClosed ? 'CLOSE' : 'EDIT', sn: m.sn, summary: (closedNow && !wasClosed ? 'Marked ' + m.status : 'Edited ' + Object.keys(ch).join(', ')) + ' — ' + m.title, changes: admin ? JSON.stringify(ch) : undefined });
+      return { ok: true };
+    }
+    fail('BAD_ACTION', 'Unknown action');
+  }
+  return { call };
+})();
+
+/* ======================= LOOK SWITCH ======================= */
+function setLook(v) {
+  LOOK = v;
+  $('#skin').disabled = v === 'classic';
+  $$('[data-look]').forEach(b => b.setAttribute('aria-pressed', b.dataset.look === v));
+  if (S.user && S.view === 'dashboard' && S.token) render();   // heading and legend differ
+}
+$$('[data-look]').forEach(b => b.onclick = () => { try { localStorage.setItem('lookChoice', b.dataset.look); } catch (e) {} setLook(b.dataset.look); });
+setLook(LOOK);
+
+/* ======================= START ======================= */
+(async function init() {
+  if (DEMO) $('#banner').classList.remove('hidden');
+  let tok = null; try { tok = sessionStorage.getItem('tok'); } catch (e) {}
+  if (tok && !DEMO) { S.token = tok; try { await boot(); return; } catch (e) {} }
+  showLogin();
+})();
+</script>
+</body>
+</html>
