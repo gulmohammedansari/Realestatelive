@@ -183,7 +183,7 @@ tr.gone td:last-child{text-decoration:none;opacity:1}
 .modal .body{padding:18px 22px;overflow:auto;display:flex;gap:16px;flex-wrap:wrap;justify-content:center;background:var(--soft)}
 .modal .body canvas{width:min(100%,380px);height:auto;border-radius:8px;box-shadow:var(--shadow);background:#fff}
 .modal footer{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--ink);color:var(--card);padding:11px 18px;border-radius:10px;z-index:80;opacity:0;transition:.25s;max-width:92vw;font-weight:600}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--ink);color:var(--card);padding:11px 18px;border-radius:10px;z-index:80;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;font-weight:600}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .toast.bad{background:var(--brick);color:#fff}
 .feed .row{display:grid;grid-template-columns:92px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
@@ -334,6 +334,16 @@ a.btn{text-decoration:none;color:inherit}
 @media (max-height:720px) and (min-width:761px){.rail{overflow-y:auto}}
 @media (max-width:760px){.rail{justify-content:flex-start;scrollbar-width:none}.rail .navbtn{flex:1 0 15.4%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.bar{transform:scaleY(1)}}
+.words{font-size:12.5px;color:var(--ink2);margin-top:4px;line-height:1.35}
+.av-words{font-size:12.5px;color:var(--ink2);line-height:1.35}
+.av-dep{font-size:13px;font-weight:600;margin-top:6px}
+.av-mgr{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:8px;align-items:center;background:linear-gradient(170deg,#0C1B26,#1C3A52);color:#DCE7ED;border-radius:14px;padding:10px 12px;margin-bottom:18px}
+.av-mgr-t{font-weight:700;padding:0 10px 0 4px}
+.av-mgr button{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.16);border-radius:9px;background:none;color:inherit;padding:9px 12px;font-weight:600;transition:background .2s,color .2s}
+.av-mgr button b{font-family:var(--display);font-size:20px}
+.av-mgr button:hover{background:rgba(255,255,255,.07)}
+.av-mgr button[aria-pressed="true"]{background:var(--marigold);border-color:var(--marigold);color:#1B1300}
+@media(max-width:700px){.av-mgr{grid-template-columns:1fr 1fr}.av-mgr-t{grid-column:1/-1}}
 </style>
 <style id="skin">
 /* =====================================================================
@@ -444,6 +454,10 @@ td{padding:9px 12px}
 .av-split button,.av-split button+button{border:1px solid var(--line);border-radius:4px;color:var(--ink2);padding:4px 10px;gap:8px}
 .av-split button:hover{background:var(--soft)}
 .av-split button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.av-mgr{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px}
+.av-mgr button{border-color:var(--line);border-radius:4px;font-weight:500}
+.av-mgr button:hover{background:var(--soft)}
+.av-mgr button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
 .av-seg{border-radius:4px;padding:2px}
 .av-seg i{border-radius:2px;background:var(--brand);top:2px;bottom:2px;left:2px}
 .av-seg button[aria-pressed="true"]{color:var(--on-brand)}
@@ -551,6 +565,28 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DEMO = !API_URL;
 const inr = n => Number(n).toLocaleString('en-IN');
+const isVia = l => /^Via/.test(l.managedBy || '');
+const areaList = l => [l.area ? 'Carpet ' + inr(l.area) + ' sq ft' : '', l.builtup ? 'Built-up ' + inr(l.builtup) + ' sq ft' : ''].filter(Boolean);
+const depositText = l => l.txn === 'Rent' && Number(l.deposit) > 0 ? 'Deposit ₹' + inr(l.deposit) + (l.depositTerm ? ' (' + l.depositTerm.toLowerCase() + ')' : '') : '';
+const priceTerm = l => l.negotiable ? 'Negotiable' : 'Final';
+/* Same wording as words_() in Code.gs: crore, lakh, thousand */
+function words(n) {
+  n = Math.round(Number(n));
+  if (!isFinite(n) || n <= 0) return '';
+  const one = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+  const ten = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+  const two = x => x < 20 ? one[x] : ten[Math.floor(x / 10)] + (x % 10 ? ' ' + one[x % 10] : '');
+  const say = x => {
+    const out = [];
+    if (x >= 1e7) { out.push(say(Math.floor(x / 1e7)) + ' Crore'); x %= 1e7; }
+    if (x >= 1e5) { out.push(two(Math.floor(x / 1e5)) + ' Lakh'); x %= 1e5; }
+    if (x >= 1e3) { out.push(two(Math.floor(x / 1e3)) + ' Thousand'); x %= 1e3; }
+    if (x >= 100) { out.push(one[Math.floor(x / 100)] + ' Hundred'); x %= 100; }
+    if (x) out.push(two(x));
+    return out.join(' ');
+  };
+  return 'Rupees ' + say(n) + ' only';
+}
 function price(n, txn) {
   n = Number(n); if (!n) return '—';
   if (txn === 'Rent') return '₹' + inr(n) + '/mo';
@@ -586,7 +622,7 @@ const ICON = {
 const S = { token: null, user: null, listings: [], audit: [], settings: {}, lists: {}, view: 'dashboard', period: 'day',
   inv: { q: '', status: '', type: '', cat: '', txn: '', mgr: '', deleted: false },
   cust: { types: [], cat: '', txn: '', locality: '', configs: [], min: '', max: '', area: '', furn: '', sel: new Set() },
-  act: '', skyAnimated: false, lastView: '', enquiries: null, team: [], enqf: { tab: 'open', q: '', who: '' }, av: { type: '', txn: '', cat: '', q: '', sort: 'new' } };
+  act: '', skyAnimated: false, lastView: '', enquiries: null, team: [], enqf: { tab: 'open', q: '', who: '' }, av: { type: '', txn: '', cat: '', mgr: '', q: '', sort: 'new' } };
 
 async function api(action, data = {}) {
   if (DEMO) return Mock.call(action, data, S.token);
@@ -809,6 +845,7 @@ function viewAvailable(m, entering) {
       <button class="av-head" data-type="${t}" data-txn=""><span class="av-art" aria-hidden="true">${AV_ICON[t] || ''}</span><span class="av-n num">0</span><span class="av-k">${t}s</span></button>
       <div class="av-split">${S.lists.txns.map(x => `<button data-type="${t}" data-txn="${x}"><span>${x}</span><b class="num">0</b></button>`).join('')}</div>
     </div>`).join('')}</div>
+  <div class="av-mgr" id="avMgr" role="group" aria-label="Direct or via"><span class="av-mgr-t">Direct / Via</span>${S.lists.managedBy.map(x => `<button data-mgr="${esc(x)}" aria-pressed="false"><span>${esc(x)}</span><b class="num">0</b></button>`).join('')}</div>
   <div class="av-bar">
     <div class="av-seg" id="avSeg"><i aria-hidden="true"></i>${[['', 'All'], ['Rent', 'Rent'], ['Sale', 'Sale']].map(([v, n]) => `<button data-v="${v}">${n}</button>`).join('')}</div>
     <input class="in" id="avq" placeholder="Search building or locality" aria-label="Search available listings" value="${esc(f.q)}">
@@ -824,11 +861,15 @@ function viewAvailable(m, entering) {
     if (entering) countUp(n, mine.length); else n.textContent = mine.length;
     $$('.av-split button', t).forEach(b => $('b', b).textContent = mine.filter(l => l.txn === b.dataset.txn).length);
   });
+  $$('[data-mgr]', m).forEach(b => {
+    $('b', b).textContent = all.filter(l => l.managedBy === b.dataset.mgr).length;
+    b.onclick = () => { f.mgr = f.mgr === b.dataset.mgr ? '' : b.dataset.mgr; paintAvailable(true); };
+  });
   $$('[data-type]', m).forEach(b => b.onclick = () => {
     const same = f.type === b.dataset.type && f.txn === b.dataset.txn;
     f.type = same ? '' : b.dataset.type; f.txn = same ? '' : b.dataset.txn; paintAvailable(true);
   });
-  $$('#avSeg button', m).forEach(b => b.onclick = () => { f.txn = b.dataset.v; if (!f.txn) f.type = ''; paintAvailable(true); });
+  $$('#avSeg button', m).forEach(b => b.onclick = () => { f.txn = b.dataset.v; if (!f.txn) f.type = f.mgr = ''; paintAvailable(true); });
   $('#avq').oninput = e => { f.q = e.target.value; paintAvailable(true); };
   $('#avcat').onchange = e => { f.cat = e.target.value; paintAvailable(true); };
   $('#avsort').onchange = e => { f.sort = e.target.value; paintAvailable(true); };
@@ -845,18 +886,19 @@ function viewAvailable(m, entering) {
 function availableRows() {
   const f = S.av, q = f.q.trim().toLowerCase();
   const by = { new: (a, b) => new Date(b.listed) - new Date(a.listed), old: (a, b) => new Date(a.listed) - new Date(b.listed), low: (a, b) => a.price - b.price, high: (a, b) => b.price - a.price }[f.sort];
-  return availableNow().filter(l => (!f.type || l.type === f.type) && (!f.cat || l.category === f.cat) && (!f.txn || l.txn === f.txn) && (!q || [l.building, l.locality, l.title, l.config, l.category].join(' ').toLowerCase().includes(q))).sort(by);
+  return availableNow().filter(l => (!f.type || l.type === f.type) && (!f.cat || l.category === f.cat) && (!f.mgr || l.managedBy === f.mgr) && (!f.txn || l.txn === f.txn) && (!q || [l.building, l.locality, l.title, l.config, l.category].join(' ').toLowerCase().includes(q))).sort(by);
 }
 
 function avCard(l) {
-  const facts = [esc(l.category), l.area ? inr(l.area) + ' sq ft' : '', l.floor ? 'Floor ' + esc(l.floor) : '', l.furnishing].filter(Boolean);
+  const facts = [esc(l.managedBy), ...areaList(l), l.floor ? 'Floor ' + esc(l.floor) : '', l.furnishing].filter(Boolean);
   const age = Number(l.weeksOld) < 1 ? '<span class="av-new">New this week</span>' : `<span class="muted">${l.weeksOld} week${Number(l.weeksOld) === 1 ? '' : 's'} listed</span>`;
   return `<article class="av-card ${l.txn}" data-sn="${l.sn}">
     <div class="av-top"><span class="av-tag">${l.type} for ${l.txn.toLowerCase()}</span>${age}</div>
     <h3>${l.type === 'Flat' && l.config ? esc(l.config) : l.type}</h3>
     <div class="av-place"><b>${esc(l.building)}</b><br>${esc(l.locality)}</div>
     <div class="av-facts">${facts.map(x => `<span>${x}</span>`).join('')}</div>
-    <div class="av-price num">${price(l.price, l.txn)}${l.negotiable ? '<small>Negotiable</small>' : ''}</div>
+    <div class="av-price num">${price(l.price, l.txn)}<small>${priceTerm(l)}</small></div>
+    <div class="av-words">${words(l.price)}</div>${depositText(l) ? `<div class="av-dep">${esc(depositText(l))}</div>` : ''}
     <div class="av-acts"><button class="btn sm" data-open>Details</button><button class="btn sm primary" data-share>${ICON.img} Share</button></div>
   </article>`;
 }
@@ -881,6 +923,7 @@ function paintAvailable(animate) {
   const total = availableNow().length;
   $('#avSum').textContent = rows.length === total ? `${total} listing${total === 1 ? '' : 's'} ready to show` : `Showing ${rows.length} of ${total}`;
   $$('.av-tile').forEach(t => t.classList.toggle('on', f.type === t.dataset.tile));
+  $$('[data-mgr]').forEach(b => b.setAttribute('aria-pressed', f.mgr === b.dataset.mgr));
   $$('[data-type]').forEach(b => b.setAttribute('aria-pressed', f.type === b.dataset.type && f.txn === b.dataset.txn));
   const seg = $('#avSeg'), btns = $$('button', seg), i = Math.max(0, btns.findIndex(b => b.dataset.v === f.txn));
   btns.forEach((b, j) => b.setAttribute('aria-pressed', i === j));
@@ -906,14 +949,14 @@ function viewInventory(m) {
   const paint = () => {
     const q = f.q.toLowerCase();
     const rows = S.listings.filter(l => (f.deleted || !l.deleted) && (!f.status || l.status === f.status) && (!f.type || l.type === f.type) && (!f.cat || l.category === f.cat) && (!f.txn || l.txn === f.txn) && (!f.mgr || l.managedBy === f.mgr) &&
-      (!q || [l.building, l.title, l.locality, l.flatNo, l.agent, l.category].join(' ').toLowerCase().includes(q))).sort((a, b) => new Date(b.updated) - new Date(a.updated));
+      (!q || [l.building, l.title, l.locality, l.flatNo, l.agent, l.agentPhone, l.category, l.managedBy].join(' ').toLowerCase().includes(q))).sort((a, b) => new Date(b.updated) - new Date(a.updated));
     const stale = Number(S.settings.staleWeeks || 4);
     $('#tbl').innerHTML = rows.length ? `<table><thead><tr><th>S/N</th><th>Listing</th><th>Type</th><th>Locality</th><th>Price</th><th>Status</th><th>Managed by</th><th>Weeks old</th><th>Updated</th><th></th></tr></thead><tbody>
     ${rows.map(l => `<tr class="clickable ${l.deleted ? 'gone' : ''}" data-edit="${l.sn}">
       <td class="num c-sn">${l.sn}</td><td class="c-name"><b>${esc(l.title)}</b><div class="muted" style="font-size:13px">${esc(l.building)}${l.flatNo ? ' · ' + esc(l.flatNo) : ''}</div></td>
       <td class="c-type" data-label="Type"><span>${l.type} · ${l.txn}${l.category ? '<div class="muted" style="font-size:13px">' + esc(l.category) + '</div>' : ''}</span></td><td class="c-loc" data-label="Locality">${esc(l.locality)}</td><td class="num c-price">${price(l.price, l.txn)}</td>
       <td class="c-status"><span class="pill ${statusKey(l.status)}">${l.status}</span></td>
-      <td class="c-mgr" data-label="Managed by"><span>${l.managedBy}${l.managedBy === 'Via' ? '<div class="muted" style="font-size:13px">' + esc(l.agent) + '</div>' : ''}</span></td>
+      <td class="c-mgr" data-label="Managed by"><span>${l.managedBy}${isVia(l) ? '<div class="muted" style="font-size:13px">' + esc([l.agent, l.agentPhone].filter(Boolean).join(', ')) + '</div>' : ''}</span></td>
       <td data-label="Weeks old" class="num c-weeks ${['Available','On Hold'].includes(l.status) && l.weeksOld >= stale ? 'stale' : ''}">${l.weeksOld}</td>
       <td class="c-upd">${fmtDate(l.updated)}</td>
       <td class="c-act" style="white-space:nowrap">${l.deleted ? `<button class="btn sm" data-restore="${l.sn}">${ICON.undo} Restore</button>` : (isAdmin() ? `<button class="btn sm danger" data-del="${l.sn}" aria-label="Delete listing ${l.sn}">${ICON.trash}</button>` : '')}</td></tr>`).join('')}
@@ -941,7 +984,7 @@ $('#scrim').onclick = () => { closeDrawer(); closeModal(); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDrawer(); closeModal(); } });
 
 function openForm(item) {
-  const L = S.lists, it = item || { status: 'Available', negotiable: false, managedBy: 'Direct', txn: 'Rent', type: 'Flat' };
+  const L = S.lists, it = item || { status: 'Available', negotiable: false, managedBy: '', txn: 'Rent', type: 'Flat' };
   if (item && item.deleted) { toast('This listing is deleted. Restore it first.', true); return; }
   const isNew = !item;
   const sel = (name, arr, v) => `<select class="in" name="${name}" id="f_${name}">${arr.map(x => `<option ${x === v ? 'selected' : ''}>${x}</option>`).join('')}</select>`;
@@ -954,27 +997,28 @@ function openForm(item) {
   <form id="lform" class="body" novalidate><div class="fgrid">
     <div class="fsec">Property</div>
     ${fld('Property type', sel('type', L.types, it.type))}
-    ${L.categories ? fld('Property category', `<select class="in" name="category" required><option value="">Select category</option>${L.categories.map(x => `<option ${x === it.category ? 'selected' : ''}>${x}</option>`).join('')}</select>`, 'full') : ''}
+    ${fld('Direct / Via', `<select class="in" name="managedBy" required><option value="">Select</option>${L.managedBy.map(x => `<option ${x === it.managedBy ? 'selected' : ''}>${x}</option>`).join('')}</select>`)}
+    ${fld('Agent name', txt('agent', it.agent, 'Agent who holds this inventory'), '', 'agent')}
+    ${fld('Agent number', txt('agentPhone', it.agentPhone, '10 digit mobile', 'tel'), '', 'agentPhone')}
     ${fld('Rent or sale', sel('txn', L.txns, it.txn))}
     ${fld('Building name', txt('building', it.building, 'e.g. Sea Breeze Apartments', 'text', 'list="dl_b" required') + `<datalist id="dl_b">${bl.map(x => `<option value="${esc(x)}">`).join('')}</datalist>`)}
     ${fld('Locality (shown to customers)', txt('locality', it.locality, 'e.g. Byculla', 'text', 'list="dl_l" required') + `<datalist id="dl_l">${lc.map(x => `<option value="${esc(x)}">`).join('')}</datalist>`)}
     ${fld('Flat number', txt('flatNo', it.flatNo, 'e.g. 704'), '', 'flatNo')}
     ${fld('Configuration', `<select class="in" name="config"><option value="">—</option>${L.configs.map(x => `<option ${x === it.config ? 'selected' : ''}>${x}</option>`).join('')}</select>`, '', 'config')}
-    ${fld('Area (sq ft)', txt('area', it.area, '', 'number', 'min="0"'))}
+    ${fld('Carpet area (sq ft)', txt('area', it.area, '', 'number', 'min="0"'))}
+    ${fld('Built-up area (sq ft)', txt('builtup', it.builtup, '', 'number', 'min="0"'))}
     ${fld('Floor', txt('floor', it.floor, 'e.g. 7 of 14'))}
     ${fld('Furnishing', `<select class="in" name="furnishing"><option value="">—</option>${L.furnishing.map(x => `<option ${x === it.furnishing ? 'selected' : ''}>${x}</option>`).join('')}</select>`)}
     ${fld('Listing title (optional)', txt('title', it.title, 'Created automatically if left blank'), 'full')}
     <div class="fsec">Price and status</div>
-    ${fld('Price (₹)', txt('price', it.price, 'Monthly rent or sale price', 'number', 'min="0" required'))}
-    ${fld('Deposit (₹)', txt('deposit', it.deposit, '', 'number', 'min="0"'), '', 'deposit')}
+    ${fld('Price (₹)', txt('price', it.price, 'Monthly rent or sale price', 'number', 'min="0" required') + '<div class="words" id="words_price" aria-live="polite"></div>')}
+    ${fld('Price is', `<select class="in" name="negotiable"><option value="No">Final</option><option value="Yes" ${it.negotiable ? 'selected' : ''}>Negotiable</option></select>`)}
+    ${fld('Deposit (₹)', txt('deposit', it.deposit, '', 'number', 'min="0"') + '<div class="words" id="words_deposit" aria-live="polite"></div>', '', 'deposit')}
+    ${fld('Deposit is', sel('depositTerm', L.terms || ['Final', 'Negotiable'], it.depositTerm), '', 'depositTerm')}
     ${fld('Status', `<select class="in" name="status" id="f_status"></select>`)}
     ${fld('Closed on', txt('closed', dt(it.closed), '', 'date'), '', 'closed')}
-    <div class="field"><label>Negotiable</label><label style="display:flex;gap:8px;align-items:center;font-weight:500;padding:10px 0"><input type="checkbox" name="negotiable" ${it.negotiable ? 'checked' : ''}> Price can be negotiated</label></div>
     ${fld('Listed on', txt('listed', dt(it.listed), '', 'date'))}
     ${fld('Rent agreement ends on', txt('agreementEnd', dt(it.agreementEnd), '', 'date'), '', 'agreementEnd')}
-    <div class="fsec">Who manages it</div>
-    ${fld('Managed by', sel('managedBy', L.managedBy, it.managedBy))}
-    ${fld('Agent name', txt('agent', it.agent, 'Agent who holds this inventory'), '', 'agent')}
     ${isAdmin() ? `<div class="fsec">Admin only</div>
     ${fld('Address (never shared)', txt('address', it.address, 'Full address'), 'full')}
     ${fld('Owner name', txt('ownerName', it.ownerName))}
@@ -991,14 +1035,15 @@ function openForm(item) {
     const cur = $('#f_status').value || it.status;
     $('#f_status').innerHTML = stOpts.map(s => `<option ${s === cur ? 'selected' : ''}>${s}</option>`).join('');
     $('#w_flatNo').classList.toggle('hidden', v('type') !== 'Flat'); $('#w_config').classList.toggle('hidden', v('type') !== 'Flat');
-    $('#w_deposit').classList.toggle('hidden', txn !== 'Rent');
-    $('#w_agent').classList.toggle('hidden', v('managedBy') !== 'Via');
+    $('#w_deposit').classList.toggle('hidden', txn !== 'Rent'); $('#w_depositTerm').classList.toggle('hidden', txn !== 'Rent');
+    ['#w_agent', '#w_agentPhone'].forEach(id => $(id).classList.toggle('hidden', !/^Via/.test(v('managedBy'))));
     const done = ['Sold', 'Rented'].includes($('#f_status').value), rented = $('#f_status').value === 'Rented';
     $('#w_closed').classList.toggle('hidden', !done);
     $('#w_commReceived')?.classList.toggle('hidden', !done);
     $('#w_agreementEnd').classList.toggle('hidden', !rented);
   };
   ['type', 'txn', 'managedBy', 'status'].forEach(n => form.elements[n].addEventListener('change', sync)); sync();
+  ['price', 'deposit'].forEach(n => { const show = () => $('#words_' + n).textContent = words(form.elements[n].value); form.elements[n].addEventListener('input', show); show(); });
   // Leave and licence agreements usually run 11 months: suggest that, the agent can change it
   form.elements.status.addEventListener('change', () => { const a = form.elements.agreementEnd; if (form.elements.status.value === 'Rented' && !a.value) a.value = ymd(addMonths(form.elements.closed.value || new Date(), 11)); });
   if (!isNew && it.status === 'Available') {
@@ -1016,12 +1061,13 @@ function openForm(item) {
 }
 async function submitForm(form, it, isNew, force) {
   const fd = new FormData(form), item = {}; fd.forEach((v, k) => item[k] = v);
-  item.negotiable = form.elements.negotiable.checked;
+  item.negotiable = form.elements.negotiable.value === 'Yes';
   if (!isNew) item.sn = it.sn;
   const hidden = n => form.elements[n]?.closest('.field')?.classList.contains('hidden');
   if (hidden('flatNo')) { item.flatNo = ''; item.config = ''; }
   if (hidden('deposit')) item.deposit = '';
-  if (hidden('agent')) item.agent = '';
+  if (hidden('depositTerm') || !item.deposit) item.depositTerm = '';
+  if (hidden('agent')) item.agent = item.agentPhone = '';
   if (hidden('closed')) item.closed = '';
   if (hidden('agreementEnd')) item.agreementEnd = '';
   if (hidden('commReceived')) item.commReceived = '';
@@ -1062,7 +1108,7 @@ function viewCustomers(m) {
       <div class="field"><label for="cl">Locality</label><select class="in" id="cl"><option value="">Any locality</option>${locs.map(x => `<option ${x === c.locality ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
       <div class="field"><span class="lbl">Flat configuration</span><div class="chips">${chips(L.configs, c.configs, 'configs')}</div></div>
       <div class="field"><span class="lbl">Budget (₹)</span><div class="two"><input class="in" id="cmin" type="number" min="0" placeholder="Min" value="${c.min}" aria-label="Minimum budget"><input class="in" id="cmax" type="number" min="0" placeholder="Max" value="${c.max}" aria-label="Maximum budget"></div></div>
-      <div class="field"><label for="carea">Minimum area (sq ft)</label><input class="in" id="carea" type="number" min="0" value="${c.area}"></div>
+      <div class="field"><label for="carea">Minimum carpet area (sq ft)</label><input class="in" id="carea" type="number" min="0" value="${c.area}"></div>
       <div class="field"><label for="cf">Furnishing</label><select class="in" id="cf"><option value="">Any</option>${L.furnishing.map(x => `<option ${x === c.furn ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
       <button class="btn sm" id="creset">Clear filters</button>
     </aside>
@@ -1086,8 +1132,8 @@ function viewCustomers(m) {
         <span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
         <div class="tag">${l.type} for ${l.txn.toLowerCase()}</div><h3>${l.type === 'Flat' && l.config ? l.config : l.type}</h3>
         <div>${S.settings.showBuilding === 'No' ? '' : esc(l.building) + ', '}${esc(l.locality)}</div>
-        <div class="muted" style="font-size:13.5px">${[esc(l.category), l.area ? inr(l.area) + ' sq ft' : '', l.floor ? 'Floor ' + esc(l.floor) : '', l.furnishing].filter(Boolean).join(' · ') || '&nbsp;'}</div>
-        <div class="price">${price(l.price, l.txn)}</div>${l.negotiable ? '<div class="muted" style="font-size:12.5px">Negotiable</div>' : ''}</div>`).join('')}</div>
+        <div class="muted" style="font-size:13.5px">${[esc(l.managedBy), ...areaList(l), l.floor ? 'Floor ' + esc(l.floor) : '', l.furnishing].filter(Boolean).join(' · ') || '&nbsp;'}</div>
+        <div class="price">${price(l.price, l.txn)}</div><div class="muted" style="font-size:12.5px">${[priceTerm(l), esc(depositText(l))].filter(Boolean).join(' · ')}</div></div>`).join('')}</div>
       <div class="sendbar ${c.sel.size ? '' : 'hidden'}"><b>${c.sel.size} selected</b><button class="btn primary" id="mkimg">${ICON.img} Create image</button></div>`
       : '<div class="panel empty">No available listing matches. Widen the budget or clear a filter.</div>';
     $$('.lcard', m).forEach(card => { const tgl = () => { const sn = +card.dataset.sn; c.sel.has(sn) ? c.sel.delete(sn) : c.sel.add(sn); paint(); };
@@ -1104,7 +1150,7 @@ function closeModal() { $('#modal').classList.remove('on'); if (!$('#drawer').cl
 function fit(ctx, text, max) { text = String(text || ''); if (ctx.measureText(text).width <= max) return text; while (text.length > 1 && ctx.measureText(text + '…').width > max) text = text.slice(0, -1); return text + '…'; }
 function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 function drawPageNew(items, st, page, pages) {
-  const W = 1080, M = 36, G = 22, CW = items.length === 1 ? W - M * 2 : (W - M * 2 - G) / 2, CH = 262, HEAD = 220, FOOT = 128;
+  const W = 1080, M = 36, G = 22, CW = items.length === 1 ? W - M * 2 : (W - M * 2 - G) / 2, CH = 322, HEAD = 220, FOOT = 128;
   const rowsN = Math.ceil(items.length / 2), H = HEAD + 32 + rowsN * (CH + G) - G + 30 + FOOT;
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d');
   const DISP = '"IBM Plex Sans",Arial,sans-serif', BODY = DISP;
@@ -1124,9 +1170,12 @@ function drawPageNew(items, st, page, pages) {
     x.fillStyle = '#10222F'; x.font = `600 24px ${BODY}`;
     x.fillText(fit(x, (st.showBuilding === 'No' ? '' : l.building + ', ') + l.locality, CW - 50), cx + 26, cy + 130);
     x.fillStyle = '#4A5B68'; x.font = `500 21px ${BODY}`;
-    x.fillText(fit(x, [l.area ? inr(l.area) + ' sq ft' : '', l.floor ? 'Floor ' + l.floor : '', l.furnishing].filter(Boolean).join('  ·  '), CW - 50), cx + 26, cy + 162);
-    x.fillStyle = '#10222F'; x.font = `700 40px ${DISP}`; x.fillText(price(l.price, l.txn), cx + 26, cy + 220);
-    if (l.negotiable) { x.fillStyle = '#0A6B52'; x.font = `700 20px ${BODY}`; const t = 'Negotiable'; x.fillText(t, cx + CW - 26 - x.measureText(t).width, cy + 218); }
+    x.fillText(fit(x, areaList(l).join('  ·  '), CW - 50), cx + 26, cy + 162);
+    x.fillText(fit(x, [l.floor ? 'Floor ' + l.floor : '', l.furnishing].filter(Boolean).join('  ·  '), CW - 50), cx + 26, cy + 192);
+    x.fillStyle = '#10222F'; x.font = `700 40px ${DISP}`; x.fillText(price(l.price, l.txn), cx + 26, cy + 244);
+    const term = priceTerm(l); x.fillStyle = l.negotiable ? '#0A6B52' : '#4A5B68'; x.font = `700 20px ${BODY}`; x.fillText(term, cx + CW - 26 - x.measureText(term).width, cy + 242);
+    x.fillStyle = '#4A5B68'; x.font = `500 17px ${BODY}`; x.fillText(fit(x, words(l.price), CW - 50), cx + 26, cy + 272);
+    x.fillStyle = '#10222F'; x.font = `600 19px ${BODY}`; x.fillText(fit(x, depositText(l), CW - 50), cx + 26, cy + 302);
   });
   // footer
   const fy = H - FOOT; x.fillStyle = '#1D5A43'; x.fillRect(0, fy, W, FOOT);
@@ -1137,7 +1186,7 @@ function drawPageNew(items, st, page, pages) {
   return cv;
 }
 function drawPageClassic(items, st, page, pages) {
-  const W = 1080, M = 36, G = 22, CW = items.length === 1 ? W - M * 2 : (W - M * 2 - G) / 2, CH = 262, HEAD = 220, FOOT = 128;
+  const W = 1080, M = 36, G = 22, CW = items.length === 1 ? W - M * 2 : (W - M * 2 - G) / 2, CH = 322, HEAD = 220, FOOT = 128;
   const rowsN = Math.ceil(items.length / 2), H = HEAD + 32 + rowsN * (CH + G) - G + 30 + FOOT;
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d');
   const DISP = '"Bricolage Grotesque","Hanken Grotesk",Arial,sans-serif', BODY = '"Hanken Grotesk",Arial,sans-serif';
@@ -1160,9 +1209,12 @@ function drawPageClassic(items, st, page, pages) {
     x.fillStyle = '#10222F'; x.font = `600 24px ${BODY}`;
     x.fillText(fit(x, (st.showBuilding === 'No' ? '' : l.building + ', ') + l.locality, CW - 50), cx + 26, cy + 130);
     x.fillStyle = '#4A5B68'; x.font = `500 21px ${BODY}`;
-    x.fillText(fit(x, [l.area ? inr(l.area) + ' sq ft' : '', l.floor ? 'Floor ' + l.floor : '', l.furnishing].filter(Boolean).join('  ·  '), CW - 50), cx + 26, cy + 162);
-    x.fillStyle = '#10222F'; x.font = `700 40px ${DISP}`; x.fillText(price(l.price, l.txn), cx + 26, cy + 220);
-    if (l.negotiable) { x.fillStyle = '#0A6B52'; x.font = `700 20px ${BODY}`; const t = 'Negotiable'; x.fillText(t, cx + CW - 26 - x.measureText(t).width, cy + 218); }
+    x.fillText(fit(x, areaList(l).join('  ·  '), CW - 50), cx + 26, cy + 162);
+    x.fillText(fit(x, [l.floor ? 'Floor ' + l.floor : '', l.furnishing].filter(Boolean).join('  ·  '), CW - 50), cx + 26, cy + 192);
+    x.fillStyle = '#10222F'; x.font = `700 40px ${DISP}`; x.fillText(price(l.price, l.txn), cx + 26, cy + 244);
+    const term = priceTerm(l); x.fillStyle = l.negotiable ? '#0A6B52' : '#4A5B68'; x.font = `700 20px ${BODY}`; x.fillText(term, cx + CW - 26 - x.measureText(term).width, cy + 242);
+    x.fillStyle = '#4A5B68'; x.font = `500 17px ${BODY}`; x.fillText(fit(x, words(l.price), CW - 50), cx + 26, cy + 272);
+    x.fillStyle = '#10222F'; x.font = `600 19px ${BODY}`; x.fillText(fit(x, depositText(l), CW - 50), cx + 26, cy + 302);
   });
   // footer
   const fy = H - FOOT; x.fillStyle = '#10222F'; x.fillRect(0, fy, W, FOOT);
@@ -1329,7 +1381,7 @@ const needsConfirm = () => live().filter(l => l.status === 'Available' && daysSi
 async function act(action, data, done) {
   try { await api(action, data); toast(done); await refresh(); return true; } catch (e) { handleErr(e); return false; }
 }
-function askOwner(l) { openWA(l.ownerPhone, `Hello, is ${l.title} still available at ${price(l.price, l.txn)}?`); }
+function askOwner(l) { openWA((isVia(l) && l.agentPhone) || l.ownerPhone, `Hello, is ${l.title} still available at ${price(l.price, l.txn)}?`); }
 
 /* ----- shared rows + buttons ----- */
 const enqRow = q => {
@@ -1370,7 +1422,7 @@ function renewModal(l) {
 function showMatches(q) {
   const rows = matchesFor(q), st = S.settings;
   openModal(`<header><h2>Matches for ${esc(q.name)}</h2><button class="btn ghost sm" id="mclose" aria-label="Close">${ICON.x}</button></header>
-    <div class="body" style="display:block">${rows.map(l => `<div class="list-row"><div><b>${esc(l.title)}</b><div class="muted">${esc([l.category, l.area ? inr(l.area) + ' sq ft' : ''].filter(Boolean).join(', '))}</div></div><div style="text-align:right"><b>${price(l.price, l.txn)}</b>${q.budget && l.price > q.budget ? '<div class="stale" style="font-size:12.5px">Above budget</div>' : ''}</div></div>`).join('')}</div>
+    <div class="body" style="display:block">${rows.map(l => `<div class="list-row"><div><b>${esc(l.title)}</b><div class="muted">${esc([l.category, ...areaList(l)].filter(Boolean).join(', '))}</div></div><div style="text-align:right"><b>${price(l.price, l.txn)}</b>${q.budget && l.price > q.budget ? '<div class="stale" style="font-size:12.5px">Above budget</div>' : ''}</div></div>`).join('')}</div>
     <footer><button class="btn" id="mimg">${ICON.img} Create image</button><button class="btn primary" id="msend">${ICON.wa} Send list on WhatsApp</button></footer>`);
   $('#mclose').onclick = closeModal;
   $('#mimg').onclick = () => openCatalogue(rows);
@@ -1494,7 +1546,7 @@ function insightsHTML() {
   return `<div class="insights">
     ${panel('Available by category', rows(cats, 'No listings yet.'))}
     ${panel('Time to close', `<div class="list-row"><span>To rent out</span><b>${avg('Rent')}</b></div><div class="list-row"><span>To sell</span><b>${avg('Sale')}</b></div>`)}
-    ${panel('Deals by source', rows(tally(deals, l => l.managedBy === 'Via' ? l.agent || 'Via agent' : 'Direct').slice(0, 5), 'No deals closed yet.'))}
+    ${panel('Deals by source', rows(tally(deals, l => isVia(l) ? l.agent || 'Via agent' : 'Direct').slice(0, 5), 'No deals closed yet.'))}
     ${panel('Customers asking for', rows(tally(open, q => q.locality).slice(0, 3), 'No locality noted yet.') + '<div style="height:10px"></div>' + rows(tally(open, band).slice(0, 3), 'No budgets noted yet.'))}
   </div>`;
 }
@@ -1502,7 +1554,7 @@ function insightsHTML() {
 /* ======================= DEMO BACKEND (mirrors Code.gs) ======================= */
 const Mock = (() => {
   const day = 86400000, now = Date.now(); let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, pick = a => a[Math.floor(rnd() * a.length)];
-  const lists = { sources: ['Phone call','WhatsApp','Walk-in','Referral','Agent'], enqStatuses: ['New','Following up','Visit planned','Won','Lost'], nextTypes: ['Call','Site visit','Send options','Other'], categories: ['G.P Building','TMC Building'], types: ['Shop','Flat','Warehouse'], txns: ['Rent','Sale'], statuses: ['Available','On Hold','Sold','Rented','Withdrawn'], managedBy: ['Direct','Via'], furnishing: ['Unfurnished','Semi-Furnished','Furnished'], configs: ['1 RK','1 BHK','1.5 BHK','2 BHK','2.5 BHK','3 BHK','4+ BHK'] };
+  const lists = { sources: ['Phone call','WhatsApp','Walk-in','Referral','Agent'], enqStatuses: ['New','Following up','Visit planned','Won','Lost'], nextTypes: ['Call','Site visit','Send options','Other'], categories: ['G.P Building','TMC Building'], types: ['Shop','Flat','Warehouse'], txns: ['Rent','Sale'], statuses: ['Available','On Hold','Sold','Rented','Withdrawn'], managedBy: ['Direct-TMC','Direct-GP','Via-TMC','Via-GP'], terms: ['Final','Negotiable'], furnishing: ['Unfurnished','Semi-Furnished','Furnished'], configs: ['1 RK','1 BHK','1.5 BHK','2 BHK','2.5 BHK','3 BHK','4+ BHK'] };
   const B = [['Sea Breeze Apartments','Byculla'],['Crown Plaza','Mazgaon'],['Al Noor Heights','Mumbra'],['Madina Mansion','Dongri'],['Kausa Residency','Mumbra'],['Rizvi Park','Kurla'],['Sagar Chambers','Fort'],['Heera Panna Arcade','Haji Ali'],['Green Acres Warehouse Park','Bhiwandi'],['Sunrise Towers','Andheri East'],['Lotus Court','Bandra West']];
   const agents = ['Imran Shaikh','Faisal Khan','Rukhsar Ansari'], iso = t => new Date(t).toISOString();
   let settings = { businessName: 'Ismail Realty', agentName: 'Masihuddin Sheikh', phone: '+91 98200 00000', tagline: 'Flats, shops and warehouses in Mumbai', footerNote: 'Prices and availability subject to change. Call for site visits.', showBuilding: 'Yes', staleWeeks: '4', renewDays: '60' };
@@ -1516,9 +1568,9 @@ const Mock = (() => {
     const via = rnd() < .35, fl = 1 + Math.floor(rnd() * 14);
     db.push({ sn: ++sn, building: b, title: '', type, txn, status, locality: loc, address: `Plot ${10 + i}, ${loc}, Mumbai`, flatNo: type === 'Flat' ? `${fl}0${1 + (i % 4)}` : '', config: type === 'Flat' ? pick(['1 RK','1 BHK','1 BHK','2 BHK','2 BHK','3 BHK']) : '',
       category: loc === 'Mumbra' && i % 2 ? 'G.P Building' : 'TMC Building', area: type === 'Flat' ? rng(350, 1400, 10) : type === 'Shop' ? rng(120, 900, 10) : rng(1500, 9000, 100), floor: type === 'Warehouse' ? 'Ground' : String(fl), furnishing: type === 'Flat' ? pick(lists.furnishing) : '', price: p,
-      deposit: txn === 'Rent' ? p * 3 : '', negotiable: rnd() < .5, managedBy: via ? 'Via' : 'Direct', agent: via ? pick(agents) : '', ownerName: 'Owner ' + (i + 1), ownerPhone: '98200' + String(10000 + i * 37).slice(-5), commission: Math.round(p * (txn === 'Rent' ? 1 : .01)),
+      deposit: txn === 'Rent' ? p * 3 : '', negotiable: rnd() < .5, managedBy: (via ? 'Via' : 'Direct') + (loc === 'Mumbra' && i % 2 ? '-GP' : '-TMC'), agent: via ? pick(agents) : '', agentPhone: via ? '98900' + String(20000 + i * 53).slice(-5) : '', depositTerm: txn === 'Rent' ? (i % 3 ? 'Final' : 'Negotiable') : '', ownerName: 'Owner ' + (i + 1), ownerPhone: '98200' + String(10000 + i * 37).slice(-5), commission: Math.round(p * (txn === 'Rent' ? 1 : .01)),
       notes: '', listed: iso(listed), updated: iso(Math.min(now, listed + rnd() * 20 * day)), closed, deleted: false, deletedOn: '' });
-    const o = db[db.length - 1]; o.title = auto(o);
+    const o = db[db.length - 1]; o.title = auto(o); o.builtup = o.type === 'Warehouse' ? '' : Math.round(o.area * 1.25 / 10) * 10;
     audit.push({ ts: iso(listed), user: 'admin', action: 'ADD', sn: o.sn, summary: 'Added ' + o.title });
     if (closed) audit.push({ ts: closed, user: 'admin', action: 'CLOSE', sn: o.sn, summary: 'Marked ' + o.status + ' — ' + o.title, changes: JSON.stringify({ status: ['Available', o.status] }) });
     if (rnd() < .45) { const t = now - rnd() * 60 * day; audit.push({ ts: iso(t), user: pick(['admin','staff']), action: 'EDIT', sn: o.sn, summary: 'Edited price — ' + o.title, changes: JSON.stringify({ price: [Math.round(p * 1.05 / 1000) * 1000, p] }) }); }
@@ -1572,13 +1624,16 @@ const Mock = (() => {
       if (action === 'relist') { db.push({ ...o, sn: ++sn, status: 'Available', listed: iso(Date.now()), updated: iso(Date.now()), confirmed: iso(Date.now()), closed: '', agreementEnd: '', commReceived: '' }); o.agreementEnd = ''; note('ADD', sn, 'Listed again after rent: ' + o.title); }
       return { ok: true }; }
     if (action === 'save') {
-      const it = d.item, num = ['area','price','deposit','commission','commReceived'], ed = ['building','title','type','txn','status','locality','address','flatNo','config','area','floor','furnishing','price','deposit','negotiable','managedBy','agent','ownerName','ownerPhone','commission','notes','listed','closed','category','agreementEnd','commReceived'];
+      const it = d.item, num = ['area','builtup','price','deposit','commission','commReceived'], ed = ['building','title','type','txn','status','locality','address','flatNo','config','area','floor','furnishing','price','deposit','negotiable','managedBy','agent','ownerName','ownerPhone','commission','notes','listed','closed','category','agreementEnd','commReceived','builtup','depositTerm','agentPhone'];
       const old = it.sn ? db.find(x => x.sn === it.sn) : null; if (it.sn && !old) fail('NOT_FOUND', 'Listing no longer exists.');
       const m = old ? { ...old } : { status: 'Available', negotiable: false, address: '', ownerName: '', ownerPhone: '', commission: '' };
       ed.forEach(k => { if (!(k in it)) return; if (!admin && ['address','ownerName','ownerPhone','commission'].includes(k)) return; m[k] = num.includes(k) ? (it[k] === '' ? '' : Number(it[k])) : k === 'negotiable' ? !!it[k] : String(it[k]).trim(); });
       const need = (c, t) => { if (!c) fail('INVALID', t); };
-      need(m.building, 'Building name is required.'); need(lists.categories.includes(m.category), 'Choose a property category.'); need(m.locality, 'Locality is required (shown to customers).'); need(m.price > 0, 'Price is required.');
-      if (m.type === 'Flat') need(m.flatNo, 'Flat number is required for flats.'); if (m.managedBy === 'Via') need(m.agent, 'Agent name is required when managed Via an agent.');
+      need(m.building, 'Building name is required.'); need(m.locality, 'Locality is required (shown to customers).'); need(m.price > 0, 'Price is required.'); need(lists.managedBy.includes(m.managedBy), 'Choose Direct-TMC, Direct-GP, Via-TMC or Via-GP.');
+      if (m.type === 'Flat') need(m.flatNo, 'Flat number is required for flats.'); if (isVia(m)) { need(m.agent, 'Agent name is required when managed Via an agent.'); need(String(m.agentPhone || '').replace(/\D/g, '').length >= 10, "Enter the agent's number (at least 10 digits)."); }
+      m.category = /-TMC$/.test(m.managedBy) ? 'TMC Building' : 'G.P Building';
+      if (!isVia(m)) { m.agent = ''; m.agentPhone = ''; }
+      if (m.txn !== 'Rent' || !m.deposit) m.depositTerm = '';
       if (m.status === 'Sold') need(m.txn === 'Sale', 'Only a Sale listing can be marked Sold.'); if (m.status === 'Rented') need(m.txn === 'Rent', 'Only a Rent listing can be marked Rented.');
       if (!m.title) m.title = auto(m);
       if (!d.force && m.type === 'Flat') { const dup = db.find(o => !o.deleted && o.sn !== m.sn && ['Available','On Hold'].includes(o.status) && o.building.toLowerCase() === m.building.toLowerCase() && String(o.flatNo).toLowerCase() === m.flatNo.toLowerCase() && o.txn === m.txn); if (dup) fail('DUPLICATE', `Flat ${dup.flatNo} in ${dup.building} is already listed for ${dup.txn.toLowerCase()} (#${dup.sn}).`); }
